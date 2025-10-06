@@ -1,0 +1,58 @@
+{
+  "15308295": {
+    "card_effects": {
+      "Pendulum Effect": [
+        "Ignition-like",
+        "Condition"
+      ],
+      "Monster Effect": [
+        "Continuous",
+        "Trigger",
+        "Trigger"
+      ],
+      "Effect": null
+    },
+    "master_duel": {
+      "rarity": "N",
+      "craftable": "Yes",
+      "release_date": "January 19, 2022",
+      "status": "Unlimited"
+    }
+  },
+  "53347303": {
+    "card_effects": {
+      "Pendulum Effect": null,
+      "Monster Effect": [
+        "Summoning condition",
+        "Continuous",
+        "Quick"
+      ],
+      "Effect": null
+    },
+    "master_duel": {
+      "rarity": "R",
+      "craftable": "Yes",
+      "release_date": "January 19, 2022",
+      "status": "Unlimited"
+    }
+  },
+  "37984331": {
+    "card_effects": {
+      "Pendulum Effect": null,
+      "Monster Effect": [
+        "Condition"
+      ],
+      "Effect": null
+    },
+    "master_duel": null
+  },
+  "83980492": {
+    "card_effects": null,
+    "master_duel": {
+      "rarity": "R",
+      "craftable": "Yes",
+      "release_date": "January 19, 2022",
+      "status": "Unlimited"
+    }
+  }
+}
