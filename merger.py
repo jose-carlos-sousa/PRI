@@ -1,0 +1,148 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Any, Dict, Iterable, Optional
+import os
+import json
+
+import pandas as pd
+
+
+@dataclass
+class MergerResult:
+    card_output_path: str
+    set_output_path: str
+
+
+class Merger:
+    DEFAULT_CARD_EFFECTS: Dict[str, Optional[Any]] = {
+        "pendulum_effect": None,
+        "monster_effect": None,
+        "effect": None,
+    }
+
+    DEFAULT_MASTER_DUEL: Dict[str, Optional[Any]] = {
+        "rarity": None,
+        "craftable": None,
+        "release_date": None,
+        "status": None,
+    }
+
+    def __init__(
+        self,
+        monster_cards: pd.DataFrame,
+        non_monster_cards: pd.DataFrame,
+        cardsets: pd.DataFrame,
+        scraped_data_path: str = "documents/scraped_data.json",
+        card_output_path: str = "documents/card.json",
+        set_output_path: str = "documents/set.json",
+    ) -> None:
+        self.monster_cards = monster_cards.copy()
+        self.non_monster_cards = non_monster_cards.copy()
+        self.cardsets = cardsets.copy()
+        self.scraped_data_path = scraped_data_path
+        self.card_output_path = card_output_path
+        self.set_output_path = set_output_path
+        self.scraped_data = self._load_scraped_data()
+
+    def run(self) -> MergerResult:
+        monster_records = self._prepare_records(self.monster_cards)
+        non_monster_records = self._prepare_records(self.non_monster_cards)
+
+        card_payload = {
+            "monsters": monster_records,
+            "non_monsters": non_monster_records,
+        }
+        self._write_json(self.card_output_path, card_payload)
+        print(
+            f"Wrote {self.card_output_path} with {len(monster_records)} monsters and {len(non_monster_records)} non-monsters."
+        )
+
+        sets_payload = {
+            "sets": self._dataframe_to_records(self.cardsets)
+        }
+        self._write_json(self.set_output_path, sets_payload)
+        print(f"Wrote {self.set_output_path} with {len(sets_payload['sets'])} card sets.")
+
+        return MergerResult(self.card_output_path, self.set_output_path)
+
+
+    def _load_scraped_data(self) -> Dict[str, Dict[str, Any]]:
+        if not os.path.exists(self.scraped_data_path):
+            print(f"[Warning] {self.scraped_data_path} not found. Continuing without scraped data.")
+            return {}
+        with open(self.scraped_data_path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        print(f"Loaded {len(data)} scraped entries from {self.scraped_data_path}.")
+        return data
+
+    def _prepare_records(self, dataframe: pd.DataFrame) -> list[Dict[str, Any]]:
+        records = dataframe.to_dict(orient="records")
+        return [self._enrich_with_scraped_info(record) for record in records]
+
+    def _enrich_with_scraped_info(self, record: Dict[str, Any]) -> Dict[str, Any]:
+        card_id = record.get("id")
+        scraped_entry = self.scraped_data.get(str(card_id), {})
+
+        card_effects = scraped_entry.get("card_effects")
+        record["card_effects"] = self._normalize_with_defaults(
+            card_effects,
+            self.DEFAULT_CARD_EFFECTS,
+        )
+
+        master_duel = scraped_entry.get("master_duel")
+        record["master_duel"] = self._normalize_with_defaults(
+            master_duel,
+            self.DEFAULT_MASTER_DUEL,
+        )
+        self._finalize_master_duel(record)
+        return record
+
+    @staticmethod
+    def _normalize_with_defaults(
+        value: Optional[Dict[str, Any]],
+        defaults: Dict[str, Optional[Any]],
+    ) -> Optional[Dict[str, Optional[Any]]]:
+        if not isinstance(value, dict):
+            normalized = defaults.copy()
+        else:
+            normalized = defaults.copy()
+            normalized.update(value)
+        if all(item is None for item in normalized.values()):
+            return None
+        return normalized
+
+    def _dataframe_to_records(self, dataframe: pd.DataFrame) -> list[Dict[str, Any]]:
+        return dataframe.to_dict(orient="records")
+
+    def _write_json(self, path: str, payload: Dict[str, Any]) -> None:
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh, ensure_ascii=False, indent=2)
+
+    def _finalize_master_duel(self, record: Dict[str, Any]) -> None:
+        master_duel = record.get("master_duel")
+        if not master_duel:
+            return
+        if master_duel.get("rarity") is None:
+            record["master_duel"] = None
+            return
+        release_date = master_duel.pop("release_date", None)
+        if release_date:
+            parsed = self._convert_date_format(release_date)
+            if parsed:
+                master_duel["md_date"] = parsed
+        status = master_duel.pop("status", None)
+        if status is not None:
+            master_duel["ban_md"] = status
+
+    @staticmethod
+    def _convert_date_format(date_str: str) -> Optional[str]:
+        try:
+            date_obj = datetime.strptime(date_str, "%B %d, %Y")
+        except (ValueError, TypeError):
+            return None
+        return date_obj.strftime("%Y-%m-%d")
+
+
+__all__ = ["Merger", "MergerResult"]
