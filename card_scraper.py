@@ -15,6 +15,7 @@ class CardApiScraper:
         request: Request,
         cards_path: str = "input_files/cards.csv",
         output_file: str = "documents/scraped_data.json",
+        non_existent_ids: tuple[int, ...] = (101206080,)
     ):
         self.request = request
         self.base_path = Path(__file__).resolve().parent
@@ -28,6 +29,8 @@ class CardApiScraper:
         # Load cards, skipping tokens and skills
         self.cards_df = pd.read_csv(self.cards_path)
         self.cards_df = self.cards_df[~self.cards_df['type'].isin(['Skill Card', 'Token'])]
+        if non_existent_ids:
+            self.cards_df = self.cards_df[~self.cards_df['id'].isin(non_existent_ids)]
         self.id_to_name = {row['id']: row['name'] for _, row in self.cards_df.iterrows()}
         self.data = self._load_existing_data()
 

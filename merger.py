@@ -97,7 +97,32 @@ class Merger:
             self.DEFAULT_MASTER_DUEL,
         )
         self._finalize_master_duel(record)
+        # Ensure numeric fields that should be integers are cast to int
+        self._ensure_int_fields(record, ("atk", "def", "level"))
         return record
+
+    def _ensure_int_fields(self, record: Dict[str, Any], fields: Iterable[str]) -> None:
+        """Safely convert given record fields to int when possible.
+
+        - Leaves None as-is.
+        - Converts floats (including numpy floats) and numeric strings to int via int(float(value)).
+        - Replaces invalid/non-numeric values with None.
+        """
+        for key in fields:
+            if key not in record:
+                continue
+            value = record.get(key)
+            if value is None:
+                continue
+            try:
+                # pandas may give numpy types; float('nan') check
+                if pd.isna(value):
+                    record[key] = None
+                    continue
+                # convert numeric-like values to int
+                record[key] = int(value)
+            except (ValueError, TypeError):
+                record[key] = None
 
     @staticmethod
     def _normalize_with_defaults(
@@ -124,6 +149,22 @@ class Merger:
         master_duel = record.get("master_duel")
         if not master_duel:
             return
+
+        rarity_value = master_duel.get("rarity")
+        if isinstance(rarity_value, str):
+            normalized_rarity = rarity_value.split("(", 1)[0].strip()
+            master_duel["rarity"] = normalized_rarity or None
+
+        craftable_value = master_duel.get("craftable")
+        if isinstance(craftable_value, str):
+            normalized_craftable = craftable_value.split("(", 1)[0].strip().lower()
+            if normalized_craftable == "yes":
+                master_duel["craftable"] = True
+            elif normalized_craftable == "no":
+                master_duel["craftable"] = False
+            else:
+                master_duel["craftable"] = None
+
         if master_duel.get("rarity") is None:
             record["master_duel"] = None
             return

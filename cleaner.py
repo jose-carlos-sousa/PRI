@@ -39,10 +39,13 @@ class Cleaner:
         cardsets_df = pd.read_csv(self.cardsets_path)
 
         cards_df = cards_df[~cards_df['type'].isin(self.excluded_types)]
+        print(f"len before is {len(cards_df)}")
         if self.excluded_ids:
+            print("hitting excluded ids")
             cards_df = cards_df[~cards_df['id'].isin(self.excluded_ids)]
-
+        print(f"len after is {len(cards_df)}")
         original_cards_df = pd.read_csv(self.cards_path)
+        
         removed_card_ids = set(original_cards_df['id']) - set(cards_df['id'])
         cards_cardsets_filtered = cards_cardsets_df[~cards_cardsets_df['card_id'].isin(removed_card_ids)]
         variants_df = variants_df[~variants_df['original'].isin(removed_card_ids)]
