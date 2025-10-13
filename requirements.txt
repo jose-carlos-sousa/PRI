@@ -1,0 +1,16 @@
+pandas>=1.5
+numpy>=1.23
+matplotlib>=3.6
+scikit-learn>=1.1
+networkx>=3.0
+sentence-transformers>=2.2.2
+transformers>=4.33.0
+torch>=1.11.0
+beautifulsoup4>=4.11.1
+lxml>=4.9.0
+spacy>=3.5.0
+nltk>=3.7
+brotli>=1.0.9
+scipy>=1.8
+botasaurus>=0.1
+botasaurus-requests>=0.1

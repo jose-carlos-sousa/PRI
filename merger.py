@@ -34,17 +34,17 @@ class Merger:
         monster_cards: pd.DataFrame,
         non_monster_cards: pd.DataFrame,
         cardsets: pd.DataFrame,
-        scraped_data_path: str = "documents/scraped_data.json",
+        fetched_data_path: str = "documents/fetched_data.json",
         card_output_path: str = "documents/card.json",
         set_output_path: str = "documents/set.json",
     ) -> None:
         self.monster_cards = monster_cards.copy()
         self.non_monster_cards = non_monster_cards.copy()
         self.cardsets = cardsets.copy()
-        self.scraped_data_path = scraped_data_path
+        self.fetched_data_path = fetched_data_path
         self.card_output_path = card_output_path
         self.set_output_path = set_output_path
-        self.scraped_data = self._load_scraped_data()
+        self.fetched_data = self._load_fetched_data()
 
     def run(self) -> MergerResult:
         monster_records = self._prepare_records(self.monster_cards)
@@ -68,13 +68,13 @@ class Merger:
         return MergerResult(self.card_output_path, self.set_output_path)
 
 
-    def _load_scraped_data(self) -> Dict[str, Dict[str, Any]]:
-        if not os.path.exists(self.scraped_data_path):
-            print(f"[Warning] {self.scraped_data_path} not found. Continuing without scraped data.")
+    def _load_fetched_data(self) -> Dict[str, Dict[str, Any]]:
+        if not os.path.exists(self.fetched_data_path):
+            print(f"[Warning] {self.fetched_data_path} not found. Continuing without scraped data.")
             return {}
-        with open(self.scraped_data_path, "r", encoding="utf-8") as fh:
+        with open(self.fetched_data_path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
-        print(f"Loaded {len(data)} scraped entries from {self.scraped_data_path}.")
+        print(f"Loaded {len(data)} scraped entries from {self.fetched_data_path}.")
         return data
 
     def _prepare_records(self, dataframe: pd.DataFrame) -> list[Dict[str, Any]]:
@@ -83,7 +83,7 @@ class Merger:
 
     def _enrich_with_scraped_info(self, record: Dict[str, Any]) -> Dict[str, Any]:
         card_id = record.get("id")
-        scraped_entry = self.scraped_data.get(str(card_id), {})
+        scraped_entry = self.fetched_data.get(str(card_id), {})
 
         card_effects = scraped_entry.get("card_effects")
         record["card_effects"] = self._normalize_with_defaults(
@@ -97,8 +97,11 @@ class Merger:
             self.DEFAULT_MASTER_DUEL,
         )
         self._finalize_master_duel(record)
+        # Ensure internal-only fields are not present in the final JSON
+        if 'has_effect' in record:
+            record.pop('has_effect', None)
         # Ensure numeric fields that should be integers are cast to int
-        self._ensure_int_fields(record, ("atk", "def", "level"))
+        self._ensure_int_fields(record, ("atk", "def", "level", "scale", "linkval"))
         return record
 
     def _ensure_int_fields(self, record: Dict[str, Any], fields: Iterable[str]) -> None:

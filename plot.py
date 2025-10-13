@@ -2,6 +2,12 @@ import matplotlib.pyplot as plt
 from collections import Counter
 import numpy as np
 import os
+from collections import Counter
+import re
+import nltk
+from nltk.corpus import stopwords
+import matplotlib.pyplot as plt
+
 class Plot:
     def __init__(self, card_map : dict, set_map : dict) -> None:
         self.card_map = card_map
@@ -20,7 +26,6 @@ class Plot:
                   rarities.append(rarity)
 
         rarity_counts = Counter(rarities)
-        print(rarity_counts)
 
         if not rarity_counts:
             print("No rarity data found")
@@ -43,7 +48,7 @@ class Plot:
         plt.savefig(output_path)
         plt.close()
 
-        print(f"Saved card rarity distribution plot to {output_path}")
+        # print(f"Saved card rarity distribution plot to {output_path}")
     
     def plot_card_attack_distribution(self) -> None:
         attack_values = []
@@ -54,7 +59,6 @@ class Plot:
             attack_values.append(attack)
 
         attack_counts = Counter(attack_values)
-        print(attack_counts)
 
         if not attack_counts:
             print("No attack data found")
@@ -76,7 +80,7 @@ class Plot:
         plt.savefig(output_path)
         plt.close()
 
-        print(f"Saved card attack distribution plot to {output_path}")
+        # print(f"Saved card attack distribution plot to {output_path}")
 
     def plot_card_defense_distribution(self) -> None:
         defense_values = []
@@ -88,7 +92,6 @@ class Plot:
                 defense_values.append(defense)
 
         defense_counts = Counter(defense_values)
-        print(defense_counts)
 
         if not defense_counts:
             print("No defense data found")
@@ -110,7 +113,7 @@ class Plot:
         plt.savefig(output_path)
         plt.close()
 
-        print(f"Saved card defense distribution plot to {output_path}")
+        # print(f"Saved card defense distribution plot to {output_path}")
 
     def plot_card_level_distribution(self) -> None:
         level_values = []
@@ -122,7 +125,6 @@ class Plot:
                 level_values.append(level)
 
         level_counts = Counter(level_values)
-        print(level_counts)
 
         if not level_counts:
             print("No level data found")
@@ -152,7 +154,7 @@ class Plot:
         plt.savefig(output_path)
         plt.close()
 
-        print(f"Saved card level distribution plot to {output_path}")
+        # print(f"Saved card level distribution plot to {output_path}")
 
     def plot_descripion_word_distribution(self) -> None:
         """
@@ -190,7 +192,7 @@ class Plot:
         plt.savefig(output_path)
         plt.close()
 
-        print(f"Saved description word-count distribution plot to {output_path}")
+        # print(f"Saved description word-count distribution plot to {output_path}")
 
     def plot_set_count_per_card_distribution(self) -> None:
         set_counts = []
@@ -200,80 +202,34 @@ class Plot:
             sets = card.get('set_ids', [])
             set_counts.append(len(sets))
 
-        set_count_freq = Counter(set_counts)
-        print(set_count_freq)
-
-        if not set_count_freq:
+        if not set_counts:
             print("No set count data found")
             return
 
-        labels, values = zip(*sorted(set_count_freq.items()))
+        max_count = max(set_counts)
+        min_count = min(set_counts)
+        avg_count = sum(set_counts) / len(set_counts)
+        median_count = np.median(set_counts)
 
-        # Ensure output directory exists
-        output_dir = "plots"
-        os.makedirs(output_dir, exist_ok=True)
-        output_path = os.path.join(output_dir, "set_count_per_card_distribution.png")
-
-        plt.figure(figsize=(10, 6))
-        if len(labels) > 30:
-            # Use a histogram for better visualization with many columns
-            plt.hist(set_counts, bins=30, color='orange', edgecolor='black')
-            plt.xlabel('Number of Sets per Card (binned)')
-        else:
-            # Use a bar chart for fewer columns
-            plt.bar(labels, values, color='orange', edgecolor='black')
-            plt.xlabel('Number of Sets per Card')
-        
-        plt.ylabel('Number of Cards')
-        plt.title('Distribution of Number of Sets per Card')
-        plt.xticks(rotation=45)
-        plt.tight_layout()
-        plt.savefig(output_path)
-        plt.close()
-
-        print(f"Saved set count per card distribution plot to {output_path}")
+        print(f"Set Count per Card - Max: {max_count}, Min: {min_count}, Avg: {avg_count:.2f}, Median: {median_count}")
 
     def plot_set_card_count_distribution(self) -> None:
         set_card_counts = []
-
-        # get set list
 
         for set_info in self.set_map.get('sets', []):
             cards = set_info.get('num_of_cards', [])
             set_card_counts.append(cards)
 
-        set_card_count_freq = Counter(set_card_counts)
-        print(set_card_count_freq)
-
-        if not set_card_count_freq:
+        if not set_card_counts:
             print("No set card count data found")
             return
 
-        labels, values = zip(*sorted(set_card_count_freq.items()))
+        max_count = max(set_card_counts)
+        min_count = min(set_card_counts)
+        avg_count = sum(set_card_counts) / len(set_card_counts)
+        median_count = np.median(set_card_counts)
 
-        # Ensure output directory exists
-        output_dir = "plots"
-        os.makedirs(output_dir, exist_ok=True)
-        output_path = os.path.join(output_dir, "set_card_count_distribution.png")
-
-        plt.figure(figsize=(10, 6))
-        if len(labels) > 30:
-            # Use a histogram for better visualization with many columns
-            plt.hist(set_card_counts, bins=30, color='purple', edgecolor='black')
-            plt.xlabel('Number of Cards in Set (binned)')
-        else:
-            # Use a bar chart for fewer columns
-            plt.bar(labels, values, color='purple', edgecolor='black')
-            plt.xlabel('Number of Cards in Set')
-        
-        plt.ylabel('Number of Sets')
-        plt.title('Distribution of Number of Cards per Set')
-        plt.xticks(rotation=45)
-        plt.tight_layout()
-        plt.savefig(output_path)
-        plt.close()
-
-        print(f"Saved set card count distribution plot to {output_path}")
+        print(f"Set Card Count - Max: {max_count}, Min: {min_count}, Avg: {avg_count:.2f}, Median: {median_count}")
 
     def plot_monster_atk_level_correlation(self) -> None:
         atk_values = []
@@ -306,7 +262,7 @@ class Plot:
         plt.savefig(output_path)
         plt.close()
 
-        print(f"Saved monster attack-level correlation plot to {output_path}")
+        # print(f"Saved monster attack-level correlation plot to {output_path}")
 
     def plot_monster_def_level_correlation(self) -> None:
         def_values = []
@@ -339,7 +295,7 @@ class Plot:
         plt.savefig(output_path)
         plt.close()
 
-        print(f"Saved monster defense-level correlation plot to {output_path}")
+        # print(f"Saved monster defense-level correlation plot to {output_path}")
 
     def plot_desc_word_count_release_year_correlation(self) -> None:
         word_counts = []
@@ -379,7 +335,7 @@ class Plot:
         plt.savefig(output_path)
         plt.close()
 
-        print(f"Saved description word count - release year correlation plot to {output_path}")
+        # print(f"Saved description word count - release year correlation plot to {output_path}")
 
     def plot_effect_count_word_count_correlation(self) -> None:
         effect_counts = []
@@ -422,7 +378,53 @@ class Plot:
         plt.savefig(output_path)
         plt.close()
 
-        print(f"Saved effect count - word count correlation plot to {output_path}")
+        # print(f"Saved effect count - word count correlation plot to {output_path}")
+        
+    def plot_top_10_words_in_descriptions(self) -> None:
+        """
+        Plot the top 10 most common words in card descriptions, excluding numbers and stop words.
+        Counts plural and singular forms as the same word.
+        """
+        # Make sure stopwords are downloaded
+        nltk.download('stopwords', quiet=True)
+        stop_words = set(stopwords.words('english'))
+        stop_words.add('per')  # Add custom stop word
+
+        word_counter = Counter()
+
+        # Collect words from both monsters and non-monsters descriptions
+        for card in self.card_map.get('monsters', []) + self.card_map.get('non_monsters', []):
+            desc = card.get('desc') or ''
+            # Extract words, exclude numbers
+            words = re.findall(r'\b[a-zA-Z]+\b', desc.lower())
+            # Remove stop words and convert plurals to singular
+            words = [word[:-1] if word.endswith('s') else word 
+                    for word in words if word not in stop_words]
+            word_counter.update(words)
+
+        if not word_counter:
+            print("No description data found")
+            return
+
+        most_common = word_counter.most_common(10)
+        labels, values = zip(*most_common)
+
+        # Ensure output directory exists
+        output_dir = "plots"
+        os.makedirs(output_dir, exist_ok=True)
+        output_path = os.path.join(output_dir, "top_10_words_in_descriptions.png")
+
+        plt.figure(figsize=(10, 6))
+        plt.bar(labels, values, color='orange', edgecolor='black')
+        plt.xlabel('Words')
+        plt.ylabel('Frequency')
+        plt.title('Top 10 Most Common Words in Card Descriptions')
+        plt.xticks(rotation=45)
+        plt.tight_layout()
+        plt.savefig(output_path)
+        plt.close()
+
+        # print(f"Saved top 10 words plot to {output_path}")
         
 
     def plot_all_distributions(self) -> None:
@@ -437,6 +439,7 @@ class Plot:
         self.plot_monster_def_level_correlation()
         self.plot_desc_word_count_release_year_correlation()
         self.plot_effect_count_word_count_correlation()
+        self.plot_top_10_words_in_descriptions()
 
 
         

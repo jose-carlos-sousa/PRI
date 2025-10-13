@@ -39,6 +39,8 @@ class Cleaner:
         cardsets_df = pd.read_csv(self.cardsets_path)
 
         cards_df = cards_df[~cards_df['type'].isin(self.excluded_types)]
+        
+        cards_df = cards_df.drop(columns=['has_effect'], errors='ignore')
         print(f"len before is {len(cards_df)}")
         if self.excluded_ids:
             print("hitting excluded ids")

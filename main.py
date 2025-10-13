@@ -1,5 +1,5 @@
 from cleaner import Cleaner
-from card_scraper import run_scraper
+from card_fetcher import run_scraper
 from merger import Merger
 from plot import Plot
 import json

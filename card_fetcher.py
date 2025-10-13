@@ -9,12 +9,12 @@ import re
 import os
 from urllib.parse import quote, urlparse
 
-class CardApiScraper:
+class CardApiFetcher:
     def __init__(
         self,
         request: Request,
         cards_path: str = "input_files/cards.csv",
-        output_file: str = "documents/scraped_data.json",
+        output_file: str = "documents/fetched_data.json",
         non_existent_ids: tuple[int, ...] = (101206080,)
     ):
         self.request = request
@@ -212,7 +212,7 @@ class CardApiScraper:
 
 @request
 def scrape_api(request: Request, data):
-    scraper = CardApiScraper(request)
+    scraper = CardApiFetcher(request)
     scraper.run()
 
 
