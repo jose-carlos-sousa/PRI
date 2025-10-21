@@ -6,7 +6,7 @@ class TextAnalyser:
         texts: a single string or a list of strings (card descriptions)
         """
         self.texts = texts if isinstance(texts, list) else [texts]
-        self.nlp = spacy.load("en_core_web_sm")
+        self.nlp = spacy.load("en_core_web_md")
 
     def keywords_by_pos(self):
         """
