@@ -1,21 +1,30 @@
 import json
 
-# Load original JSON
-with open("documents/card.json", "r", encoding="utf-8") as f:
+# --- Load original JSONs ---
+with open("m1-docs/card.json", "r", encoding="utf-8") as f:
     data = json.load(f)
+
+with open("m1-docs/set.json", "r", encoding="utf-8") as f:
+    sets_data = json.load(f)
+
+# If the file has a top-level "sets" key, extract the list
+if isinstance(sets_data, dict) and "sets" in sets_data:
+    sets_data = sets_data["sets"]
 
 flat_docs = []
 
-# Function to flatten nested objects
+# --- Build a lookup map for set information ---
+set_lookup = {s["id"]: s for s in sets_data}
+
+# --- Function to flatten nested objects ---
 def flatten_card(card, is_monster=True):
     flat = card.copy()
     flat["is_monster"] = is_monster
     
-    # Flatten card_effects if present
+    # --- Flatten card_effects ---
     effects = flat.pop("card_effects", {})
     if effects:
         flat["pendulum_effect"] = effects.get("pendulum_effect")
-        # Join monster_effect array into a string for simplicity
         flat["monster_effect"] = "|".join(effects.get("monster_effect", [])) if effects.get("monster_effect") else None
         flat["effect"] = "|".join(effects.get("effect", [])) if effects.get("effect") else None
     else:
@@ -23,7 +32,7 @@ def flatten_card(card, is_monster=True):
         flat["monster_effect"] = None
         flat["effect"] = None
 
-    # Flatten master_duel if present
+    # --- Flatten master_duel ---
     master_duel = flat.pop("master_duel", {})
     if master_duel:
         flat["md_rarity"] = master_duel.get("rarity")
@@ -36,18 +45,36 @@ def flatten_card(card, is_monster=True):
         flat["md_date"] = None
         flat["md_ban"] = None
 
+    # --- Replace set_ids with flattened set info ---
+    set_ids = flat.pop("set_ids", [])
+    sets = [set_lookup[sid] for sid in set_ids if sid in set_lookup]
+
+    # Flatten sets data into separate arrays
+    if sets:
+        flat["sets_id"] = [s["id"] for s in sets]
+        flat["sets_name"] = [s["set_name"] for s in sets]
+        flat["sets_code"] = [s["set_code"] for s in sets]
+        flat["sets_num_of_cards"] = [s["num_of_cards"] for s in sets]
+        flat["sets_tcg_date"] = [s["tcg_date"] for s in sets]
+    else:
+        flat["sets_id"] = []
+        flat["sets_name"] = []
+        flat["sets_code"] = []
+        flat["sets_num_of_cards"] = []
+        flat["sets_tcg_date"] = []
+
     return flat
 
-# Process monsters
+
+# --- Process all cards ---
 for card in data.get("monsters", []):
     flat_docs.append(flatten_card(card, is_monster=True))
 
-# Process non-monsters
 for card in data.get("non_monsters", []):
     flat_docs.append(flatten_card(card, is_monster=False))
 
-# Save flattened JSON
+# --- Save flattened JSON ---
 with open("cards_flat.json", "w", encoding="utf-8") as f:
     json.dump(flat_docs, f, ensure_ascii=False, indent=2)
 
-print(f"Flattened {len(flat_docs)} cards to cards_flat.json")
+print(f"✅ Flattened {len(flat_docs)} cards to cards_flat.json")

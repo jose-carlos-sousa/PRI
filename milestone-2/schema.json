@@ -1,0 +1,64 @@
+{
+  "add-field-type": [
+    {
+      "name": "text_general_lc",
+      "class": "solr.TextField",
+      "indexAnalyzer": {
+        "tokenizer": { "class": "solr.StandardTokenizerFactory" },
+        "filters": [
+          { "class": "solr.ASCIIFoldingFilterFactory", "preserveOriginal": true },
+          { "class": "solr.LowerCaseFilterFactory" }
+        ]
+      },
+      "queryAnalyzer": {
+        "tokenizer": { "class": "solr.StandardTokenizerFactory" },
+        "filters": [
+          { "class": "solr.ASCIIFoldingFilterFactory", "preserveOriginal": true },
+          { "class": "solr.LowerCaseFilterFactory" }
+        ]
+      }
+    }
+  ],
+
+  "add-field": [
+    { "name": "name", "type": "text_general_lc", "indexed": true, "stored": true },
+    { "name": "type", "type": "string", "indexed": true, "stored": true },
+    { "name": "desc", "type": "text_general_lc", "indexed": true, "stored": true },
+    { "name": "property", "type": "string", "indexed": true, "stored": true },
+    { "name": "effect", "type": "string", "multiValued": true, "indexed": true, "stored": true },
+    { "name": "monster_effect", "type": "string", "multiValued": true, "indexed": true, "stored": true },
+    { "name": "pendulum_effect", "type": "string", "multiValued": true, "indexed": true, "stored": true },
+    { "name": "archetype", "type": "string", "multiValued": true, "indexed": true, "stored": true },
+    { "name": "atk", "type": "pint", "indexed": true, "stored": true },
+    { "name": "def", "type": "pint", "indexed": true, "stored": true },
+    { "name": "level", "type": "pint", "indexed": true, "stored": true },
+    { "name": "race", "type": "string", "indexed": true, "stored": true },
+    { "name": "attribute", "type": "string", "indexed": true, "stored": true },
+    { "name": "ban_tcg", "type": "string", "indexed": true, "stored": true },
+    { "name": "ban_ocg", "type": "string", "indexed": true, "stored": true },
+    { "name": "ban_goat", "type": "string", "indexed": true, "stored": true },
+    { "name": "formats", "type": "string", "multiValued": true, "indexed": true, "stored": true },
+    { "name": "tcg_date", "type": "pdate", "indexed": true, "stored": true },
+    { "name": "ocg_date", "type": "pdate", "indexed": true, "stored": true },
+    { "name": "image_url", "type": "string", "indexed": false, "stored": true },
+    { "name": "image_url_small", "type": "string", "indexed": false, "stored": true },
+    { "name": "sets_name", "type": "string", "multiValued": true, "indexed": true, "stored": true },
+    { "name": "sets_code", "type": "string", "multiValued": true, "indexed": true, "stored": true },
+    { "name": "sets_tcg_date", "type": "pdate", "multiValued": true, "indexed": true, "stored": true },
+    { "name": "md_rarity", "type": "string", "indexed": true, "stored": true },
+    { "name": "md_craftable", "type": "boolean", "indexed": true, "stored": true },
+    { "name": "md_date", "type": "pdate", "indexed": true, "stored": true },
+    { "name": "md_ban", "type": "string", "indexed": true, "stored": true },
+    { "name": "staple", "type": "boolean", "indexed": true, "stored": true }
+  ],
+
+  "add-copy-field": [
+    { "source": "name", "dest": "_text_" },
+    { "source": "desc", "dest": "_text_" },
+    { "source": "archetype", "dest": "_text_" },
+    { "source": "effect", "dest": "_text_" },
+    { "source": "monster_effect", "dest": "_text_" },
+    { "source": "pendulum_effect", "dest": "_text_" },
+    { "source": "sets_name", "dest": "_text_" }
+  ]
+}

@@ -1,0 +1,37 @@
+#!/bin/bash
+
+# Variables
+CONTAINER_NAME="meic_solr"
+CORE_NAME="cards"
+SOLR_PORT=8983
+SCHEMA_FILE="schema.json"
+DOCS_FILE="cards_flat.json"
+
+# Stop and remove old container if exists
+docker stop $CONTAINER_NAME >/dev/null 2>&1
+docker rm $CONTAINER_NAME >/dev/null 2>&1
+
+# Start new Solr container
+docker run -d --name $CONTAINER_NAME -p $SOLR_PORT:8983 -v ${PWD}:/data solr:9 solr-precreate $CORE_NAME
+
+echo "Waiting for Solr to start..."
+for i in {1..30}; do
+  if curl --silent "http://localhost:${SOLR_PORT}/solr/${CORE_NAME}/admin/ping" | grep -q "OK"; then
+    echo "Solr is up!"
+    break
+  fi
+  echo -n "."
+  sleep 2
+done
+
+# Upload schema commands
+echo "Uploading custom schema..."
+curl -X POST -H 'Content-Type: application/json' --data-binary @"$SCHEMA_FILE" \
+  "http://localhost:$SOLR_PORT/solr/$CORE_NAME/schema"
+
+# Index documents
+echo "Indexing documents..."
+curl -X POST -H 'Content-Type: application/json' --data-binary @"$DOCS_FILE" \
+  "http://localhost:$SOLR_PORT/solr/$CORE_NAME/update?commit=true&wt=json"
+
+echo "Done! You can now query Solr at http://localhost:${SOLR_PORT}/solr/#/${CORE_NAME}/query"
