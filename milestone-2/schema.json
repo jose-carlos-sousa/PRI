@@ -4,14 +4,14 @@
       "name": "text_general_lc",
       "class": "solr.TextField",
       "indexAnalyzer": {
-        "tokenizer": { "class": "solr.StandardTokenizerFactory" },
+        "tokenizer": { "class": "solr.WhitespaceTokenizerFactory" },
         "filters": [
           { "class": "solr.ASCIIFoldingFilterFactory", "preserveOriginal": true },
           { "class": "solr.LowerCaseFilterFactory" }
         ]
       },
       "queryAnalyzer": {
-        "tokenizer": { "class": "solr.StandardTokenizerFactory" },
+        "tokenizer": { "class": "solr.WhitespaceTokenizerFactory" },
         "filters": [
           { "class": "solr.ASCIIFoldingFilterFactory", "preserveOriginal": true },
           { "class": "solr.LowerCaseFilterFactory" }
