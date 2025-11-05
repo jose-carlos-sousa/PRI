@@ -1,0 +1,9 @@
+{
+    "query": "send graveyard ;",
+    "params": {
+      "q.op": "AND",
+      "defType": "edismax"
+    },
+    "fields": "id,score"
+  }
+  

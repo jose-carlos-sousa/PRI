@@ -11,3 +11,10 @@ test.py
 
 # Ignore output files
 output/
+
+# Ignore junk in eval folder
+
+milestone-2/eval/.vscode/
+milestone-2/eval/myenv/
+milestone-2/eval/venv/
+milestone-2/eval/trec_eval/
