@@ -2,7 +2,8 @@
     "query": "send graveyard ;",
     "params": {
       "q.op": "AND",
-      "defType": "edismax"
+      "defType": "edismax",
+      "rows" : "25"
     },
     "fields": "id,score"
   }

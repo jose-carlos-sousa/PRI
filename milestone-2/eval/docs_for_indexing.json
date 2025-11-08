@@ -1,0 +1,2580 @@
+[
+  {
+    "id": "9888196",
+    "name": "Ally of Justice Decisive Armor",
+    "type": "Synchro Monster",
+    "desc": "1 Tuner + 2 or more non-Tuner monsters \n Once per turn, if your opponent controls a face-up LIGHT monster(s), you can activate 1 of these effects:\n● Select 1 Set card your opponent controls, and destroy it.\n● Send 1 card from your hand to the Graveyard to destroy all Spell/Trap Cards your opponent controls.\n● Send all cards in your hand to the Graveyard to look at your opponent's hand and send all LIGHT monsters in their hand to the Graveyard. Then, inflict damage to your opponent equal to the total ATK of the opponent's monsters sent to the Graveyard.",
+    "atk": 3300,
+    "def": 3300,
+    "level": 10,
+    "race": "Machine",
+    "attribute": "DARK",
+    "archetype": "Ally of Justice",
+    "image_url": "https://images.ygoprodeck.com/images/cards/9888196.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/9888196.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2010-09-25T00:00:00Z",
+    "ocg_date": "2009-07-01T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Ignition"
+    ],
+    "md_rarity": "UR",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "089e09d57dbd9a68383667eeb3ed84d1",
+      "1810bd1ffc31332ffb5d461c9ca23e35",
+      "c1ec5010cd242bfdc8adb23e84f9e5f8"
+    ],
+    "sets_name": [
+      "Hidden Arsenal: Chapter 1",
+      "Hidden Arsenal 3",
+      "Duel Terminal 3"
+    ],
+    "sets_code": [
+      "HAC1",
+      "HA03",
+      "DT03"
+    ],
+    "sets_num_of_cards": [
+      177,
+      60,
+      100
+    ],
+    "sets_tcg_date": [
+      "2022-02-24T00:00:00Z",
+      "2010-12-02T00:00:00Z",
+      "2010-09-25T00:00:00Z"
+    ],
+    "_root_": "9888196"
+  },
+  {
+    "id": "58685438",
+    "name": "Bicorn Re'em",
+    "type": "Effect Monster",
+    "desc": "If this card is sent to the Graveyard as a Synchro Material Monster for a Synchro Summon, send the top 2 cards from your opponent's Deck to the Graveyard.",
+    "atk": 800,
+    "def": 1600,
+    "level": 4,
+    "race": "Beast",
+    "attribute": "DARK",
+    "image_url": "https://images.ygoprodeck.com/images/cards/58685438.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/58685438.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2010-08-07T00:00:00Z",
+    "ocg_date": "2010-04-17T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Trigger"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "c26a8f93f8d9788c6c05dc7e23cf2973"
+    ],
+    "sets_name": [
+      "Duelist Revolution"
+    ],
+    "sets_code": [
+      "DREV"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2010-08-17T00:00:00Z"
+    ],
+    "_root_": "58685438"
+  },
+  {
+    "id": "36262024",
+    "name": "Black Dragon's Chick",
+    "type": "Effect Monster",
+    "desc": "You can send this face-up card you control to the Graveyard; Special Summon 1 \"Red-Eyes B. Dragon\" from your hand.",
+    "atk": 800,
+    "def": 500,
+    "level": 1,
+    "race": "Dragon",
+    "attribute": "DARK",
+    "archetype": "Red-Eyes",
+    "image_url": "https://images.ygoprodeck.com/images/cards/36262024.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/36262024.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "GOAT|OCG GOAT|Duel Links|Common Charity|Edison|Speed Duel|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2004-10-01T00:00:00Z",
+    "ocg_date": "2004-05-27T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Ignition"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "005eba16ef83bd8139478a7055c438c0",
+      "16143154c76b25b2a09a2dbabd987990",
+      "2d7607052b1bcb3e3d6e5cf92fab2a3a",
+      "506f3b6d6b69648933ac22ed31aa737b",
+      "51eeba1e5fd0972879c04cd0bc04ad7b",
+      "610fa05ae2b971af95aa19408657ad7b",
+      "6eec74d3f0e78dd2ca4634abcb3905b6",
+      "a45aeb55843ddcb4c659cec9a03c8489"
+    ],
+    "sets_name": [
+      "Legendary Collection 4: Joey's World Mega Pack",
+      "Dragons Collide Structure Deck",
+      "Soul of the Duelist",
+      "Dark Revelation Volume 3",
+      "Legendary Duelists: Season 1",
+      "Speed Duel GX: Duelists of Shadows",
+      "Structure Deck: Dragon's Roar",
+      "OTS Tournament Pack 3"
+    ],
+    "sets_code": [
+      "LCJW",
+      "SDDC",
+      "SOD",
+      "DR3",
+      "LDS1",
+      "SGX3",
+      "SD1",
+      "OP03"
+    ],
+    "sets_num_of_cards": [
+      298,
+      40,
+      60,
+      240,
+      121,
+      221,
+      28,
+      27
+    ],
+    "sets_tcg_date": [
+      "2013-10-11T00:00:00Z",
+      "2012-02-03T00:00:00Z",
+      "2004-10-01T00:00:00Z",
+      "2006-11-25T00:00:00Z",
+      "2020-07-02T00:00:00Z",
+      "2023-03-30T00:00:00Z",
+      "2005-01-01T00:00:00Z",
+      "2016-11-17T00:00:00Z"
+    ],
+    "_root_": "36262024"
+  },
+  {
+    "id": "36569343",
+    "name": "Brushfire Knight",
+    "type": "Effect Monster",
+    "desc": "When a FIRE monster is destroyed and sent to your Graveyard: Send 1 FIRE monster from your Deck to the Graveyard. When this card is destroyed and sent to the Graveyard: Send 1 FIRE monster from your Deck to the Graveyard. You can only use 1 \"Brushfire Knight\" effect per turn, and only once that turn.",
+    "atk": 1400,
+    "def": 1200,
+    "level": 4,
+    "race": "Warrior",
+    "attribute": "FIRE",
+    "image_url": "https://images.ygoprodeck.com/images/cards/36569343.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/36569343.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2013-01-25T00:00:00Z",
+    "ocg_date": "2012-11-17T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Trigger|Trigger|Condition"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "11f376749f8e6a1595fc008a21e2f562"
+    ],
+    "sets_name": [
+      "Cosmo Blazer"
+    ],
+    "sets_code": [
+      "CBLZ"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2013-01-25T00:00:00Z"
+    ],
+    "_root_": "36569343"
+  },
+  {
+    "id": "23857661",
+    "name": "Bujingi Fox",
+    "type": "Effect Monster",
+    "desc": "During either player's turn: You can banish this card from your Graveyard and send 1 \"Bujin\" monster from your hand to the Graveyard; you take no damage this turn.",
+    "atk": 200,
+    "def": 2100,
+    "level": 4,
+    "race": "Beast",
+    "attribute": "LIGHT",
+    "archetype": "Bujin",
+    "image_url": "https://images.ygoprodeck.com/images/cards/23857661.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/23857661.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2014-01-24T00:00:00Z",
+    "ocg_date": "2013-11-16T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Quick"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "7224e82da41ec50ae719fcc99fec38b6",
+      "d1d91028d9f2df773282a0d154ab9fd5"
+    ],
+    "sets_name": [
+      "2014 Mega-Tin Mega Pack",
+      "Legacy of the Valiant"
+    ],
+    "sets_code": [
+      "MP14",
+      "LVAL"
+    ],
+    "sets_num_of_cards": [
+      247,
+      100
+    ],
+    "sets_tcg_date": [
+      "2014-08-28T00:00:00Z",
+      "2014-01-24T00:00:00Z"
+    ],
+    "_root_": "23857661"
+  },
+  {
+    "id": "11958188",
+    "name": "Bujingi Raven",
+    "type": "Effect Monster",
+    "desc": "When a \"Bujin\" monster you control is destroyed by battle with an opponent's monster and sent to your Graveyard: You can send this card from your hand to the Graveyard; destroy that opponent's monster.",
+    "atk": 1600,
+    "def": 900,
+    "level": 4,
+    "race": "Winged Beast",
+    "attribute": "LIGHT",
+    "archetype": "Bujin",
+    "image_url": "https://images.ygoprodeck.com/images/cards/11958188.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/11958188.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2013-11-08T00:00:00Z",
+    "ocg_date": "2014-09-13T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Trigger"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "36fba37f7f69570e005ac86f86f6bf8a",
+      "7224e82da41ec50ae719fcc99fec38b6"
+    ],
+    "sets_name": [
+      "Shadow Specters",
+      "2014 Mega-Tin Mega Pack"
+    ],
+    "sets_code": [
+      "SHSP",
+      "MP14"
+    ],
+    "sets_num_of_cards": [
+      100,
+      247
+    ],
+    "sets_tcg_date": [
+      "2013-11-08T00:00:00Z",
+      "2014-08-28T00:00:00Z"
+    ],
+    "_root_": "11958188"
+  },
+  {
+    "id": "65496056",
+    "name": "Codarus",
+    "type": "Effect Monster",
+    "desc": "You can send 1 face-up \"Umi\" you control to the Graveyard to target up to 2 cards your opponent controls; send those targets to the Graveyard.",
+    "atk": 1400,
+    "def": 1200,
+    "level": 4,
+    "race": "Sea Serpent",
+    "attribute": "WATER",
+    "archetype": "Umi",
+    "image_url": "https://images.ygoprodeck.com/images/cards/65496056.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/65496056.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2010-02-12T00:00:00Z",
+    "ocg_date": "2009-11-14T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Ignition"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "943e0e1c5540e4f842d0edfa0831739f",
+      "ede03e9cb79e96eccb6afc8855212d72"
+    ],
+    "sets_name": [
+      "Absolute Powerforce",
+      "Realm of the Sea Emperor Structure Deck"
+    ],
+    "sets_code": [
+      "ABPF",
+      "SDRE"
+    ],
+    "sets_num_of_cards": [
+      100,
+      39
+    ],
+    "sets_tcg_date": [
+      "2010-02-12T00:00:00Z",
+      "2012-10-11T00:00:00Z"
+    ],
+    "_root_": "65496056"
+  },
+  {
+    "id": "91596726",
+    "name": "Dark Crusader",
+    "type": "Effect Monster",
+    "desc": "You can send 1 DARK monster from your hand to the Graveyard; this card gains 400 ATK.",
+    "atk": 1600,
+    "def": 200,
+    "level": 4,
+    "race": "Warrior",
+    "attribute": "DARK",
+    "image_url": "https://images.ygoprodeck.com/images/cards/91596726.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/91596726.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2008-01-26T00:00:00Z",
+    "ocg_date": "2007-11-23T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Ignition"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "47c711dd929549af8f8079167dfc6814",
+      "87061e9044e7d0528e8b60c21adb0874",
+      "87061e9044e7d0528e8b60c21adb0874"
+    ],
+    "sets_name": [
+      "Phantom Darkness",
+      "Battle Pack 3: Monster League",
+      "Battle Pack 3: Monster League"
+    ],
+    "sets_code": [
+      "PTDN",
+      "BP03",
+      "BP03"
+    ],
+    "sets_num_of_cards": [
+      100,
+      237,
+      237
+    ],
+    "sets_tcg_date": [
+      "2008-02-13T00:00:00Z",
+      "2014-07-31T00:00:00Z",
+      "2014-07-31T00:00:00Z"
+    ],
+    "_root_": "91596726"
+  },
+  {
+    "id": "93431862",
+    "name": "Destiny HERO - Dunker",
+    "type": "Effect Monster",
+    "desc": "You can send 1 \"Destiny HERO\" card from your hand to the Graveyard; inflict 500 damage to your opponent.",
+    "atk": 1200,
+    "def": 1700,
+    "level": 4,
+    "race": "Warrior",
+    "attribute": "DARK",
+    "archetype": "Destiny HERO",
+    "image_url": "https://images.ygoprodeck.com/images/cards/93431862.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/93431862.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2008-01-26T00:00:00Z",
+    "ocg_date": "2007-11-23T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Ignition"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "47c711dd929549af8f8079167dfc6814",
+      "a3d60a924aaac2198910dd569b21264f"
+    ],
+    "sets_name": [
+      "Phantom Darkness",
+      "Legendary Collection 2: The Duel Academy Years Mega Pack"
+    ],
+    "sets_code": [
+      "PTDN",
+      "LCGX"
+    ],
+    "sets_num_of_cards": [
+      100,
+      266
+    ],
+    "sets_tcg_date": [
+      "2008-02-13T00:00:00Z",
+      "2011-10-04T00:00:00Z"
+    ],
+    "_root_": "93431862"
+  },
+  {
+    "id": "35195612",
+    "name": "Dust Knight",
+    "type": "Flip Effect Monster",
+    "desc": "FLIP: Send 1 EARTH monster from your Deck to the Graveyard.",
+    "atk": 1400,
+    "def": 1200,
+    "level": 4,
+    "race": "Warrior",
+    "attribute": "EARTH",
+    "image_url": "https://images.ygoprodeck.com/images/cards/35195612.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/35195612.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Speed Duel|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2012-08-18T00:00:00Z",
+    "ocg_date": "2012-04-14T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Flip"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "278c22fd91c8375f5f21a3ace166ef30"
+    ],
+    "sets_name": [
+      "Return of the Duelist"
+    ],
+    "sets_code": [
+      "REDU"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2012-08-24T00:00:00Z"
+    ],
+    "_root_": "35195612"
+  },
+  {
+    "id": "24040093",
+    "name": "Fabled Grimro",
+    "type": "Effect Monster",
+    "desc": "If you control a face-up \"Fabled\" monster: You can send this card from your hand to the Graveyard; add 1 \"Fabled\" monster from your Deck to your hand, except \"Fabled Grimro\".",
+    "atk": 1700,
+    "def": 1000,
+    "level": 4,
+    "race": "Fiend",
+    "attribute": "LIGHT",
+    "archetype": "Fabled",
+    "image_url": "https://images.ygoprodeck.com/images/cards/24040093.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/24040093.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2010-05-25T00:00:00Z",
+    "ocg_date": "2008-12-04T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Ignition"
+    ],
+    "md_rarity": "SR",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "089e09d57dbd9a68383667eeb3ed84d1",
+      "30a5aa12009479ffc7ef005141fdf0dc",
+      "49089d468efc28d7fe77a27adc970b2d",
+      "4e30336ae55065a38d6b52c8a8ff0112",
+      "b7883e689e96ab505c94660a6e6afd43"
+    ],
+    "sets_name": [
+      "Hidden Arsenal: Chapter 1",
+      "OTS Tournament Pack 15 (POR)",
+      "Gold Series: Haunted Mine",
+      "Hidden Arsenal 2",
+      "Duel Terminal 2"
+    ],
+    "sets_code": [
+      "HAC1",
+      "OP15",
+      "GLD5",
+      "HA02",
+      "DT02"
+    ],
+    "sets_num_of_cards": [
+      177,
+      36,
+      55,
+      60,
+      100
+    ],
+    "sets_tcg_date": [
+      "2022-02-24T00:00:00Z",
+      "2021-02-18T00:00:00Z",
+      "2012-06-07T00:00:00Z",
+      "2010-07-15T00:00:00Z",
+      "2010-05-25T00:00:00Z"
+    ],
+    "_root_": "24040093"
+  },
+  {
+    "id": "32271987",
+    "name": "Featherizer",
+    "type": "Effect Monster",
+    "desc": "When this card is destroyed by battle and sent to the Graveyard, you can send 1 Gemini monster from your Deck to the Graveyard and draw 1 card.",
+    "atk": 700,
+    "def": 1100,
+    "level": 2,
+    "race": "Spellcaster",
+    "attribute": "WIND",
+    "image_url": "https://images.ygoprodeck.com/images/cards/32271987.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/32271987.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2009-10-23T00:00:00Z",
+    "ocg_date": "2009-06-20T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Trigger"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "f5babc8a93c3b1c7f360c0c0ba41b9f2"
+    ],
+    "sets_name": [
+      "Warriors' Strike Structure Deck"
+    ],
+    "sets_code": [
+      "SDWS"
+    ],
+    "sets_num_of_cards": [
+      38
+    ],
+    "sets_tcg_date": [
+      "2009-10-23T00:00:00Z"
+    ],
+    "_root_": "32271987"
+  },
+  {
+    "id": "18698739",
+    "name": "Garbage Ogre",
+    "type": "Effect Monster",
+    "desc": "You can send this card from your hand to the Graveyard; add 1 \"Garbage Lord\" from your Deck to your hand. You can only use the effect of \"Garbage Ogre\" once per turn.",
+    "atk": 800,
+    "def": 1300,
+    "level": 3,
+    "race": "Fiend",
+    "attribute": "DARK",
+    "image_url": "https://images.ygoprodeck.com/images/cards/18698739.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/18698739.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2013-01-25T00:00:00Z",
+    "ocg_date": "2012-11-17T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Ignition|Condition"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "11f376749f8e6a1595fc008a21e2f562"
+    ],
+    "sets_name": [
+      "Cosmo Blazer"
+    ],
+    "sets_code": [
+      "CBLZ"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2013-01-25T00:00:00Z"
+    ],
+    "_root_": "18698739"
+  },
+  {
+    "id": "4904812",
+    "name": "Genex Undine",
+    "type": "Effect Monster",
+    "desc": "When this card is Normal Summoned: You can send 1 WATER monster from your Deck to the Graveyard; add 1 \"Genex Controller\" from your Deck to your hand.",
+    "atk": 1200,
+    "def": 600,
+    "level": 3,
+    "race": "Aqua",
+    "attribute": "WATER",
+    "archetype": "Genex",
+    "image_url": "https://images.ygoprodeck.com/images/cards/4904812.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/4904812.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2010-01-29T00:00:00Z",
+    "ocg_date": "2008-06-24T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Trigger"
+    ],
+    "md_rarity": "SR",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "25faa22a25f97f68dc20286592c32d54",
+      "344372b1285448ad3260fa0505276af7",
+      "647de2b20c9fe9eb747ef1e0198f5c2f",
+      "bcf20e78948fb5b90ef26f3b73f4c4fe",
+      "d3b8127b599bea9b513dcd72fada35a2"
+    ],
+    "sets_name": [
+      "Structure Deck: Freezing Chains",
+      "Astral Pack One",
+      "OTS Tournament Pack 25",
+      "The Shining Darkness",
+      "Duel Terminal 1"
+    ],
+    "sets_code": [
+      "SDFC",
+      "AP01",
+      "OP25",
+      "TSHD",
+      "DT01"
+    ],
+    "sets_num_of_cards": [
+      46,
+      25,
+      27,
+      100,
+      100
+    ],
+    "sets_tcg_date": [
+      "2021-02-18T00:00:00Z",
+      "2012-11-23T00:00:00Z",
+      "2024-06-12T00:00:00Z",
+      "2010-05-07T00:00:00Z",
+      "2010-01-29T00:00:00Z"
+    ],
+    "_root_": "4904812"
+  },
+  {
+    "id": "75830094",
+    "name": "Horus the Black Flame Dragon LV4",
+    "type": "Effect Monster",
+    "desc": "Control of this face-up card cannot switch. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 \"Horus the Black Flame Dragon LV6\" from your hand or Deck.",
+    "atk": 1600,
+    "def": 1000,
+    "level": 4,
+    "race": "Dragon",
+    "attribute": "FIRE",
+    "archetype": "Horus the Black Flame Dragon",
+    "image_url": "https://images.ygoprodeck.com/images/cards/75830094.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/75830094.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "GOAT|OCG GOAT|Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2004-10-01T00:00:00Z",
+    "ocg_date": "2004-05-27T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Continuous|Trigger"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "2d7607052b1bcb3e3d6e5cf92fab2a3a",
+      "2d7607052b1bcb3e3d6e5cf92fab2a3a",
+      "506f3b6d6b69648933ac22ed31aa737b",
+      "7c6e77a5a83de29d749226ae0eb952f2",
+      "e78f7804bd645ab944d512f17007ac94"
+    ],
+    "sets_name": [
+      "Soul of the Duelist",
+      "Soul of the Duelist",
+      "Dark Revelation Volume 3",
+      "Legendary Collection 3: Yugi's World Mega Pack",
+      "Starter Deck: Kaiba Reloaded"
+    ],
+    "sets_code": [
+      "SOD",
+      "SOD",
+      "DR3",
+      "LCYW",
+      "YSKR"
+    ],
+    "sets_num_of_cards": [
+      60,
+      60,
+      240,
+      306,
+      48
+    ],
+    "sets_tcg_date": [
+      "2004-10-01T00:00:00Z",
+      "2004-10-01T00:00:00Z",
+      "2006-11-25T00:00:00Z",
+      "2012-09-29T00:00:00Z",
+      "2013-12-06T00:00:00Z"
+    ],
+    "_root_": "75830094"
+  },
+  {
+    "id": "11224103",
+    "name": "Horus the Black Flame Dragon LV6",
+    "type": "Effect Monster",
+    "desc": "This card is unaffected by Spell effects. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 \"Horus the Black Flame Dragon LV8\" from your hand or Deck.",
+    "atk": 2300,
+    "def": 1600,
+    "level": 6,
+    "race": "Dragon",
+    "attribute": "FIRE",
+    "archetype": "Horus the Black Flame Dragon",
+    "image_url": "https://images.ygoprodeck.com/images/cards/11224103.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/11224103.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "GOAT|OCG GOAT|Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2004-10-01T00:00:00Z",
+    "ocg_date": "2004-05-27T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Continuous|Trigger"
+    ],
+    "md_rarity": "SR",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "2d7607052b1bcb3e3d6e5cf92fab2a3a",
+      "2d7607052b1bcb3e3d6e5cf92fab2a3a",
+      "506f3b6d6b69648933ac22ed31aa737b",
+      "7c6e77a5a83de29d749226ae0eb952f2",
+      "e78f7804bd645ab944d512f17007ac94",
+      "ea07a957ab3d336738895f9a03d805a0"
+    ],
+    "sets_name": [
+      "Soul of the Duelist",
+      "Soul of the Duelist",
+      "Dark Revelation Volume 3",
+      "Legendary Collection 3: Yugi's World Mega Pack",
+      "Starter Deck: Kaiba Reloaded",
+      "Rise of the Dragon Lords Structure Deck"
+    ],
+    "sets_code": [
+      "SOD",
+      "SOD",
+      "DR3",
+      "LCYW",
+      "YSKR",
+      "SDRL"
+    ],
+    "sets_num_of_cards": [
+      60,
+      60,
+      240,
+      306,
+      48,
+      37
+    ],
+    "sets_tcg_date": [
+      "2004-10-01T00:00:00Z",
+      "2004-10-01T00:00:00Z",
+      "2006-11-25T00:00:00Z",
+      "2012-09-29T00:00:00Z",
+      "2013-12-06T00:00:00Z",
+      "2007-10-24T00:00:00Z"
+    ],
+    "_root_": "11224103"
+  },
+  {
+    "id": "41201555",
+    "name": "Koa'ki Meiru Gravirose",
+    "type": "Effect Monster",
+    "desc": "During each of your End Phases, destroy this card unless you send 1 \"Iron Core of Koa'ki Meiru\" from your hand to the Graveyard or reveal 1 Plant-Type monster in you hand. During each of your Standby Phases, you can send 1 Level 3 or lower monster from your Deck to your Graveyard.",
+    "atk": 1900,
+    "def": 1300,
+    "level": 4,
+    "race": "Plant",
+    "attribute": "FIRE",
+    "archetype": "Koa'ki Meiru",
+    "image_url": "https://images.ygoprodeck.com/images/cards/41201555.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/41201555.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2009-09-01T00:00:00Z",
+    "ocg_date": "2010-09-18T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Maintenance cost|Trigger"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "d7c08b76e22c8b8f0f7a0420db701869",
+      "d7c08b76e22c8b8f0f7a0420db701869"
+    ],
+    "sets_name": [
+      "Ancient Prophecy",
+      "Ancient Prophecy"
+    ],
+    "sets_code": [
+      "ANPR",
+      "ANPR"
+    ],
+    "sets_num_of_cards": [
+      100,
+      100
+    ],
+    "sets_tcg_date": [
+      "2009-09-01T00:00:00Z",
+      "2009-09-01T00:00:00Z"
+    ],
+    "_root_": "41201555"
+  },
+  {
+    "id": "54520292",
+    "name": "Koa'ki Meiru Ice",
+    "type": "Effect Monster",
+    "desc": "During each of your End Phases, destroy this card unless you send 1 \"Iron Core of Koa'ki Meiru\" from your hand to the Graveyard or reveal 1 Continuous Spell Card in your hand. You can send 1 card from your hand to the Graveyard to destroy 1 Special Summoned monster on the field.",
+    "atk": 1900,
+    "def": 1200,
+    "level": 4,
+    "race": "Aqua",
+    "attribute": "WATER",
+    "archetype": "Koa'ki Meiru",
+    "image_url": "https://images.ygoprodeck.com/images/cards/54520292.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/54520292.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2009-05-02T00:00:00Z",
+    "ocg_date": "2009-02-14T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Maintenance cost|Ignition"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "fdd13ad84bdd9683494dc76350b2d95c"
+    ],
+    "sets_name": [
+      "Raging Battle"
+    ],
+    "sets_code": [
+      "RGBT"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2009-05-12T00:00:00Z"
+    ],
+    "_root_": "54520292"
+  },
+  {
+    "id": "74576482",
+    "name": "Koa'ki Meiru Sea Panther",
+    "type": "Effect Monster",
+    "desc": "During each of your End Phases, destroy this card unless you send 1 \"Iron Core of Koa'ki Meiru\" from your hand to the Graveyard or reveal 1 WATER monster in your hand. Once per turn, you can send 1 \"Iron Core of Koa'ki Meiru\" from your hand to the Graveyard to return 1 Spell Card from your Graveyard to the top of your Deck.",
+    "atk": 1900,
+    "def": 1200,
+    "level": 4,
+    "race": "Sea Serpent",
+    "attribute": "WATER",
+    "archetype": "Koa'ki Meiru",
+    "image_url": "https://images.ygoprodeck.com/images/cards/74576482.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/74576482.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2009-11-17T00:00:00Z",
+    "ocg_date": "2009-07-18T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Maintenance cost|Ignition"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "e33e67044e1bae69ae876cf013cfdb5b"
+    ],
+    "sets_name": [
+      "Stardust Overdrive"
+    ],
+    "sets_code": [
+      "SOVR"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2009-11-17T00:00:00Z"
+    ],
+    "_root_": "74576482"
+  },
+  {
+    "id": "46404281",
+    "name": "Laval Magma Cannoneer",
+    "type": "Effect Monster",
+    "desc": "Up to twice per turn: You can send 1 FIRE monster from your hand to the Graveyard; inflict 500 damage to your opponent.",
+    "atk": 1700,
+    "def": 200,
+    "level": 4,
+    "race": "Pyro",
+    "attribute": "FIRE",
+    "archetype": "Laval",
+    "image_url": "https://images.ygoprodeck.com/images/cards/46404281.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/46404281.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2011-08-06T00:00:00Z",
+    "ocg_date": "2011-04-16T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Ignition"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "b4481b68a8ce80f89ab590babd81f1d6"
+    ],
+    "sets_name": [
+      "Generation Force"
+    ],
+    "sets_code": [
+      "GENF"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2011-08-16T00:00:00Z"
+    ],
+    "_root_": "46404281"
+  },
+  {
+    "id": "89893715",
+    "name": "Laval Miller",
+    "type": "Effect Monster",
+    "desc": "When this card is destroyed by battle and sent to the Graveyard: You can send 2 \"Laval\" monsters from your Deck to the Graveyard.",
+    "atk": 300,
+    "def": 400,
+    "level": 3,
+    "race": "Pyro",
+    "attribute": "FIRE",
+    "archetype": "Laval",
+    "image_url": "https://images.ygoprodeck.com/images/cards/89893715.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/89893715.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2011-05-29T00:00:00Z",
+    "ocg_date": "2010-04-27T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Trigger"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "09ce0386f2a41a163a672ad1f91c1597",
+      "a7f06845aad10dca0a4793da01b87590"
+    ],
+    "sets_name": [
+      "Duel Terminal 5a",
+      "Hidden Arsenal 5: Steelswarm Invasion"
+    ],
+    "sets_code": [
+      "DT05",
+      "HA05"
+    ],
+    "sets_num_of_cards": [
+      50,
+      60
+    ],
+    "sets_tcg_date": [
+      "2011-05-29T00:00:00Z",
+      "2011-12-01T00:00:00Z"
+    ],
+    "_root_": "89893715"
+  },
+  {
+    "id": "45939611",
+    "name": "Little Fairy",
+    "type": "Effect Monster",
+    "desc": "Up to twice per turn: You can send 1 card from your hand to the Graveyard; increase this card's Level by 1.",
+    "atk": 800,
+    "def": 800,
+    "level": 3,
+    "race": "Fairy",
+    "attribute": "LIGHT",
+    "image_url": "https://images.ygoprodeck.com/images/cards/45939611.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/45939611.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2013-05-17T00:00:00Z",
+    "ocg_date": "2013-02-16T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Ignition"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "9ad67ed30f031e35ee6c4118e04bc352"
+    ],
+    "sets_name": [
+      "Lord of the Tachyon Galaxy"
+    ],
+    "sets_code": [
+      "LTGY"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2013-05-17T00:00:00Z"
+    ],
+    "_root_": "45939611"
+  },
+  {
+    "id": "14255590",
+    "name": "Malice Ascendant",
+    "type": "Effect Monster",
+    "desc": "During your opponent's Standby Phase, send 1 card from the top of their Deck to the Graveyard for each \"Malice Ascendant\" in your Graveyard.",
+    "atk": 700,
+    "def": 1000,
+    "level": 4,
+    "race": "Zombie",
+    "attribute": "DARK",
+    "image_url": "https://images.ygoprodeck.com/images/cards/14255590.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/14255590.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2006-02-18T00:00:00Z",
+    "ocg_date": "2005-11-17T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Trigger"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "d2b619ff7fb17c3f10a9aef1eb386f99",
+      "e748b854ba70343861902208384941cd"
+    ],
+    "sets_name": [
+      "Shadow of Infinity",
+      "Dark Revelation Volume 4"
+    ],
+    "sets_code": [
+      "SOI",
+      "DR04"
+    ],
+    "sets_num_of_cards": [
+      60,
+      245
+    ],
+    "sets_tcg_date": [
+      "2006-02-18T00:00:00Z",
+      "2007-11-14T00:00:00Z"
+    ],
+    "_root_": "14255590"
+  },
+  {
+    "id": "61791132",
+    "name": "Malicevorous Fork",
+    "type": "Effect Monster",
+    "desc": "You can send 1 other Fiend-Type monster from your hand to the Graveyard; Special Summon this card from your hand.",
+    "atk": 400,
+    "def": 400,
+    "level": 2,
+    "race": "Fiend",
+    "attribute": "DARK",
+    "archetype": "Malicevorous",
+    "image_url": "https://images.ygoprodeck.com/images/cards/61791132.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/61791132.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2013-11-08T00:00:00Z",
+    "ocg_date": "2013-07-20T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Ignition"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "36fba37f7f69570e005ac86f86f6bf8a",
+      "7224e82da41ec50ae719fcc99fec38b6"
+    ],
+    "sets_name": [
+      "Shadow Specters",
+      "2014 Mega-Tin Mega Pack"
+    ],
+    "sets_code": [
+      "SHSP",
+      "MP14"
+    ],
+    "sets_num_of_cards": [
+      100,
+      247
+    ],
+    "sets_tcg_date": [
+      "2013-11-08T00:00:00Z",
+      "2014-08-28T00:00:00Z"
+    ],
+    "_root_": "61791132"
+  },
+  {
+    "id": "40164421",
+    "name": "Minerva, Lightsworn Maiden",
+    "type": "Tuner Monster",
+    "desc": "When this card is Normal Summoned: You can add 1 LIGHT Dragon-Type monster from your Deck to your hand, whose Level is less than or equal to the total number of \"Lightsworn\" monsters with different names in your Graveyard. If this card is sent from the hand or Deck to the Graveyard: Send the top card of your Deck to the Graveyard. During each of your End Phases: Send the top 2 cards of your Deck to the Graveyard.",
+    "atk": 800,
+    "def": 200,
+    "level": 3,
+    "race": "Spellcaster",
+    "attribute": "LIGHT",
+    "archetype": "Lightsworn",
+    "image_url": "https://images.ygoprodeck.com/images/cards/40164421.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/40164421.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2014-06-27T00:00:00Z",
+    "ocg_date": "2013-11-23T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Trigger|Trigger|Trigger"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "74d268a12a33e082dcee71b249e4402b"
+    ],
+    "sets_name": [
+      "Realm of Light Structure Deck"
+    ],
+    "sets_code": [
+      "SDLI"
+    ],
+    "sets_num_of_cards": [
+      36
+    ],
+    "sets_tcg_date": [
+      "2014-06-27T00:00:00Z"
+    ],
+    "_root_": "40164421"
+  },
+  {
+    "id": "86346643",
+    "name": "Rainbow Neos",
+    "type": "Fusion Monster",
+    "desc": "\"Elemental HERO Neos\" + 1 \"Ultimate Crystal\" monster\nMust be Fusion Summoned with the above Fusion Material Monsters and cannot be Special Summoned by other ways. Once per turn: You can activate 1 of these effects. ● Send 1 monster you control to the Graveyard; shuffle all monsters your opponent controls into the Deck. ● Send 1 Spell/Trap Card you control to the Graveyard; shuffle all Spell and Trap Cards your opponent controls into the Deck. ● Send 1 card from the top of your Deck to the Graveyard; shuffle all cards in your opponent's Graveyard into the Deck.",
+    "atk": 4500,
+    "def": 3000,
+    "level": 10,
+    "race": "Warrior",
+    "attribute": "LIGHT",
+    "archetype": "Elemental HERO",
+    "image_url": "https://images.ygoprodeck.com/images/cards/86346643.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/86346643.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2008-01-26T00:00:00Z",
+    "ocg_date": "2007-11-23T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Summoning condition|Ignition"
+    ],
+    "md_rarity": "SR",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "47c711dd929549af8f8079167dfc6814",
+      "47c711dd929549af8f8079167dfc6814",
+      "9abce9ef0212d134c70a05c322b2dd94",
+      "a3d60a924aaac2198910dd569b21264f",
+      "f4b6bdbdc3361f9317a9ffdea5f6d8ce"
+    ],
+    "sets_name": [
+      "Phantom Darkness",
+      "Phantom Darkness",
+      "Maximum Gold: El Dorado",
+      "Legendary Collection 2: The Duel Academy Years Mega Pack",
+      "Ra Yellow Mega Pack"
+    ],
+    "sets_code": [
+      "PTDN",
+      "PTDN",
+      "MGED",
+      "LCGX",
+      "RYMP"
+    ],
+    "sets_num_of_cards": [
+      100,
+      100,
+      152,
+      266,
+      113
+    ],
+    "sets_tcg_date": [
+      "2008-02-13T00:00:00Z",
+      "2008-02-13T00:00:00Z",
+      "2021-11-18T00:00:00Z",
+      "2011-10-04T00:00:00Z",
+      "2012-02-17T00:00:00Z"
+    ],
+    "_root_": "86346643"
+  },
+  {
+    "id": "1995985",
+    "name": "Silent Swordsman LV3",
+    "type": "Effect Monster",
+    "desc": "Negate your opponent's Spell effects that target this card. During your Standby Phase: You can send this face-up card to the Graveyard; Special Summon 1 \"Silent Swordsman LV5\" from your hand or Deck. You cannot activate this effect the turn this card is Summoned or flipped face-up.",
+    "atk": 1000,
+    "def": 1000,
+    "level": 3,
+    "race": "Warrior",
+    "attribute": "LIGHT",
+    "archetype": "Silent Swordsman",
+    "image_url": "https://images.ygoprodeck.com/images/cards/1995985.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/1995985.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "GOAT|OCG GOAT|Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2004-11-20T00:00:00Z",
+    "ocg_date": "2004-08-05T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Continuous|Trigger|Condition"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "09ce0386f2a41a163a672ad1f91c1597",
+      "506f3b6d6b69648933ac22ed31aa737b",
+      "7c6e77a5a83de29d749226ae0eb952f2",
+      "8a855211e1f7cd0dcdb133b3b1f118c3",
+      "8a855211e1f7cd0dcdb133b3b1f118c3",
+      "ace9d41afbfc03402c03df6917a946f0",
+      "b6a053e6532fd01877970f36bf03a6d1",
+      "dd08e43806a421b68de5f930130966ea"
+    ],
+    "sets_name": [
+      "Duel Terminal 5a",
+      "Dark Revelation Volume 3",
+      "Legendary Collection 3: Yugi's World Mega Pack",
+      "Rise of Destiny",
+      "Rise of Destiny",
+      "Duelist Pack: Rivals of the Pharaoh",
+      "Yugi's Legendary Decks",
+      "Starter Deck: Yugi Reloaded"
+    ],
+    "sets_code": [
+      "DT05",
+      "DR3",
+      "LCYW",
+      "RDS",
+      "RDS",
+      "DPRP",
+      "YGLD",
+      "YSYR"
+    ],
+    "sets_num_of_cards": [
+      50,
+      240,
+      306,
+      60,
+      60,
+      46,
+      126,
+      46
+    ],
+    "sets_tcg_date": [
+      "2011-05-29T00:00:00Z",
+      "2006-11-25T00:00:00Z",
+      "2012-09-29T00:00:00Z",
+      "2004-11-20T00:00:00Z",
+      "2004-11-20T00:00:00Z",
+      "2016-09-15T00:00:00Z",
+      "2015-11-12T00:00:00Z",
+      "2013-12-06T00:00:00Z"
+    ],
+    "_root_": "1995985"
+  },
+  {
+    "id": "74388798",
+    "name": "Silent Swordsman LV5",
+    "type": "Effect Monster",
+    "desc": "Unaffected by your opponent's Spell effects. During your next Standby Phase after this card inflicts battle damage to your opponent by a direct attack: You can send this face-up card to the Graveyard; Special Summon 1 \"Silent Swordsman LV7\" from your hand or Deck.",
+    "atk": 2300,
+    "def": 1000,
+    "level": 5,
+    "race": "Warrior",
+    "attribute": "LIGHT",
+    "archetype": "Silent Swordsman",
+    "image_url": "https://images.ygoprodeck.com/images/cards/74388798.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/74388798.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "GOAT|OCG GOAT|Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2005-02-26T00:00:00Z",
+    "ocg_date": "2004-11-25T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Continuous|Trigger"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "2429567f7cbfdfa3fc3cfadd57c63e2c",
+      "506f3b6d6b69648933ac22ed31aa737b",
+      "7670cbb815516e5e73a351f96930994d",
+      "7c6e77a5a83de29d749226ae0eb952f2",
+      "92a1030ed32f1b24fa1345f6db193241",
+      "92a1030ed32f1b24fa1345f6db193241",
+      "ace9d41afbfc03402c03df6917a946f0",
+      "b6a053e6532fd01877970f36bf03a6d1",
+      "dd08e43806a421b68de5f930130966ea"
+    ],
+    "sets_name": [
+      "Duel Terminal 5b",
+      "Dark Revelation Volume 3",
+      "Elemental Energy: Special Edition",
+      "Legendary Collection 3: Yugi's World Mega Pack",
+      "Flaming Eternity",
+      "Flaming Eternity",
+      "Duelist Pack: Rivals of the Pharaoh",
+      "Yugi's Legendary Decks",
+      "Starter Deck: Yugi Reloaded"
+    ],
+    "sets_code": [
+      "DT05",
+      "DR3",
+      "EEN",
+      "LCYW",
+      "FET",
+      "FET",
+      "DPRP",
+      "YGLD",
+      "YSYR"
+    ],
+    "sets_num_of_cards": [
+      50,
+      240,
+      4,
+      306,
+      60,
+      60,
+      46,
+      126,
+      46
+    ],
+    "sets_tcg_date": [
+      "2011-09-29T00:00:00Z",
+      "2006-11-25T00:00:00Z",
+      "2005-11-30T00:00:00Z",
+      "2012-09-29T00:00:00Z",
+      "2005-03-01T00:00:00Z",
+      "2005-03-01T00:00:00Z",
+      "2016-09-15T00:00:00Z",
+      "2015-11-12T00:00:00Z",
+      "2013-12-06T00:00:00Z"
+    ],
+    "_root_": "74388798"
+  },
+  {
+    "id": "44273680",
+    "name": "Star Seraph Sage",
+    "type": "Effect Monster",
+    "desc": "Once per turn: You can send 1 Spell Card from your hand to the Graveyard; Special Summon 1 \"Star Seraph\" monster from your hand.",
+    "atk": 1600,
+    "def": 1400,
+    "level": 4,
+    "race": "Fairy",
+    "attribute": "LIGHT",
+    "archetype": "Star Seraph",
+    "image_url": "https://images.ygoprodeck.com/images/cards/44273680.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/44273680.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2013-08-08T00:00:00Z",
+    "ocg_date": "2013-04-20T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Ignition"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "fb2696367bea69cf285e4090b3e08d5c"
+    ],
+    "sets_name": [
+      "Judgment of the Light"
+    ],
+    "sets_code": [
+      "JOTL"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2013-08-08T00:00:00Z"
+    ],
+    "_root_": "44273680"
+  },
+  {
+    "id": "18444902",
+    "name": "Tatakawa Knight",
+    "type": "Effect Monster",
+    "desc": "If the activation of your Spell/Trap Card is negated by your opponent's card effect: You can send this card from your hand to the Graveyard; inflict 1500 damage to your opponent.",
+    "atk": 1500,
+    "def": 0,
+    "level": 4,
+    "race": "Warrior",
+    "attribute": "EARTH",
+    "image_url": "https://images.ygoprodeck.com/images/cards/18444902.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/18444902.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2013-05-17T00:00:00Z",
+    "ocg_date": "2013-02-16T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Trigger"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "9ad67ed30f031e35ee6c4118e04bc352"
+    ],
+    "sets_name": [
+      "Lord of the Tachyon Galaxy"
+    ],
+    "sets_code": [
+      "LTGY"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2013-05-17T00:00:00Z"
+    ],
+    "_root_": "18444902"
+  },
+  {
+    "id": "71564252",
+    "name": "Thunder King Rai-Oh",
+    "type": "Effect Monster",
+    "desc": "Neither player can add cards from their Deck to their hand except by drawing them. During either player's turn, when your opponent would Special Summon exactly 1 monster: You can send this face-up card to the Graveyard; negate the Special Summon, and if you do, destroy it.",
+    "atk": 1900,
+    "def": 800,
+    "level": 4,
+    "race": "Thunder",
+    "attribute": "LIGHT",
+    "image_url": "https://images.ygoprodeck.com/images/cards/71564252.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/71564252.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2008-11-04T00:00:00Z",
+    "ocg_date": "2007-08-03T00:00:00Z",
+    "is_monster": true,
+    "monster_effect": [
+      "Continuous|Quick"
+    ],
+    "md_rarity": "UR",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "9356c4c993261bf800d278cbd71ce283",
+      "a3d60a924aaac2198910dd569b21264f",
+      "b10b4352c55dc9fbb5d188ea621ac5c5",
+      "cab138fc38b513ca1ba6ebfdfa49194c",
+      "ddf866728037e70034b35e522632d47e",
+      "f4b6bdbdc3361f9317a9ffdea5f6d8ce"
+    ],
+    "sets_name": [
+      "Yu-Gi-Oh! GX Volume 2 promotional card",
+      "Legendary Collection 2: The Duel Academy Years Mega Pack",
+      "Premium Gold",
+      "Turbo Pack: Booster Eight",
+      "Gold Series 3",
+      "Ra Yellow Mega Pack"
+    ],
+    "sets_code": [
+      "YG02",
+      "LCGX",
+      "PGLD",
+      "TU08",
+      "GLD3",
+      "RYMP"
+    ],
+    "sets_num_of_cards": [
+      1,
+      266,
+      90,
+      21,
+      50,
+      113
+    ],
+    "sets_tcg_date": [
+      "2008-11-04T00:00:00Z",
+      "2011-10-04T00:00:00Z",
+      "2014-03-28T00:00:00Z",
+      "2012-06-01T00:00:00Z",
+      "2010-06-18T00:00:00Z",
+      "2012-02-17T00:00:00Z"
+    ],
+    "_root_": "71564252"
+  },
+  {
+    "id": "97697447",
+    "name": "Abyss-strom",
+    "type": "Trap Card",
+    "desc": "Send 1 face-up \"Umi\" you control to the Graveyard; send all Spell and Trap Cards on the field to the Graveyard.",
+    "property": "Normal",
+    "archetype": "Umi",
+    "image_url": "https://images.ygoprodeck.com/images/cards/97697447.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/97697447.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2012-11-09T00:00:00Z",
+    "ocg_date": "2012-07-21T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Cost|Effect"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "7c2c3a4e72dcda348ff2564980fce2a9"
+    ],
+    "sets_name": [
+      "Abyss Rising"
+    ],
+    "sets_code": [
+      "ABYR"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2012-11-09T00:00:00Z"
+    ],
+    "_root_": "97697447"
+  },
+  {
+    "id": "67779172",
+    "name": "Black-Winged Strafe",
+    "type": "Spell Card",
+    "desc": "Send 1 \"Blackwing\" monster from your hand to the Graveyard to select 1 Defense Position monster your opponent controls. Send that monster to the Graveyard.",
+    "property": "Normal",
+    "archetype": "Blackwing",
+    "image_url": "https://images.ygoprodeck.com/images/cards/67779172.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/67779172.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2010-05-07T00:00:00Z",
+    "ocg_date": "2010-02-20T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Cost|Effect"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "bcf20e78948fb5b90ef26f3b73f4c4fe",
+      "d99e71a4a65b61ba985e430e09a6ed4a"
+    ],
+    "sets_name": [
+      "The Shining Darkness",
+      "Duelist Pack: Crow"
+    ],
+    "sets_code": [
+      "TSHD",
+      "DP11"
+    ],
+    "sets_num_of_cards": [
+      100,
+      30
+    ],
+    "sets_tcg_date": [
+      "2010-05-07T00:00:00Z",
+      "2011-05-27T00:00:00Z"
+    ],
+    "_root_": "67779172"
+  },
+  {
+    "id": "32566831",
+    "name": "Cards of the Red Stone",
+    "type": "Spell Card",
+    "desc": "Send 1 Level 7 \"Red-Eyes\" monster from your hand to the Graveyard; draw 2 cards, then you can send 1 Level 7 \"Red-Eyes\" monster from your Deck to the Graveyard. You can only activate 1 \"Cards of the Red Stone\" per turn.",
+    "property": "Normal",
+    "archetype": "Red-Eyes",
+    "image_url": "https://images.ygoprodeck.com/images/cards/32566831.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/32566831.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2015-08-06T00:00:00Z",
+    "ocg_date": "2015-04-25T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Effect|Condition"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "51eeba1e5fd0972879c04cd0bc04ad7b",
+      "dc9e9b7ce61fd372e15eb79faac0a51e",
+      "f10dffa4416a0f1c70f21e1f1d338cdb"
+    ],
+    "sets_name": [
+      "Legendary Duelists: Season 1",
+      "Legendary Decks II",
+      "Clash of Rebellions"
+    ],
+    "sets_code": [
+      "LDS1",
+      "LDK2",
+      "CORE"
+    ],
+    "sets_num_of_cards": [
+      121,
+      130,
+      100
+    ],
+    "sets_tcg_date": [
+      "2020-07-02T00:00:00Z",
+      "2016-10-06T00:00:00Z",
+      "2015-08-06T00:00:00Z"
+    ],
+    "_root_": "32566831"
+  },
+  {
+    "id": "21888494",
+    "name": "Chosen One",
+    "type": "Spell Card",
+    "desc": "Select 1 Monster Card and 2 non-Monster Cards from your hand. Your opponent randomly selects 1 card among them. If it is a Monster Card, it is Special Summoned and send the remaining 2 cards to the Graveyard. If not, send all the cards to the Graveyard.",
+    "property": "Normal",
+    "image_url": "https://images.ygoprodeck.com/images/cards/21888494.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/21888494.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "GOAT|OCG GOAT|Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2003-03-01T00:00:00Z",
+    "ocg_date": "2001-04-19T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Effect"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "b79d33fa1cb25ad31a52ba31540bd980",
+      "d200ae4e449f181bf44980005fd109da",
+      "d200ae4e449f181bf44980005fd109da",
+      "d200ae4e449f181bf44980005fd109da",
+      "d200ae4e449f181bf44980005fd109da"
+    ],
+    "sets_name": [
+      "Dark Beginning 1",
+      "Labyrinth of Nightmare",
+      "Labyrinth of Nightmare",
+      "Labyrinth of Nightmare",
+      "Labyrinth of Nightmare"
+    ],
+    "sets_code": [
+      "DB1",
+      "LON",
+      "LON",
+      "LON",
+      "LON"
+    ],
+    "sets_num_of_cards": [
+      262,
+      315,
+      315,
+      315,
+      315
+    ],
+    "sets_tcg_date": [
+      "2004-10-12T00:00:00Z",
+      "2003-03-01T00:00:00Z",
+      "2003-03-01T00:00:00Z",
+      "2003-03-01T00:00:00Z",
+      "2003-03-01T00:00:00Z"
+    ],
+    "_root_": "21888494"
+  },
+  {
+    "id": "72881007",
+    "name": "Crystal Abundance",
+    "type": "Spell Card",
+    "desc": "Send 4 \"Crystal Beast\" cards from your Spell & Trap Card Zone to the Graveyard; send all cards on the field to the Graveyard, then Special Summon as many \"Crystal Beast\" monsters as possible from your Graveyard, up to the number of cards your opponent controlled that were sent to the Graveyard by this card's effect.",
+    "property": "Normal",
+    "archetype": "Crystal Beast",
+    "image_url": "https://images.ygoprodeck.com/images/cards/72881007.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/72881007.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2007-05-16T00:00:00Z",
+    "ocg_date": "2007-02-15T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Effect"
+    ],
+    "md_rarity": "SR",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "057bbb1a0e320cf490345e0918075fb4",
+      "51eeba1e5fd0972879c04cd0bc04ad7b",
+      "a2b136a3bb0d670446aee90c91f884cb",
+      "a3d60a924aaac2198910dd569b21264f",
+      "ec35152d91b7633ebbd0e8e6156a4813",
+      "f4b6bdbdc3361f9317a9ffdea5f6d8ce"
+    ],
+    "sets_name": [
+      "Force of the Breaker",
+      "Legendary Duelists: Season 1",
+      "Structure Deck: Legend of the Crystal Beasts",
+      "Legendary Collection 2: The Duel Academy Years Mega Pack",
+      "Duelist Pack: Jesse Anderson",
+      "Ra Yellow Mega Pack"
+    ],
+    "sets_code": [
+      "FOTB",
+      "LDS1",
+      "SDCB",
+      "LCGX",
+      "DP07",
+      "RYMP"
+    ],
+    "sets_num_of_cards": [
+      69,
+      121,
+      46,
+      266,
+      25,
+      113
+    ],
+    "sets_tcg_date": [
+      "2007-05-16T00:00:00Z",
+      "2020-07-02T00:00:00Z",
+      "2022-09-29T00:00:00Z",
+      "2011-10-04T00:00:00Z",
+      "2008-01-26T00:00:00Z",
+      "2012-02-17T00:00:00Z"
+    ],
+    "_root_": "72881007"
+  },
+  {
+    "id": "30127518",
+    "name": "Darkfall",
+    "type": "Trap Card",
+    "desc": "When your opponent Special Summons 2 or more face-up monsters at the same time: Send those monsters to the Graveyard, then send all monsters in the opponent's hand and Deck to the Graveyard that have the same name as the monsters sent to the Graveyard by this effect.",
+    "property": "Normal",
+    "image_url": "https://images.ygoprodeck.com/images/cards/30127518.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/30127518.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2010-11-06T00:00:00Z",
+    "ocg_date": "2010-07-17T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Activation requirement|Effect"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "0479c94d8b411cbeeb36d2e60f31e871",
+      "f4279a5f2eb17cea84e2318ac62732fe"
+    ],
+    "sets_name": [
+      "Starstrike Blast",
+      "Duelist League 16 participation cards"
+    ],
+    "sets_code": [
+      "STBL",
+      "DL16"
+    ],
+    "sets_num_of_cards": [
+      100,
+      20
+    ],
+    "sets_tcg_date": [
+      "2010-11-11T00:00:00Z",
+      "2013-07-01T00:00:00Z"
+    ],
+    "_root_": "30127518"
+  },
+  {
+    "id": "11493868",
+    "name": "Fortissimo",
+    "type": "Spell Card",
+    "desc": "Once per turn: You can target 1 \"Melodious\" monster you control; it gains 800 ATK until your next Standby Phase (even if this card leaves the field). You can send this card to the Graveyard; Fusion Summon 1 \"Melodious\" Fusion Monster from your Extra Deck, using monsters you control as Fusion Materials.",
+    "property": "Continuous",
+    "archetype": "Melodious",
+    "image_url": "https://images.ygoprodeck.com/images/cards/11493868.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/11493868.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2016-05-05T00:00:00Z",
+    "ocg_date": "2016-01-09T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Ignition-like|Ignition-like"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "b3c2e796543ba88d7aca52cda11c06c4"
+    ],
+    "sets_name": [
+      "Shining Victories"
+    ],
+    "sets_code": [
+      "SHVI"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2016-05-05T00:00:00Z"
+    ],
+    "_root_": "11493868"
+  },
+  {
+    "id": "66957584",
+    "name": "Infernity Launcher",
+    "type": "Spell Card",
+    "desc": "Once per turn: You can send 1 \"Infernity\" monster from your hand to the Graveyard. You can send this card to the Graveyard, then target up to 2 \"Infernity\" monsters in your Graveyard; Special Summon them. You must have no cards in your hand to activate and to resolve this effect.",
+    "property": "Continuous",
+    "archetype": "Infernity",
+    "image_url": "https://images.ygoprodeck.com/images/cards/66957584.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/66957584.jpg",
+    "ban_tcg": "Limited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2010-05-07T00:00:00Z",
+    "ocg_date": "2010-02-20T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Ignition-like|Ignition-like"
+    ],
+    "md_rarity": "UR",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "96b30f7b59ec2e0fb430c0ce1354f00f",
+      "bcf20e78948fb5b90ef26f3b73f4c4fe"
+    ],
+    "sets_name": [
+      "Duelist Saga",
+      "The Shining Darkness"
+    ],
+    "sets_code": [
+      "DUSA",
+      "TSHD"
+    ],
+    "sets_num_of_cards": [
+      100,
+      100
+    ],
+    "sets_tcg_date": [
+      "2017-03-30T00:00:00Z",
+      "2010-05-07T00:00:00Z"
+    ],
+    "_root_": "66957584"
+  },
+  {
+    "id": "38643567",
+    "name": "Inzektor Orb",
+    "type": "Trap Card",
+    "desc": "Target 1 face-up \"Inzektor\" monster you control; equip this card to that target. It gains 500 ATK and DEF. When exactly 1 \"Inzektor\" monster you control is targeted by a card effect (except during the Damage Step): You can send this Equip Card to the Graveyard; negate that effect.",
+    "property": "Normal",
+    "archetype": "Inzektor",
+    "image_url": "https://images.ygoprodeck.com/images/cards/38643567.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/38643567.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2012-01-14T00:00:00Z",
+    "ocg_date": "2011-11-19T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Effect|Continuous-like|Quick-like"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "51d8fc668777c96deda62e45004d1b82"
+    ],
+    "sets_name": [
+      "Order of Chaos"
+    ],
+    "sets_code": [
+      "ORCS"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2012-01-20T00:00:00Z"
+    ],
+    "_root_": "38643567"
+  },
+  {
+    "id": "11501629",
+    "name": "Kickfire",
+    "type": "Trap Card",
+    "desc": "Once per turn, when a face-up FIRE monster(s) you control is destroyed by a card effect, place 1 counter on this card for each destroyed FIRE monster. During either player's Standby Phase: You can send this card to the Graveyard; inflict 1000 damage to your opponent for each counter on this card.",
+    "property": "Continuous",
+    "image_url": "https://images.ygoprodeck.com/images/cards/11501629.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/11501629.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2013-01-25T00:00:00Z",
+    "ocg_date": "2013-05-18T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Continuous-like|Quick-like"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "11f376749f8e6a1595fc008a21e2f562"
+    ],
+    "sets_name": [
+      "Cosmo Blazer"
+    ],
+    "sets_code": [
+      "CBLZ"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2013-01-25T00:00:00Z"
+    ],
+    "_root_": "11501629"
+  },
+  {
+    "id": "83027236",
+    "name": "Light of Destruction",
+    "type": "Trap Card",
+    "desc": "When an opponent's card effect sends a card(s) from their Deck to the Graveyard, send the top 3 cards of their Deck to the Graveyard.",
+    "property": "Continuous",
+    "image_url": "https://images.ygoprodeck.com/images/cards/83027236.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/83027236.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2010-08-07T00:00:00Z",
+    "ocg_date": "2010-04-17T00:00:00Z",
+    "is_monster": false,
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "c26a8f93f8d9788c6c05dc7e23cf2973"
+    ],
+    "sets_name": [
+      "Duelist Revolution"
+    ],
+    "sets_code": [
+      "DREV"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2010-08-17T00:00:00Z"
+    ],
+    "_root_": "83027236"
+  },
+  {
+    "id": "73148972",
+    "name": "Ruthless Denial",
+    "type": "Spell Card",
+    "desc": "Select 1 monster you control and send it to the Graveyard, and send 1 random card in your opponent's hand to the Graveyard.",
+    "property": "Normal",
+    "image_url": "https://images.ygoprodeck.com/images/cards/73148972.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/73148972.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2007-03-07T00:00:00Z",
+    "ocg_date": "2006-10-26T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Effect"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "10f3aae15dfe6018d8a59325491f2fe5"
+    ],
+    "sets_name": [
+      "Duelist Pack: Zane Truesdale"
+    ],
+    "sets_code": [
+      "DP04"
+    ],
+    "sets_num_of_cards": [
+      30
+    ],
+    "sets_tcg_date": [
+      "2007-03-07T00:00:00Z"
+    ],
+    "_root_": "73148972"
+  },
+  {
+    "id": "15103313",
+    "name": "Self-Mummification",
+    "type": "Spell Card",
+    "desc": "Select 1 monster you control, and send it to the Graveyard.",
+    "property": "Quick-Play",
+    "image_url": "https://images.ygoprodeck.com/images/cards/15103313.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/15103313.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2011-04-30T00:00:00Z",
+    "ocg_date": "2011-02-11T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Effect"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "4f36a98f48b8ba92cdc99876703daabf",
+      "4f36a98f48b8ba92cdc99876703daabf"
+    ],
+    "sets_name": [
+      "Extreme Victory",
+      "Extreme Victory"
+    ],
+    "sets_code": [
+      "EXVC",
+      "EXVC"
+    ],
+    "sets_num_of_cards": [
+      100,
+      100
+    ],
+    "sets_tcg_date": [
+      "2011-05-06T00:00:00Z",
+      "2011-05-06T00:00:00Z"
+    ],
+    "_root_": "15103313"
+  },
+  {
+    "id": "97151365",
+    "name": "Spacegate",
+    "type": "Trap Card",
+    "desc": "Each time a monster your opponent controls attacks or is attacked, place 1 Gate Counter on this card at the end of the Damage Step. During your Main Phase: You can send this card to the Graveyard; Special Summon 1 monster from your hand whose Level is less than or equal to the number of Gate Counters on this card.",
+    "property": "Continuous",
+    "image_url": "https://images.ygoprodeck.com/images/cards/97151365.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/97151365.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2008-08-09T00:00:00Z",
+    "ocg_date": "2008-04-19T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Continuous-like|Quick-like"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "424cd414aa7c40f77530cf69f4102635",
+      "424cd414aa7c40f77530cf69f4102635",
+      "f1cd8cc2b7ab1e0373903c954a0045be"
+    ],
+    "sets_name": [
+      "Battle Pack 2: War of the Giants",
+      "Battle Pack 2: War of the Giants",
+      "The Duelist Genesis"
+    ],
+    "sets_code": [
+      "BP02",
+      "BP02",
+      "TDGS"
+    ],
+    "sets_num_of_cards": [
+      215,
+      215,
+      100
+    ],
+    "sets_tcg_date": [
+      "2013-06-28T00:00:00Z",
+      "2013-06-28T00:00:00Z",
+      "2008-09-02T00:00:00Z"
+    ],
+    "_root_": "97151365"
+  },
+  {
+    "id": "21900719",
+    "name": "Twin Swords of Flashing Light - Tryce",
+    "type": "Spell Card",
+    "desc": "Send 1 card from your hand to the Graveyard; equip this card to a monster. It loses 500 ATK, but it can make a second attack during each Battle Phase.",
+    "property": "Equip",
+    "archetype": "Guardian",
+    "image_url": "https://images.ygoprodeck.com/images/cards/21900719.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/21900719.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "GOAT|OCG GOAT|Duel Links|Common Charity|Edison|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2003-12-01T00:00:00Z",
+    "ocg_date": "2002-11-21T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Cost|Continuous-like"
+    ],
+    "md_rarity": "N",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "5c47e88732f386f382d2e2dae097a44f",
+      "7c6e77a5a83de29d749226ae0eb952f2",
+      "9ded067771dd7a4044333496beb490fd",
+      "9ded067771dd7a4044333496beb490fd"
+    ],
+    "sets_name": [
+      "Dark Revelation Volume 1",
+      "Legendary Collection 3: Yugi's World Mega Pack",
+      "Dark Crisis",
+      "Dark Crisis"
+    ],
+    "sets_code": [
+      "DR1",
+      "LCYW",
+      "DCR",
+      "DCR"
+    ],
+    "sets_num_of_cards": [
+      267,
+      306,
+      212,
+      212
+    ],
+    "sets_tcg_date": [
+      "2005-03-19T00:00:00Z",
+      "2012-09-29T00:00:00Z",
+      "2003-12-01T00:00:00Z",
+      "2003-12-01T00:00:00Z"
+    ],
+    "_root_": "21900719"
+  },
+  {
+    "id": "94432298",
+    "name": "Void Launch",
+    "type": "Trap Card",
+    "desc": "During each of your Standby Phases: You can send up to 2 \"Infernoid\" monsters from your Deck to the Graveyard. If you control a monster that is not an \"Infernoid\" monster, send this card to the Graveyard.",
+    "property": "Continuous",
+    "archetype": "Infernoid",
+    "image_url": "https://images.ygoprodeck.com/images/cards/94432298.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/94432298.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2015-01-15T00:00:00Z",
+    "ocg_date": "2014-11-15T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Quick-like|Continuous-like"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "102315c19c0571f2fd7f21207307f869",
+      "b0606792e1cb727d75e9e61821ffece4",
+      "ebcf2adcd9679d0dcc72352f53d09dc6"
+    ],
+    "sets_name": [
+      "Secrets of Eternity: Super Edition",
+      "Secrets of Eternity",
+      "2015 Mega-Tin Mega Pack"
+    ],
+    "sets_code": [
+      "SECE",
+      "SECE",
+      "MP15"
+    ],
+    "sets_num_of_cards": [
+      14,
+      100,
+      247
+    ],
+    "sets_tcg_date": [
+      "2015-02-26T00:00:00Z",
+      "2015-01-15T00:00:00Z",
+      "2015-09-17T00:00:00Z"
+    ],
+    "_root_": "94432298"
+  },
+  {
+    "id": "63665606",
+    "name": "Wave-Motion Inferno",
+    "type": "Spell Card",
+    "desc": "While you have no cards in your hand, face-up \"Infernity\" monsters you control gain 400 ATK and DEF. You can send this face-up card from the field to the Graveyard to send all cards from your hand to the Graveyard.",
+    "property": "Continuous",
+    "archetype": "Infernity",
+    "image_url": "https://images.ygoprodeck.com/images/cards/63665606.jpg",
+    "image_url_small": "https://images.ygoprodeck.com/images/cards_small/63665606.jpg",
+    "ban_tcg": "Unlimited",
+    "ban_ocg": "Unlimited",
+    "ban_goat": "Unlimited",
+    "staple": false,
+    "formats": [
+      "Duel Links|TCG|OCG|Master Duel"
+    ],
+    "tcg_date": "2010-05-07T00:00:00Z",
+    "ocg_date": "2011-09-17T00:00:00Z",
+    "is_monster": false,
+    "effect": [
+      "Continuous-like|Ignition-like"
+    ],
+    "md_rarity": "R",
+    "md_craftable": true,
+    "md_date": "2022-01-19T00:00:00Z",
+    "md_ban": "Unlimited",
+    "sets_id": [
+      "bcf20e78948fb5b90ef26f3b73f4c4fe"
+    ],
+    "sets_name": [
+      "The Shining Darkness"
+    ],
+    "sets_code": [
+      "TSHD"
+    ],
+    "sets_num_of_cards": [
+      100
+    ],
+    "sets_tcg_date": [
+      "2010-05-07T00:00:00Z"
+    ],
+    "_root_": "63665606"
+  }
+]
