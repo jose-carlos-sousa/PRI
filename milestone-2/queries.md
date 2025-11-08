@@ -3,7 +3,7 @@
 ## Task1: Monster Cards That Send Cards to the Graveyard as an Ignition Effect
 
 ```solr
-q=send graveyard ;
+q=send graveyard
 q.op=AND
 defType=edismax
 indent=true
@@ -12,9 +12,10 @@ pf=desc~10
 ps=10
 bq={!complexphrase inOrder=true}desc:"send graveyard ;"~10^50
 fq=is_monster:true
+fq=desc:;
 ```
 
-[Task 1 Link](http://localhost:8983/solr/#/cards/query?q=send%20graveyard%20;&q.op=AND&defType=edismax&indent=true&qf=desc&pf=desc~10&ps=10&bq=%7B!complexphrase%20inOrder%3Dtrue%7Ddesc:%22send%20graveyard%20;%22~10%5E50&fq=is_monster:true&useParams=)
+[Task 1 Link](http://localhost:8983/solr/#/cards/query?q=send%20graveyard&q.op=AND&defType=edismax&indent=true&qf=desc&pf=desc~10&ps=10&bq=%7B!complexphrase%20inOrder%3Dtrue%7Ddesc:%22send%20graveyard%20;%22~10%5E50&fq=is_monster:true&fq=desc:;&useParams=)
 
 ## Task2: Cards That Search from the Deck
 
