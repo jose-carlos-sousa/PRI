@@ -1,15 +1,15 @@
 {
-    "query": "send graveyard ;",
-    "params": {
-      "q.op": "AND",
-      "defType": "edismax",
-      "indent": "true",
-      "qf": "desc",
-      "pf": "desc~10",
-      "ps": "10",
-      "bq": "{!complexphrase inOrder=true}desc:\"send graveyard ;\"~10^50",
-      "rows" : "25"
-    },
-    "fields": "id,score"
-  }
-  
+  "query": "send graveyard ;",
+  "params": {
+    "q.op": "AND",
+    "defType": "edismax",
+    "indent": "true",
+    "qf": "desc",
+    "pf": "desc~10",
+    "ps": "10",
+    "bq": "{!complexphrase inOrder=true}desc:\"send graveyard ;\"~10^50",
+    "fq": "is_monster:true AND desc:;",
+    "rows": "25"
+  },
+  "fields": "id,score"
+}
