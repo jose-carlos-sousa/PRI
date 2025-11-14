@@ -7,12 +7,18 @@
         "charFilters": [
           {
             "class": "solr.PatternReplaceCharFilterFactory",
-            "pattern": "([.,;:!?])",
-            "replacement": " $1 "
+            "pattern": ";",
+            "replacement": " semicolon "
           }
         ],
-        "tokenizer": { "class": "solr.WhitespaceTokenizerFactory" },
+        "tokenizer": { "class": "solr.StandardTokenizerFactory" },
         "filters": [
+          {
+            "class": "solr.SynonymGraphFilterFactory",
+            "expand": true,
+            "ignoreCase": true,
+            "synonyms": "yugioh_synonyms.txt"
+          },
           { "class": "solr.ASCIIFoldingFilterFactory", "preserveOriginal": true },
           { "class": "solr.LowerCaseFilterFactory" }
         ]
@@ -21,12 +27,18 @@
         "charFilters": [
           {
             "class": "solr.PatternReplaceCharFilterFactory",
-            "pattern": "([.,;:!?])",
-            "replacement": " $1 "
+            "pattern": ";",
+            "replacement": " semicolon "
           }
         ],
-        "tokenizer": { "class": "solr.WhitespaceTokenizerFactory" },
+        "tokenizer": { "class": "solr.StandardTokenizerFactory" },
         "filters": [
+          {
+            "class": "solr.SynonymGraphFilterFactory",
+            "expand": true,
+            "ignoreCase": true,
+            "synonyms": "yugioh_synonyms.txt"
+          },
           { "class": "solr.ASCIIFoldingFilterFactory", "preserveOriginal": true },
           { "class": "solr.LowerCaseFilterFactory" }
         ]
@@ -65,6 +77,7 @@
     { "name": "md_date", "type": "pdate", "indexed": true, "stored": true },
     { "name": "md_ban", "type": "string", "indexed": true, "stored": true },
     { "name": "staple", "type": "boolean", "indexed": true, "stored": true }
+    
   ],
 
   "add-copy-field": [

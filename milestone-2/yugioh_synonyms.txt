@@ -1,0 +1,24 @@
+blue-eyes, BEWD, blue eyes white dragon
+dark magician, DM, dark mag
+red-eyes, REDMD, red eyes black dragon
+pot of greed, POG
+monster reborn, MRB, monster reborn
+mirror force, MF
+solemn judgment, SJ
+torrential tribute, TT
+call of the haunted, COTH
+graveyard, GY
+extra deck, ED
+main deck, MD
+field spell, FS
+quick-play spell, QPS
+continuous trap, CT
+normal summon, NS
+special summon, ss
+tribute summon, TS
+attack, ATK
+defense, DEF
+level, LVL
+rank, RANK
+archetype, ARCH
+card, xdxdxd

@@ -23,7 +23,7 @@ for i in {1..30}; do
   echo -n "."
   sleep 2
 done
-
+docker cp yugioh_synonyms.txt ${CONTAINER_NAME}:/var/solr/data/${CORE_NAME}/conf/yugioh_synonyms.txt
 # Upload schema commands
 echo "Uploading custom schema..."
 curl -X POST -H 'Content-Type: application/json' --data-binary @"$SCHEMA_FILE" \
