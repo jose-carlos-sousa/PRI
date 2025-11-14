@@ -1,0 +1,11 @@
+{
+  "query": "send graveyard ;",
+  "params": {
+    "q.op": "AND",
+    "defType": "edismax",
+    "indent": "true",
+    "rows": "25",
+    "fq": "is_monster:true AND desc:;"
+  },
+  "fields": "id,score"
+}
