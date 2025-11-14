@@ -1,24 +1,60 @@
-blue-eyes, BEWD, blue eyes white dragon
-dark magician, DM, dark mag
-red-eyes, REDMD, red eyes black dragon
-pot of greed, POG
-monster reborn, MRB, monster reborn
-mirror force, MF
-solemn judgment, SJ
-torrential tribute, TT
-call of the haunted, COTH
+blue-eyes, blue eyes, BEWD, blue eyes white dragon
+red-eyes, red eyes, REBD, red eyes black dragon
+Solemn Judgment, judgment
+Ash Blossom & Joyous Spring, ash blossom, ash
+Called by the Grave, called by
+Mulcharmy Fuwalos, Fuwalos
+Nibiru, the Primal Being, nibiru, nib
+Effect Veiler, veiler
+Droll & Lock Bird, droll
+Bystial Magnamhut, magnamhut
+Dimension Shifter, shifter
+The Winged Dragon of Ra - Sphere Mode, sphere mode, sphere
+Triple Tactics Thrust, thrust
+Forbidden Droplet, droplet
+Super Polymerization, super poly
+Raigeki, thunder bolt
+Harpie's Feather Duster, duster
+Crossout Designator, crossout
+Triple Tactics Talents, talents
+Pot of Extravagance, extravagance, extrav
+Pot of Desires, desires
+Pot of Prosperity, prosperity, prosp
+Foolish Burial Goods, foolish goods
+Gold Sarcophagus, gold sarc
+Infinite Impermanence, imperm
+Dominus Impulse, impulse
+Dominus Purge, purge
+Evenly Matched, evenly
+Destructive Daruma Karma Cannon, daruma cannon, karma cannon
+Divine Arsenal AA-ZEUS - Sky Thunder, zeus
+Super Starslayer TY-PHON - Sky Crisis, ty-phon, typhon
+Accesscode Talker, accesscode
+S:P Little Knight, S:P, SP, little knight
+I:P Masquerena, I:P, IP, masquerena
+Underworld Goddess of the Closed World, underworld goddess, goddess
+Garura, Wings of Resonant Life, garura
+Mudragon of the Swamp, mudragon, mud dragon
+Kashtira Fenrir, fenrir
+Upstart Goblin, upstart
+Emergency Teleport, e-tele, e tele
+Reinforcement of the Army, rota
+Pot of Avarice, avarice
+Forbidden Chalice, chalice
 graveyard, GY
-extra deck, ED
-main deck, MD
-field spell, FS
-quick-play spell, QPS
-continuous trap, CT
-normal summon, NS
-special summon, ss
-tribute summon, TS
-attack, ATK
-defense, DEF
-level, LVL
-rank, RANK
-archetype, ARCH
-card, xdxdxd
+extra, EX
+main deck, deck
+level, LV
+banned, forbidden
+pop, destroy
+field, board
+boost, increase
+bounce, return
+burn, inflict
+counter, negate, shut, knock, nope
+mon, monster
+pend, pendulum
+search, add
+swing, attack
+vanilla, normal monster, non-effect monster
+CXyz, Chaos Xyz
