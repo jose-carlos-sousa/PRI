@@ -79,6 +79,14 @@
     { "name": "staple", "type": "boolean", "indexed": true, "stored": true }
     
   ],
+  "replace-field": {
+    "name": "_text_",
+    "type": "text_general_lc",
+    "multiValued": true,
+    "indexed": true,
+    "stored": false
+  }
+  ,
 
   "add-copy-field": [
     { "source": "name", "dest": "_text_" },
