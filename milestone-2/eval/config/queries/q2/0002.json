@@ -1,0 +1,10 @@
+{
+  "query": "add from deck",
+  "params": {
+    "q.op": "AND",
+    "defType": "edismax",
+    "indent": "true",
+    "rows": "25"
+  },
+  "fields": "id,score"
+}

@@ -1,11 +1,10 @@
 {
-  "query": "send graveyard ;",
+  "query": "opponent's turn",
   "params": {
     "q.op": "AND",
     "defType": "edismax",
     "indent": "true",
-    "rows": "25",
-    "fq": "is_monster:true AND desc:;"
+    "rows": "25"
   },
   "fields": "id,score"
 }

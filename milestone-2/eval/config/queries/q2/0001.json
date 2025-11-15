@@ -1,0 +1,14 @@
+{
+  "query": "add from deck",
+  "params": {
+    "q.op": "AND",
+    "defType": "edismax",
+    "indent": "true",
+    "qf": "desc",
+    "pf": "desc",
+    "ps": "3",
+    "boost": "if(termfreq(desc,\"cannot\"),0.1,if(termfreq(desc,\"neither\"),0.1,1))",
+    "rows": "25"
+  },
+  "fields": "id,score"
+}

@@ -1,0 +1,13 @@
+{
+  "query": "opponent's turn",
+  "params": {
+    "q.op": "AND",
+    "defType": "edismax",
+    "indent": "true",
+    "qf": "desc",
+    "pf": "desc",
+    "ps": "0",
+    "rows": "25"
+  },
+  "fields": "id,score"
+}

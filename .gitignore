@@ -18,3 +18,10 @@ milestone-2/eval/.vscode/
 milestone-2/eval/myenv/
 milestone-2/eval/venv/
 milestone-2/eval/trec_eval/
+milestone-2/eval/results.json
+milestone-2/eval/subset_docs.json
+milestone-2/eval/docs_for_indexing.json
+milestone-2/eval/results_trec.txt
+milestone-2/eval/qrels_trec.txt
+
+test/
