@@ -13,7 +13,7 @@ MAIN_CORE="cards"
 TEST_CORE="cards-test-$TEST_NAME"
 SOLR_PORT=8983
 SOLR_CONTAINER="meic_solr"
-QUERY_FOLDER="config/queries/q1"
+QUERY_FOLDER="config/queries/q3"
 PYTHON_QUERY_SCRIPT="./scripts/query_solr.py"
 
 # Step 0: Check if Solr container is running
