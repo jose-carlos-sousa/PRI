@@ -1,5 +1,5 @@
 {
-  "query": "send graveyard ;",
+  "query": "monster card send graveyard",
   "params": {
     "q.op": "AND",
     "defType": "edismax",

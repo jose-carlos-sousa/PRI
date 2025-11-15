@@ -1,11 +1,11 @@
 {
-  "query": "send graveyard ;",
+  "query": "monster card send graveyard",
   "params": {
     "q.op": "AND",
     "defType": "edismax",
     "indent": "true",
     "rows": "25",
-    "fq": "is_monster:true AND desc:;"
+    "qf": "desc"
   },
   "fields": "id,score"
 }
