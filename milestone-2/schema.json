@@ -64,7 +64,7 @@
       { "name": "ban_ocg",          "type": "string",           "indexed": false, "stored": true },
       { "name": "ban_goat",         "type": "string",           "indexed": false, "stored": true },
 
-      { "name": "tcg_date",         "type": "pdate",            "indexed": false, "stored": true },
+      { "name": "tcg_date", "type": "pdate", "indexed": true, "stored": true },
       { "name": "ocg_date",         "type": "pdate",            "indexed": false, "stored": true },
       { "name": "sets_code",        "type": "string",           "indexed": false, "stored": true, "multiValued": true },
       { "name": "sets_tcg_date",    "type": "pdate",            "indexed": false, "stored": true, "multiValued": true },
