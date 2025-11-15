@@ -1,0 +1,13 @@
+{
+  "query": "special summon this card",
+  "params": {
+    "q.op": "AND",
+    "defType": "edismax",
+    "indent": "true",
+    "qf": "desc",
+    "pf": "desc",
+    "ps": "2",
+    "rows": "25"
+  },
+  "fields": "id,score"
+}
