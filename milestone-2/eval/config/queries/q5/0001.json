@@ -1,0 +1,10 @@
+{
+  "query": "(ATK OR DEF OR ATK/DEF) x",
+  "params": {
+    "q.op": "AND",
+    "defType": "edismax",
+    "indent": "true",
+    "rows": "25"
+  },
+  "fields": "id,score"
+}
