@@ -1,10 +1,16 @@
 #!/bin/bash
 
+# Usage check
+if [ -z "$1" ]; then
+  echo "Usage: $0 <schema_file>"
+  exit 1
+fi
+
 # Variables
+SCHEMA_FILE="$1"
 CONTAINER_NAME="meic_solr"
 CORE_NAME="cards"
 SOLR_PORT=8983
-SCHEMA_FILE="schema.json"
 DOCS_FILE="cards_flat.json"
 
 # Stop and remove old container if exists
@@ -23,9 +29,11 @@ for i in {1..30}; do
   echo -n "."
   sleep 2
 done
+
 docker cp yugioh_synonyms.txt ${CONTAINER_NAME}:/var/solr/data/${CORE_NAME}/conf/yugioh_synonyms.txt
+
 # Upload schema commands
-echo "Uploading custom schema..."
+echo "Uploading custom schema from $SCHEMA_FILE..."
 curl -X POST -H 'Content-Type: application/json' --data-binary @"$SCHEMA_FILE" \
   "http://localhost:$SOLR_PORT/solr/$CORE_NAME/schema"
 
