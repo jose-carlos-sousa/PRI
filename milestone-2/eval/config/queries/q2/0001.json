@@ -1,13 +1,14 @@
 {
-  "query": "add from deck",
+  "query": "search from deck",
   "params": {
     "q.op": "AND",
     "defType": "edismax",
     "indent": "true",
-    "qf": "desc",
-    "pf": "desc",
-    "ps": "3",
-    "boost": "if(termfreq(desc,\"cannot\"),0.1,if(termfreq(desc,\"neither\"),0.1,1))",
+    "qf": "type^10 desc^5 name^3",
+    "pf": "desc^10 name^5",
+    "ps": "5",
+    "bf": "recip(ms(NOW,tcg_date),3.16e-11,1,1)^2",
+    "boost": "if(termfreq(desc,\"cannot\"),0.1,if(termfreq(desc,\"neither\"),0.1,if(termfreq(desc,\"negate\"),0.8,1)))",
     "rows": "25"
   },
   "fields": "id,score"

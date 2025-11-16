@@ -1,5 +1,5 @@
 {
-  "query": "opponent's turn",
+  "query": "\"opponent's turn\"",
   "params": {
     "q.op": "AND",
     "defType": "edismax",
