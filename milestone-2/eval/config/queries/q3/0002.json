@@ -4,8 +4,7 @@
     "q.op": "AND",
     "defType": "edismax",
     "indent": "true",
-    "qf": "desc",
     "rows": "25"
-  },
+    },
   "fields": "id,score"
 }
