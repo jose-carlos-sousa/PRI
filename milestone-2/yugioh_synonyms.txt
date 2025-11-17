@@ -58,3 +58,4 @@ search, add
 swing, attack
 vanilla, normal monster, non-effect monster
 CXyz, Chaos Xyz
+ignition, semicolon

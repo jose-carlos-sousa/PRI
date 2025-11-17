@@ -27,7 +27,7 @@
         "charFilters": [
           {
             "class": "solr.PatternReplaceCharFilterFactory",
-            "pattern": "ignition",
+            "pattern": ";",
             "replacement": " semicolon "
           }
         ],
