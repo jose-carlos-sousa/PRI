@@ -1,0 +1,9 @@
+.venv
+venv
+venv310
+error_logs
+output
+cards_complete_data.json
+novo_novo.json
+novo.json
+__pycache__

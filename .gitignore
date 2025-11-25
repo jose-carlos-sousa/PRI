@@ -1,9 +1,27 @@
-.venv
-venv
-venv310
-error_logs
-output
-cards_complete_data.json
-novo_novo.json
-novo.json
-__pycache__
+# Ignore Python cache files
+__pycache__/
+*.py[cod]
+
+# Ignore virtual environment directories
+venv/
+ENV/
+
+# Ignore specific test file
+test.py
+
+# Ignore output files
+output/
+
+# Ignore junk in eval folder
+
+milestone-2/eval/.vscode/
+milestone-2/eval/myenv/
+milestone-2/eval/venv/
+milestone-2/eval/trec_eval/
+milestone-2/eval/results.json
+milestone-2/eval/subset_docs.json
+milestone-2/eval/docs_for_indexing.json
+milestone-2/eval/results_trec.txt
+milestone-2/eval/qrels_trec.txt
+
+test/
