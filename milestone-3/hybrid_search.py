@@ -59,11 +59,20 @@ def hybrid_search(query: str, solr_endpoint: str, collection: str) -> dict[str, 
 
     scale_factor = max_lexical / max_semantic if max_semantic != 0 else 0
 
-    lexical_results: dict[str, Any] = {doc['id']: doc for doc in lexical_results}
     semantic_results: dict[str, Any] = {doc['id']: doc for doc in semantic_results}
 
-    results: dict[str, Any] = {}
-    # TODO: merge
+    results: list[Any] = []
+    for doc in lexical_results:
+        doc['score'] *= scale_factor
+
+        intersection = semantic_results.get(doc['id'])
+        if intersection is not None:
+            doc['score'] += intersection['score'] # Just sum the two scores (note: could be weighted sum)
+            semantic_results.pop(doc['id'])
+
+        results.append(doc)
+    results += list(semantic_results.values())
+
     return results
   
 def main():
