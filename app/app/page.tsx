@@ -65,6 +65,7 @@ export default function Home() {
     setTotalResults(total)
     setHasSearched(true)
     setLastSearchQuery(query)
+    setCurrentPage(1) // Reset to page 1 for new searches
     updateURL(query, 1)
   }
 

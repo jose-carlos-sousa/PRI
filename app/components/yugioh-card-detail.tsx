@@ -69,9 +69,30 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
     "Continuous": "https://ms.yugipedia.com//7/7c/Continuous.svg",
     "Equip": "https://ms.yugipedia.com//9/90/Equip.svg",
     "Field": "https://ms.yugipedia.com//1/14/Field.svg",
-    "Quick-Play": "https://ms.yugipedia.com//thumb/9/9e/Property_Quick-Play.png/56px-Property_Quick-Play.png",
-    "Ritual": "https://ms.yugipedia.com//thumb/2/2e/Property_Ritual.png/56px-Property_Ritual.png",
-    "Counter": "https://ms.yugipedia.com//thumb/5/5b/Property_Counter.png/56px-Property_Counter.png"
+    "Quick-Play": "https://ms.yugipedia.com//0/05/Quick-Play.svg",
+    "Ritual": "https://ms.yugipedia.com//f/f5/Ritual.svg",
+    "Counter": "https://ms.yugipedia.com//0/06/Counter.svg"
+  };
+
+  const banStatusImages: Record<string, string> = {
+    "Banned": "https://img.game8.co/3480494/1a1293a6f8f273c82701de8aca60face.png/show",
+    "Limited": "https://img.game8.co/3480495/aa5f2c2c930c7a31734582194f12c034.png/show",
+    "Semi-Limited": "https://img.game8.co/3480493/0341495be9a8b691e5ed09d1bb339db1.png/show"
+  };
+
+  const attributeImages: Record<string, string> = {
+    "DARK": "https://ms.yugipedia.com//d/de/DARK.svg",
+    "LIGHT": "https://ms.yugipedia.com//3/39/LIGHT.svg",
+    "EARTH": "https://ms.yugipedia.com//a/a1/EARTH.svg",
+    "WATER": "https://ms.yugipedia.com//4/40/WATER.svg",
+    "FIRE": "https://ms.yugipedia.com//d/d6/FIRE.svg",
+    "WIND": "https://ms.yugipedia.com//0/01/WIND.svg",
+    "DIVINE": "https://ms.yugipedia.com//7/7c/DIVINE.svg"
+  };
+
+  const typeImages: Record<string, string> = {
+    "Trap": "https://ms.yugipedia.com//2/28/TRAP.svg",
+    "Spell": "https://ms.yugipedia.com//0/09/SPELL.svg"
   };
 
   const mdInfo = [
@@ -235,106 +256,239 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
 
                 {/* Card Type */}
                 {card.type && (
-                  <p className="mt-2 text-lg font-medium text-gray-700">{card.type}</p>
+                  <div className="mt-2 flex items-center gap-2">
+                    {(() => {
+                      const typeStr = typeof card.type === "string" ? card.type : "";
+                      const typeLower = typeStr.toLowerCase();
+                      
+                      // Check for trap or spell types
+                      if (typeLower.includes("trap") && typeImages["Trap"]) {
+                        return (
+                          <>
+                            <img
+                              src={typeImages["Trap"]}
+                              alt="Trap"
+                              className="w-6 h-6 object-contain"
+                            />
+                            <p className="text-lg font-medium text-gray-700">{card.type}</p>
+                          </>
+                        );
+                      } else if (typeLower.includes("spell") && typeImages["Spell"]) {
+                        return (
+                          <>
+                            <img
+                              src={typeImages["Spell"]}
+                              alt="Spell"
+                              className="w-6 h-6 object-contain"
+                            />
+                            <p className="text-lg font-medium text-gray-700">{card.type}</p>
+                          </>
+                        );
+                      } else {
+                        return (
+                          <p className="text-lg font-medium text-gray-700">{card.type}</p>
+                        );
+                      }
+                    })()}
+                  </div>
                 )}
               </div>
 
               {/* Card Stats Section */}
-                {primaryStats.length > 0 && (
+                {(() => {
+                  const atkVal = card.atk !== undefined && card.atk !== null ? String(card.atk) : null
+                  const defVal = card.def !== undefined && card.def !== null ? String(card.def) : null
+
+                  // Keep all stats except the separate ATK and DEF entries
+                  const stats = primaryStats.filter(s => s.label !== "ATK" && s.label !== "DEF")
+
+                  // Add combined or single ATK/DEF display based on availability
+                  if (atkVal !== null && defVal !== null) {
+                  stats.push({
+                    label: "ATK/DEF",
+                    value: `${atkVal}/${defVal}`
+                  })
+                  } else if (atkVal !== null) {
+                  stats.push({
+                    label: "ATK",
+                    value: atkVal
+                  })
+                  } else if (defVal !== null) {
+                  stats.push({
+                    label: "DEF",
+                    value: defVal
+                  })
+                  }
+
+                  if (stats.length === 0) return null
+
+                  return (
                   <section>
-                    <h2 className="text-xl font-semibold text-gray-900 mb-3">Card Statistics</h2>
-                    <div className="rounded-xl border border-gray-600 bg-gray-50 p-4">
-                      <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-gray-700">
-                        {primaryStats.map((stat, index) => (
-                          <li key={index} className="flex items-center py-1">
-                            <span className="font-bold text-gray-900 w-1/2 pr-2">{stat.label}:</span>
-                            <span className="font-semibold text-gray-700 w-1/2 text-left flex items-center gap-2">
-                              {stat.label === "Property" && typeof stat.value === "string" && propertyImages[stat.value] ? (
-                                <>
-                                  <img
-                                    src={propertyImages[stat.value]}
-                                    alt={String(stat.value)}
-                                    className="w-6 h-6 object-contain"
-                                  />
-                                  {stat.value}
-                                </>
-                              ) : Array.isArray(stat.value) ? (
-                                stat.value.join(", ")
-                              ) : (
-                                stat.value
-                              )}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                  <h2 className="text-xl font-semibold text-gray-900 mb-3">Card Statistics</h2>
+                  <div className="rounded-xl border border-gray-600 bg-gray-50 p-4">
+                  <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-gray-700">
+                    {stats.map((stat, index) => (
+                      <li key={index} className="flex items-center py-1">
+                      <span className="font-bold text-gray-900 w-1/2 pr-2">{stat.label}:</span>
+                      <span className="font-semibold text-gray-700 w-1/2 text-left flex items-center gap-2">
+                        {stat.label === "Property" && typeof stat.value === "string" && propertyImages[stat.value] ? (
+                          <>
+                          <img
+                          src={propertyImages[stat.value]}
+                          alt={String(stat.value)}
+                          className="w-6 h-6 object-contain"
+                          />
+                          {stat.value}
+                          </>
+                        ) : stat.label === "Attribute" && typeof stat.value === "string" && attributeImages[stat.value] ? (
+                          <>
+                          <img
+                          src={attributeImages[stat.value]}
+                          alt={String(stat.value)}
+                          className="w-6 h-6 object-contain"
+                          />
+                          {stat.value}
+                          </>
+                        ) : Array.isArray(stat.value) ? (
+                            stat.value.join(", ")
+                          ) : (
+                            stat.value
+                        )}
+                      </span>
+                      </li>
+                    ))}
+                  </ul>
+                  </div>
                   </section>
-                )}
+                  )
+                })()}
 
               {/* Ban Status Section */}
-                {banStatuses.length > 0 && (
+              {banStatuses.length > 0 && (
                 <section>
                   <h2 className="text-xl font-semibold text-gray-900 mb-3">Format Information</h2>
                   <div className="rounded-2xl border border-gray-400 bg-gray-50 p-4">
-                  <h2 className="text-l font-semibold text-gray-900 mb-3">Ban Status</h2>
-                  <div className="grid grid-cols-3 gap-2">
-                    {banStatuses.map((status, index) => (
-                    <div
-                      key={index}
-                      className={`rounded-md px-2 py-1 text-center text-xs font-semibold flex flex-col items-center justify-center
-                      ${status.value === "Banned"
-                        ? "bg-red-500 text-white"
-                        : status.value === "Limited"
-                        ? "bg-orange-400 text-black"
-                        : status.value === "Semi-Limited"
-                        ? "bg-yellow-300 text-gray-900"
-                        : "bg-green-500 text-white"
-                      }`}
-                    >
-                      <div className="tracking-wide font-bold">{status.label}</div>
-                      <div className="mt-0.5">{status.value}</div>
-                    </div>
-                    ))}
-                  </div>
-                  
-                  {/* Available Formats Section */}
-                  {card.formats && card.formats.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-gray-300">
-                    <h2 className="text-l font-semibold text-gray-900 mb-3">Available Formats</h2>
-                    <div className="flex flex-wrap gap-1 justify-center">
-                      {card.formats.flatMap(format => 
-                      format.split('|').map((individualFormat, index) => (
-                        <span
-                        key={`${format}-${index}`}
-                        className="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-md"
+                    <h2 className="text-l font-semibold text-gray-900 mb-3">Ban Status</h2>
+                    <div className="grid grid-cols-3 gap-2">
+                      {banStatuses.map((status, index) => (
+                        <div
+                          key={index}
+                          className={`rounded-md px-2 py-1 text-center text-xs font-semibold relative
+                          ${status.value === "Banned"
+                            ? "bg-red-600 text-white"
+                            : status.value === "Limited"
+                            ? "bg-orange-300 text-black"
+                            : status.value === "Semi-Limited"
+                            ? "bg-yellow-300 text-gray-800"
+                            : "bg-green-600 text-white"
+                          }`}
                         >
-                        {individualFormat.trim()}
-                        </span>
-                      ))
-                      )}
+                          <div className="flex flex-col items-center justify-center">
+                            <div className="tracking-wide font-bold">{status.label}</div>
+                            <div className="mt-0.5">{status.value}</div>
+                          </div>
+                          {status.value && banStatusImages[status.value] && (
+                            <img
+                              src={banStatusImages[status.value]}
+                              alt={status.value}
+                              className="w-6 h-6 object-contain absolute right-2 top-1/2 transform -translate-y-1/2"
+                            />
+                          )}
+                        </div>
+                      ))}
                     </div>
-                    </div>
-                  )}
+                    
+                    {/* Available Formats Section */}
+                    {card.formats && card.formats.length > 0 && (
+                      <div className="mt-4 pt-4 border-t border-gray-300">
+                        <h2 className="text-l font-semibold text-gray-900 mb-3">Available Formats</h2>
+                        <div className="flex flex-wrap gap-1 justify-center">
+                          {card.formats.flatMap(format => 
+                            format.split('|').map((individualFormat, index) => (
+                              <span
+                                key={`${format}-${index}`}
+                                className="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-md"
+                              >
+                                {individualFormat.trim()}
+                              </span>
+                            ))
+                          )}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </section>
-                )}
+              )}
 
               {(pendulumEffect || monsterEffect) && (
                 <section className="space-y-4">
-                  {monsterEffect && (
-                    <div className="rounded-2xl border border-orange-400 bg-orange-100 p-4">
-                      <h3 className="font-semibold text-orange-700 mb-2">
+                  {(() => {
+                    const typeStr = typeof card.type === "string" ? card.type : ""
+                    const typeLower = typeStr.toLowerCase()
+
+                    const isTrap = typeLower.includes("trap")
+                    const isSpell = typeLower.includes("spell")
+                    const isMonster = typeLower.includes("monster")
+                    const isNormalMonster = isMonster && typeLower.includes("normal")
+                    const isFusion = isMonster && typeLower.includes("fusion")
+                    const isSynchro = isMonster && typeLower.includes("synchro")
+                    const isXyz = isMonster && typeLower.includes("xyz")
+                    const isLink = isMonster && typeLower.includes("link")
+                    const isRitual = isMonster && typeLower.includes("ritual")
+
+                    let descBorderBg = "border-gray-400 bg-gray-100"
+                    let descText = "text-gray-700"
+
+                    if (isTrap) {
+                      descBorderBg = "border-trap-400 bg-trap-100"
+                      descText = "text-trap-800"
+                    } else if (isSpell) {
+                      descBorderBg = "border-teal-600 bg-teal-100"
+                      descText = "text-teal-900"
+                    } else if (isMonster) {
+                      if (isLink) {
+                      descBorderBg = "border-link-400 bg-link-100"
+                      descText = "text-link-900"
+                      } else if (isSynchro) {
+                      descBorderBg = "border-synchro-400 bg-synchro-100"
+                      descText = "text-synchro-700"
+                      } else if (isXyz) {
+                      descBorderBg = "border-xyz-400 bg-xyz-200"
+                      descText = "text-xyz-800"
+                      } else if (isFusion) {
+                      descBorderBg = "border-fusion-600 bg-fusion-300"
+                      descText = "text-fusion-900"
+                      } else if (isRitual) {
+                      descBorderBg = "border-[color:var(--color-ritual-500)] bg-[color:var(--color-ritual-200)]"
+                      descText = "text-[color:var(--color-ritual-700)]"
+                      } else if (isNormalMonster) {
+                      descBorderBg = "border-vanilla-400 bg-vanilla-100"
+                      descText = "text-vanilla-700"
+                      } else {
+                      descBorderBg = "border-effect-400 bg-effect-100"
+                      descText = "text-effect-700"
+                      }
+                    }
+
+                  return (
+                    <>
+                    {monsterEffect && (
+                      <div className={`rounded-2xl border ${descBorderBg} p-4`}>
+                      <h3 className={`font-semibold ${descText} mb-2`}>
                         {pendulumEffect ? "Monster Description" : "Description"}
                       </h3>
-                      <p className="text-gray-800 leading-relaxed whitespace-pre-line">{monsterEffect}</p>
-                    </div>
-                  )}
-                  {pendulumEffect && (
-                    <div className="rounded-2xl border border-teal-500 bg-teal-100 p-4">
+                      <p className={`${descText} leading-relaxed whitespace-pre-line`}>{monsterEffect}</p>
+                      </div>
+                    )}
+                    {pendulumEffect && (
+                      <div className="rounded-2xl border border-teal-500 bg-teal-100 p-4">
                       <h3 className="font-semibold text-teal-800 mb-2">Pendulum Description</h3>
                       <p className="text-gray-800 leading-relaxed whitespace-pre-line">{pendulumEffect}</p>
-                    </div>
-                  )} 
+                      </div>
+                    )}
+                    </>
+                  )
+                  })()}
                 </section>
               )}
 
