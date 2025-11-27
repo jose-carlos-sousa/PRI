@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import { CardSearch } from "@/components/card-search"
 import { YugiohCardResult } from "@/components/yugioh-card-result"
@@ -17,29 +17,114 @@ export default function Home() {
   
   // Get state from URL params
   const initialQuery = searchParams.get('q') || ''
+  const initialSetId = searchParams.get('setId') || ''
+  const initialSetName = searchParams.get('setName') || ''
   const initialPage = parseInt(searchParams.get('page') || '1')
-  const [currentPage, setCurrentPage] = useState(initialPage)
-  const [lastSearchQuery, setLastSearchQuery] = useState(initialQuery)
 
-  // Perform initial search if URL has query params
-  useEffect(() => {
-    if (initialQuery) {
-      performSearch(initialQuery, initialPage, false)
+  function buildProcessedKey(query: string, setId?: string | null, page: number = 1) {
+    return `${setId || ''}::${query || ''}::${page}`
+  }
+
+  function sanitizeSetId(value: string) {
+    return value.replace(/"/g, '')
+  }
+
+  function buildSetClause(setId?: string | null) {
+    return setId ? `sets_id:"${sanitizeSetId(setId)}"` : ''
+  }
+
+  function combineQuery(rawQuery: string, setId?: string | null) {
+    const clause = buildSetClause(setId)
+    const trimmed = rawQuery.trim()
+    if (clause && trimmed) {
+      return `(${trimmed}) AND ${clause}`
     }
-  }, [])
+    return trimmed || clause
+  }
 
-  const updateURL = (query: string, page: number) => {
+  const [currentPage, setCurrentPage] = useState(initialPage)
+  const initialLastQuery = combineQuery(initialQuery, initialSetId || null)
+  const [lastSearchQuery, setLastSearchQuery] = useState(initialLastQuery)
+  const [activeSetFilter, setActiveSetFilter] = useState<{ id: string; name: string | null } | null>(
+    initialSetId ? { id: initialSetId, name: initialSetName || null } : null
+  )
+  const [displayQuery, setDisplayQuery] = useState(initialQuery)
+  const processedParamsRef = useRef<string | null>(null)
+
+  useEffect(() => {
+    const hasQuery = Boolean(initialQuery)
+    const hasSet = Boolean(initialSetId)
+
+    if (!hasQuery && !hasSet) {
+      processedParamsRef.current = null
+      return
+    }
+
+    const key = buildProcessedKey(initialQuery, hasSet ? initialSetId : null, initialPage)
+    if (processedParamsRef.current === key) {
+      return
+    }
+
+    if (hasSet) {
+      setActiveSetFilter({ id: initialSetId, name: initialSetName || null })
+    } else {
+      setActiveSetFilter(null)
+    }
+
+    const finalQuery = combineQuery(initialQuery, hasSet ? initialSetId : null)
+    if (!finalQuery) {
+      processedParamsRef.current = key
+      return
+    }
+
+    setDisplayQuery(initialQuery)
+    setCurrentPage(initialPage)
+    processedParamsRef.current = key
+
+    void performSearch(finalQuery, initialPage, {
+      updateUrl: false,
+      displayQueryOverride: initialQuery,
+      setIdOverride: hasSet ? initialSetId : null,
+      setNameOverride: hasSet ? initialSetName || null : null
+    })
+  }, [initialQuery, initialSetId, initialSetName, initialPage])
+
+  const updateURL = ({ query, page = 1, setId, setName }: { query?: string; page?: number; setId?: string | null; setName?: string | null }) => {
     const params = new URLSearchParams()
     if (query) params.set('q', query)
+    if (setId) {
+      params.set('setId', setId)
+      if (setName) {
+        params.set('setName', setName)
+      }
+    }
     if (page > 1) params.set('page', page.toString())
     
     // Update URL without refreshing the page
-    router.replace(`/?${params.toString()}`, { scroll: false })
+    const queryString = params.toString()
+    const nextUrl = queryString ? `/?${queryString}` : '/'
+    router.replace(nextUrl, { scroll: false })
+    processedParamsRef.current = buildProcessedKey(query || '', setId || null, page)
   }
 
-  const performSearch = async (query: string, page: number = 1, updateUrl: boolean = true) => {
+  const performSearch = async (
+    query: string,
+    page: number = 1,
+    options?: {
+      updateUrl?: boolean
+      displayQueryOverride?: string
+      setIdOverride?: string | null
+      setNameOverride?: string | null
+    }
+  ) => {
+    const { updateUrl = true, displayQueryOverride, setIdOverride, setNameOverride } = options || {}
+
+    const displayValue = displayQueryOverride ?? displayQuery
+    const targetSetId = setIdOverride ?? activeSetFilter?.id ?? null
+    const targetSetName = setNameOverride ?? activeSetFilter?.name ?? null
+
     if (updateUrl) {
-      updateURL(query, page)
+      updateURL({ query: displayValue, page, setId: targetSetId, setName: targetSetName })
     }
     
     setIsLoading(true)
@@ -52,6 +137,7 @@ export default function Home() {
         setTotalResults(data.response.numFound || 0)
         setLastSearchQuery(query)
         setHasSearched(true)
+        setDisplayQuery(displayValue)
       }
     } catch (error) {
       console.error("Search error:", error)
@@ -60,13 +146,24 @@ export default function Home() {
     }
   }
 
-  const handleResultsChange = (results: YugiohCardData[], total: number, query: string) => {
+  const handleResultsChange = (
+    results: YugiohCardData[],
+    total: number,
+    finalQuery: string,
+    displayValue: string
+  ) => {
     setSearchResults(results)
     setTotalResults(total)
     setHasSearched(true)
-    setLastSearchQuery(query)
+    setLastSearchQuery(finalQuery)
     setCurrentPage(1) // Reset to page 1 for new searches
-    updateURL(query, 1)
+    setDisplayQuery(displayValue)
+    updateURL({
+      query: displayValue,
+      page: 1,
+      setId: activeSetFilter?.id ?? null,
+      setName: activeSetFilter?.name ?? null
+    })
   }
 
   const handlePageChange = async (page: number) => {
@@ -74,6 +171,32 @@ export default function Home() {
     
     if (lastSearchQuery) {
       await performSearch(lastSearchQuery, page)
+    }
+  }
+
+  const clearSetFilter = () => {
+    if (!activeSetFilter) {
+      return
+    }
+
+    const trimmedQuery = displayQuery.trim()
+    setActiveSetFilter(null)
+    setCurrentPage(1)
+
+    if (trimmedQuery) {
+      setLastSearchQuery(trimmedQuery)
+      void performSearch(trimmedQuery, 1, {
+        displayQueryOverride: trimmedQuery,
+        setIdOverride: null,
+        setNameOverride: null
+      })
+    } else {
+      setSearchResults([])
+      setTotalResults(0)
+      setHasSearched(false)
+      setLastSearchQuery('')
+      setDisplayQuery('')
+      updateURL({})
     }
   }
 
@@ -104,6 +227,7 @@ export default function Home() {
               currentPage={currentPage}
               onPageChange={handlePageChange}
               initialQuery={initialQuery}
+              setFilterClause={activeSetFilter ? buildSetClause(activeSetFilter.id) : undefined}
             />
             
             {isLoading && (
@@ -116,10 +240,25 @@ export default function Home() {
           
           {searchResults.length > 0 && (
             <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl p-6 sm:p-8">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-2xl font-bold">
-                  Found {totalResults.toLocaleString()} cards
-                </h2>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-4">
+                <div>
+                  <h2 className="text-2xl font-bold">
+                    Found {totalResults.toLocaleString()} cards
+                  </h2>
+                  {activeSetFilter && (
+                    <div className="mt-1 text-sm text-gray-600 flex items-center gap-2">
+                      <span>
+                        Filtering by set {activeSetFilter.name || activeSetFilter.id}
+                      </span>
+                      <button
+                        onClick={clearSetFilter}
+                        className="text-blue-600 hover:underline"
+                      >
+                        Clear
+                      </button>
+                    </div>
+                  )}
+                </div>
                 <span className="text-gray-600">
                   Page {currentPage} of {Math.ceil(totalResults / 10)}
                 </span>

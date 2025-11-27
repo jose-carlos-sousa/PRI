@@ -7,11 +7,12 @@ import { Search } from "lucide-react"
 import type { YugiohCardData } from "@/types/card"
 
 interface CardSearchProps {
-  onResultsChange: (cards: YugiohCardData[], total: number, query: string) => void
+  onResultsChange: (cards: YugiohCardData[], total: number, finalQuery: string, displayQuery: string) => void
   onLoadingChange: (loading: boolean) => void
   currentPage: number
   onPageChange: (page: number) => void
   initialQuery?: string
+  setFilterClause?: string
 }
 
 export function CardSearch({ 
@@ -19,7 +20,8 @@ export function CardSearch({
   onLoadingChange, 
   currentPage,
   onPageChange,
-  initialQuery = ""
+  initialQuery = "",
+  setFilterClause
 }: CardSearchProps) {
   const [searchQuery, setSearchQuery] = useState(initialQuery)
   const [error, setError] = useState<string | null>(null)
@@ -27,18 +29,36 @@ export function CardSearch({
 
   // Set initial query from URL
   useEffect(() => {
-    if (initialQuery) {
-      setSearchQuery(initialQuery)
-    }
+    setSearchQuery(initialQuery)
   }, [initialQuery])
+
+  const buildEffectiveQuery = (baseQuery: string) => {
+    if (setFilterClause) {
+      if (baseQuery) {
+        return `(${baseQuery}) AND ${setFilterClause}`
+      }
+      return setFilterClause
+    }
+    return baseQuery
+  }
 
   const performSearch = async (query: string, page: number = 1) => {
     setError(null)
     onLoadingChange(true)
     setIsSearching(true)
 
+    const trimmedQuery = query.trim()
+    const effectiveQuery = buildEffectiveQuery(trimmedQuery)
+
+    if (!effectiveQuery) {
+      setError("Please enter a search query.")
+      onLoadingChange(false)
+      setIsSearching(false)
+      return
+    }
+
     try {
-      const response = await fetch(`/api/search?q=${encodeURIComponent(query)}&page=${page}&rows=10`)
+      const response = await fetch(`/api/search?q=${encodeURIComponent(effectiveQuery)}&page=${page}&rows=10`)
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))
@@ -48,20 +68,21 @@ export function CardSearch({
       const data = await response.json()
 
       if (!data.response?.docs || data.response.docs.length === 0) {
-        setError(`No cards found for "${query}"`)
-        onResultsChange([], 0, query)
+        const label = trimmedQuery || (setFilterClause ? "this set" : "your query")
+        setError(`No cards found for "${label}"`)
+        onResultsChange([], 0, effectiveQuery, trimmedQuery)
         return
       }
 
       const cards = data.response.docs
       const totalResults = data.response.numFound || 0
-      onResultsChange(cards, totalResults, query)
+      onResultsChange(cards, totalResults, effectiveQuery, trimmedQuery)
       
     } catch (err) {
       console.error("Search error:", err)
       const errorMessage = err instanceof Error ? err.message : "Search failed"
       setError(`Error: ${errorMessage}`)
-      onResultsChange([], 0, query)
+      onResultsChange([], 0, effectiveQuery, trimmedQuery)
     } finally {
       onLoadingChange(false)
       setIsSearching(false)
@@ -69,13 +90,11 @@ export function CardSearch({
   }
 
   const handleSearch = () => {
-    const trimmedQuery = searchQuery.trim()
-    if (!trimmedQuery || isSearching) {
-      if (!trimmedQuery) setError("Please enter a search query.")
+    if (isSearching) {
       return
     }
 
-    performSearch(trimmedQuery, 1)
+    performSearch(searchQuery, 1)
   }
 
   return (

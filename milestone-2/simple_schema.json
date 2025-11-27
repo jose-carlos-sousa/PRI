@@ -34,6 +34,7 @@
       { "name": "attribute",        "type": "string",           "indexed": true,  "stored": true },
       { "name": "is_monster",       "type": "boolean",          "indexed": true,  "stored": true },
       { "name": "sets_name",        "type": "string",           "indexed": true,  "stored": true, "multiValued": true },
+      { "name": "sets_id",          "type": "string",           "indexed": true,  "stored": true, "multiValued": true },
       { "name": "staple",           "type": "boolean",          "indexed": true,  "stored": true },
 
       { "name": "atk",              "type": "pint",             "indexed": false, "stored": true },

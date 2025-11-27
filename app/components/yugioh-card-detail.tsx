@@ -1,3 +1,6 @@
+"use client"
+
+import { useRouter } from "next/navigation"
 import type { YugiohCardData } from "@/types/card"
 
 interface YugiohCardDetailProps {
@@ -22,8 +25,18 @@ function parseCardEffects(desc: string) {
 }
 
 export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
+  const router = useRouter()
   const imageUrl = card.image_url
   const { pendulumEffect, monsterEffect } = parseCardEffects(card.desc || '')
+
+  const navigateToSet = (setId?: string, setName?: string | null) => {
+    if (!setId) return
+    const params = new URLSearchParams({ setId })
+    if (setName) {
+      params.set("setName", setName)
+    }
+    router.push(`/?${params.toString()}`)
+  }
 
   const primaryStats = [
     { label: "Archetype", value: card.archetype },
@@ -33,7 +46,8 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
     { label: "Level / Rank", value: card.level },
     { label: "Scale", value: card.scale },
     { label: "ATK", value: card.atk },
-    { label: "DEF", value: card.def }
+    { label: "DEF", value: card.def },
+    { label: "Staple", value: card.staple ? "Yes" : "No" }
   ].filter(stat => stat.value !== undefined && stat.value !== null && stat.value !== "")
 
   const banStatuses = [
@@ -376,16 +390,14 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                     <div className="mt-4 pt-4 border-t border-gray-300">
                     <h2 className="text-l font-semibold text-gray-900 mb-3">Available Formats</h2>
                     <div className="flex flex-wrap gap-1 justify-center">
-                      {card.formats.flatMap(format => 
-                      format.split('|').map((individualFormat, index) => (
+                      {card.formats.map((format, index) => (
                         <span
-                        key={`${format}-${index}`}
-                        className="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-md"
+                          key={`${format}-${index}`}
+                          className="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-md"
                         >
-                        {individualFormat.trim()}
+                          {String(format).trim()}
                         </span>
-                      ))
-                      )}
+                      ))}
                     </div>
                     </div>
                   )}
@@ -574,7 +586,7 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
               {(card.sets_id && card.sets_id.length > 0) && (
                 <section>
                   <div className="rounded-2xl border border-gray-400 bg-gray-50 p-4">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-3">Card Sets</h2>
+                    <h2 className="text-xl font-semibold text-gray-900 mb-3">Card Sets including {card.name}</h2>
                     <div className="overflow-y-auto max-h-80">
                       <table className="min-w-full divide-y divide-gray-200">
                         <thead className="bg-gray-100 sticky top-0">
@@ -586,22 +598,55 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                           </tr>
                         </thead>
                         <tbody className="bg-white divide-y divide-gray-200">
-                          {card.sets_id.map((setId, index) => (
-                            <tr key={`${setId}-${index}`} className="hover:bg-gray-50">
-                              <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">
-                                {card.sets_name?.[index] || "Unknown Set"}
-                              </td>
-                              <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
-                                {card.sets_code?.[index] || "N/A"}
-                              </td>
-                              <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
-                                {card.sets_num_of_cards?.[index] || "N/A"}
-                              </td>
-                              <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
-                                {card.sets_tcg_date?.[index] ? formatDate(card.sets_tcg_date[index]) : "N/A"}
-                              </td>
-                            </tr>
-                          ))}
+                          {(() => {
+                            // Build array of set objects from parallel arrays, then sort by TCG date (newest first).
+                            const sets = (card.sets_id || []).map((setId, index) => ({
+                              id: setId,
+                              name: card.sets_name?.[index] || "Unknown Set",
+                              code: card.sets_code?.[index] || "N/A",
+                              num: card.sets_num_of_cards?.[index] || "N/A",
+                              tcg_date: card.sets_tcg_date?.[index] || null
+                            }));
+
+                            sets.sort((a, b) => {
+                              const ta = a.tcg_date ? new Date(a.tcg_date).getTime() : 0;
+                              const tb = b.tcg_date ? new Date(b.tcg_date).getTime() : 0;
+                              // Newest first:
+                              if (isNaN(ta) && isNaN(tb)) return 0;
+                              if (isNaN(ta)) return 1;
+                              if (isNaN(tb)) return -1;
+                              return tb - ta;
+                            });
+
+                            return sets.map((set, index) => (
+                              <tr
+                                key={`${set.id}-${index}`}
+                                className="hover:bg-gray-200 cursor-pointer"
+                                onClick={() => navigateToSet(set.id, set.name)}
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(event) => {
+                                  if (event.key === 'Enter' || event.key === ' ') {
+                                    event.preventDefault()
+                                    navigateToSet(set.id, set.name)
+                                  }
+                                }}
+                              >
+                                <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">
+                                  {set.name}
+                                </td>
+                                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
+                                  {set.code}
+                                </td>
+                                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
+                                  {set.num}
+                                </td>
+                                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
+                                  {set.tcg_date ? formatDate(set.tcg_date) : "N/A"}
+                                </td>
+                              </tr>
+                            ));
+                          })()}
                         </tbody>
                       </table>
                     </div>

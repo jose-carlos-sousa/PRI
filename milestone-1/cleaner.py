@@ -134,7 +134,7 @@ class Cleaner:
 
         card_id_to_sets: Dict[int, list[str]] = (
             cards_cardsets_filtered.groupby('card_id')['set_id']
-            .apply(list)
+            .apply(lambda series: list(dict.fromkeys(series.tolist())))
             .to_dict()
         )
 
