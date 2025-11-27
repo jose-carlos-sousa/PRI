@@ -6,7 +6,7 @@ interface YugiohCardResultProps {
 }
 
 export function YugiohCardResult({ card }: YugiohCardResultProps) {
-  const imageUrl = card.image_url || card.card_images?.[0]?.image_url
+  const imageUrl = card.image_url
   
   console.log("Card Result - ID:", card.id, "Name:", card.name)
 
