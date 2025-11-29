@@ -5,6 +5,7 @@ export async function GET(request: Request) {
   const query = searchParams.get('q')
   const page = parseInt(searchParams.get('page') || '1')
   const rows = parseInt(searchParams.get('rows') || '10')
+  const startOverride = searchParams.get('start')
 
   if (!query) {
     return NextResponse.json(
@@ -14,7 +15,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const start = (page - 1) * rows
+    const start = startOverride !== null ? Math.max(parseInt(startOverride, 10) || 0, 0) : (page - 1) * rows
     
     const solrUrl = `http://localhost:8983/solr/cards/select?q=${encodeURIComponent(
       query

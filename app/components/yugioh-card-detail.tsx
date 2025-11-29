@@ -1,10 +1,20 @@
 "use client"
 
 import { useRouter } from "next/navigation"
+import { useState } from "react"
 import type { YugiohCardData } from "@/types/card"
 
 interface YugiohCardDetailProps {
   card: YugiohCardData
+  navigationContext?: {
+    query: string
+    displayQuery?: string
+    position?: number
+    rows?: number
+    total?: number
+    setId?: string
+    setName?: string | null
+  }
 }
 
 function parseCardEffects(desc: string) {
@@ -24,10 +34,101 @@ function parseCardEffects(desc: string) {
   }
 }
 
-export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
+export function YugiohCardDetail({ card, navigationContext }: YugiohCardDetailProps) {
   const router = useRouter()
+  const [navStatus, setNavStatus] = useState<"prev" | "next" | null>(null)
   const imageUrl = card.image_url
   const { pendulumEffect, monsterEffect } = parseCardEffects(card.desc || '')
+  const navigation = navigationContext && navigationContext.query ? navigationContext : null
+  const currentPosition = typeof navigation?.position === "number" ? navigation.position : undefined
+  const totalResults = typeof navigation?.total === "number" ? navigation.total : undefined
+  const defaultRows = navigation?.rows ?? 10
+  const canGoPrev = typeof currentPosition === "number" && currentPosition > 0
+  const canGoNext = typeof currentPosition === "number" && (typeof totalResults === "number" ? currentPosition < totalResults - 1 : true)
+
+  const buildNavQuery = (position: number) => {
+    const params = new URLSearchParams()
+    if (navigation) {
+      params.set("q", navigation.query)
+      if (navigation.displayQuery) {
+        params.set("display", navigation.displayQuery)
+      }
+    }
+    params.set("pos", String(position))
+    params.set("rows", String(defaultRows))
+    if (typeof totalResults === "number") {
+      params.set("total", String(totalResults))
+    }
+    if (navigation?.setId) {
+      params.set("setId", navigation.setId)
+      if (navigation.setName) {
+        params.set("setName", navigation.setName)
+      }
+    }
+    return params
+  }
+
+  const handleNavigate = async (direction: "prev" | "next") => {
+    if (!navigation || typeof currentPosition !== "number") {
+      return
+    }
+
+    const delta = direction === "next" ? 1 : -1
+    const targetPosition = currentPosition + delta
+
+    if (targetPosition < 0) {
+      return
+    }
+
+    if (typeof totalResults === "number" && targetPosition >= totalResults) {
+      return
+    }
+
+    try {
+      setNavStatus(direction)
+      const response = await fetch(
+        `/api/search?q=${encodeURIComponent(navigation.query)}&rows=1&start=${targetPosition}`
+      )
+
+      if (!response.ok) {
+        console.error("Navigation search failed", await response.text())
+        return
+      }
+
+      const data = await response.json()
+      const nextCard = data.response?.docs?.[0]
+      if (!nextCard) {
+        console.warn("No card found for navigation target", targetPosition)
+        return
+      }
+
+      const nextParams = buildNavQuery(targetPosition)
+      router.push(`/cards/${nextCard.id}?${nextParams.toString()}`)
+    } catch (error) {
+      console.error("Error navigating between cards", error)
+    } finally {
+      setNavStatus(null)
+    }
+  }
+
+  const handleBack = () => {
+    const params = new URLSearchParams()
+    const trimmedDisplay = navigation?.displayQuery?.trim()
+
+    if (trimmedDisplay) {
+      params.set("q", trimmedDisplay)
+    }
+
+    if (navigation?.setId) {
+      params.set("setId", navigation.setId)
+      if (navigation.setName) {
+        params.set("setName", navigation.setName)
+      }
+    }
+
+    const nextUrl = params.toString() ? `/?${params.toString()}` : "/"
+    router.push(nextUrl)
+  }
 
   const navigateToSet = (setId?: string, setName?: string | null) => {
     if (!setId) return
@@ -161,11 +262,61 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
   return (
     <div className="w-full">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="bg-gray-100 rounded-2xl shadow-xl p-6 sm:p-8">
+        <div className="relative flex justify-center">
+          <div className="mb-4 sm:mb-0 sm:absolute sm:left-0 sm:top-4 sm:-translate-x-full sm:pr-25">
+            <button
+              type="button"
+              onClick={handleBack}
+              className="inline-flex items-center gap-2 rounded-md border border-gray-400 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-300 dark:border-gray-700 dark:bg-gray-900/80 dark:text-gray-100 dark:hover:bg-gray-800"
+            >
+              ← Back to Search
+            </button>
+          </div>
+          <div className="bg-gray-100 dark:bg-gray-900/80 rounded-2xl shadow-xl p-6 sm:p-8 border border-white/50 dark:border-gray-800/80">
+          {navigation && typeof currentPosition === "number" && (
+            <div className="mb-6">
+              <div className="relative flex w-full items-center justify-center py-1">
+                <button
+                  type="button"
+                  className="absolute left-0 px-3 py-2 rounded-md border border-gray-400 bg-white text-sm disabled:opacity-50 hover:bg-gray-300 dark:border-gray-700 dark:bg-gray-900/80 dark:text-gray-100 dark:hover:bg-gray-800"
+                  disabled={!canGoPrev || navStatus === "prev"}
+                  onClick={() => handleNavigate("prev")}
+                >
+                  ← Previous
+                </button>
+                <div className="text-sm text-gray-700 dark:text-gray-300 text-center px-4">
+                  {typeof totalResults === "number" ? (
+                    <span>
+                      Result {currentPosition + 1} of {totalResults}
+                    </span>
+                  ) : (
+                    <span>Result {currentPosition + 1}</span>
+                  )}
+                  {navigation.displayQuery ? (
+                    <span className="block text-gray-500 dark:text-gray-400">
+                      Matching "{navigation.displayQuery}"
+                    </span>
+                  ) : (
+                    <span className="block text-gray-500 dark:text-gray-400">
+                      Filtered results
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  className="absolute right-0 px-3 py-2 rounded-md border border-gray-400 bg-white text-sm disabled:opacity-50 hover:bg-gray-300 dark:border-gray-700 dark:bg-gray-900/80 dark:text-gray-100 dark:hover:bg-gray-800"
+                  disabled={!canGoNext || navStatus === "next"}
+                  onClick={() => handleNavigate("next")}
+                >
+                  Next →
+                </button>
+              </div>
+            </div>
+          )}
           <div className="grid gap-10 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
 
             {/* Left Column - Card Image + ID + Link Markers*/}
-            <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-col items-center gap-4 text-gray-900 dark:text-gray-100">
               {imageUrl ? (
                 <img
                   src={imageUrl}
@@ -173,20 +324,20 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                   className="w-full max-w-sm rounded-xl shadow-md object-contain"
                 />
               ) : (
-                <div className="w-full max-w-sm h-[520px] bg-gray-100 rounded-xl flex items-center justify-center text-gray-500">
+                <div className="w-full max-w-sm h-[520px] bg-gray-100 dark:bg-gray-900/60 rounded-xl flex items-center justify-center text-gray-500 dark:text-gray-400">
                   No Image Available
                 </div>
               )}
 
               {/* Card ID */}
               <div className="w-full pt-0 pb-4 text-center">
-                <p className="text-sm uppercase tracking-wide text-gray-700">Card ID</p>
-                <p className="text-lg font-semibold text-gray-900">{card.id}</p>
+                <p className="text-sm uppercase tracking-wide text-gray-700 dark:text-gray-300">Card ID</p>
+                <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{card.id}</p>
               </div>
 
               {card.linkmarkers && card.linkmarkers.length > 0 && (
                 <section>
-                  <h2 className="text-xl font-semibold text-gray-900 mb-3 text-center">Link Markers</h2>
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3 text-center">Link Markers</h2>
                   <div className="grid grid-cols-3 grid-rows-3 gap-1 w-64 h-64 mx-auto relative">
                     {gridPositions.map((gridPos) => {
                       const hasMarker = card.linkmarkers?.includes(gridPos.position);
@@ -197,12 +348,12 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                           key={gridPos.position}
                           className={`flex items-center justify-center rounded-lg ${
                             gridPos.position === "Center" 
-                              ? "bg-gray-200 border-2 border-dashed border-gray-800" 
-                              : "bg-blue-100 border-2 border-gray-600"
+                              ? "bg-gray-200 dark:bg-gray-800 border-2 border-dashed border-gray-800 dark:border-gray-500" 
+                              : "bg-blue-100 dark:bg-blue-950/30 border-2 border-gray-600 dark:border-blue-700"
                           }`}
                         >
                           {gridPos.position === "Center" ? (
-                            <span className="text-sm font-bold text-gray-900">LINK-{card.linkval}</span>
+                            <span className="text-sm font-bold text-gray-900 dark:text-gray-100">LINK-{card.linkval}</span>
                           ) : markerImage ? (
                             <img
                               src={markerImage}
@@ -212,7 +363,7 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                             />
                           ) : (
                             <div className="w-16 h-16 flex items-center justify-center">
-                              <span className="text-xs text-gray-400">-</span>
+                              <span className="text-xs text-gray-400 dark:text-gray-500">-</span>
                             </div>
                           )}
                         </div>
@@ -221,7 +372,7 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                   </div>
 
                   <div className="mt-4 text-center">
-                    <p className="text-sm text-gray-800">
+                    <p className="text-sm text-gray-800 dark:text-gray-200">
                       {(() => {
                         if (!card.linkmarkers || card.linkmarkers.length === 0) return "No link markers.";
                         if (card.linkmarkers.length === 1) return card.linkmarkers[0] + ".";
@@ -235,9 +386,9 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
             </div>
 
             {/* Right Column - Everything Else*/}
-            <div className="space-y-8">
+            <div className="space-y-8 text-gray-900 dark:text-gray-100">
               <div>
-                <h1 className="text-4xl font-bold text-gray-900">{card.name}</h1>
+                <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100">{card.name}</h1>
 
                 {/* Card Type */}
                 {card.type && (
@@ -255,7 +406,7 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                               alt="Trap"
                               className="w-6 h-6 object-contain"
                             />
-                            <p className="text-lg font-medium text-gray-700">{card.type}</p>
+                            <p className="text-lg font-medium text-gray-700 dark:text-gray-300">{card.type}</p>
                           </>
                         );
                       } else if (typeLower.includes("spell") && typeImages["Spell"]) {
@@ -266,12 +417,12 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                               alt="Spell"
                               className="w-6 h-6 object-contain"
                             />
-                            <p className="text-lg font-medium text-gray-700">{card.type}</p>
+                            <p className="text-lg font-medium text-gray-700 dark:text-gray-300">{card.type}</p>
                           </>
                         );
                       } else {
                         return (
-                          <p className="text-lg font-medium text-gray-700">{card.type}</p>
+                          <p className="text-lg font-medium text-gray-700 dark:text-gray-300">{card.type}</p>
                         );
                       }
                     })()}
@@ -309,13 +460,13 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
 
                   return (
                   <section>
-                  <div className="rounded-xl border border-gray-600 bg-gray-50 p-4">
-                  <h2 className="text-xl font-semibold text-gray-900 mb-3">Card Statistics</h2>
-                  <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-gray-700">
+                  <div className="rounded-xl border border-gray-600 bg-gray-50 dark:bg-gray-900/60 dark:border-gray-700 p-4">
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Card Statistics</h2>
+                  <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-gray-700 dark:text-gray-300">
                   {stats.map((stat, index) => (
                     <li key={index} className="flex items-center py-1">
-                    <span className="font-bold text-gray-900 w-1/2 pr-2">{stat.label}:</span>
-                    <span className="font-semibold text-gray-700 w-1/2 text-left flex items-center gap-2">
+                    <span className="font-bold text-gray-900 dark:text-gray-100 w-1/2 pr-2">{stat.label}:</span>
+                    <span className="font-semibold text-gray-700 dark:text-gray-200 w-1/2 text-left flex items-center gap-2">
                     {stat.label === "Property" && typeof stat.value === "string" && propertyImages[stat.value] ? (
                       <>
                       <img
@@ -351,8 +502,8 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
               {/* Ban Status Section */}
                 {banStatuses.length > 0 && (
                 <section>
-                  <div className="rounded-2xl border border-gray-400 bg-gray-50 p-4">
-                  <h2 className="text-l font-semibold text-gray-900 mb-3">Ban Status</h2>
+                  <div className="rounded-2xl border border-gray-400 bg-gray-50 dark:bg-gray-900/60 dark:border-gray-700 p-4">
+                  <h2 className="text-l font-semibold text-gray-900 dark:text-gray-100 mb-3">Ban Status</h2>
                   <div
                   className="grid gap-2"
                   style={{ gridTemplateColumns: `repeat(${Math.min(4, banStatuses.length)}, minmax(0, 1fr))` }}
@@ -387,13 +538,13 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                   
                   {/* Available Formats Section */}
                   {card.formats && card.formats.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-gray-300">
-                    <h2 className="text-l font-semibold text-gray-900 mb-3">Available Formats</h2>
+                    <div className="mt-4 pt-4 border-t border-gray-300 dark:border-gray-700">
+                    <h2 className="text-l font-semibold text-gray-900 dark:text-gray-100 mb-3">Available Formats</h2>
                     <div className="flex flex-wrap gap-1 justify-center">
                       {card.formats.map((format, index) => (
                         <span
                           key={`${format}-${index}`}
-                          className="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-md"
+                          className="px-2 py-1 bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200 text-xs font-medium rounded-md"
                         >
                           {String(format).trim()}
                         </span>
@@ -421,49 +572,53 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                     const isLink = isMonster && typeLower.includes("link")
                     const isRitual = isMonster && typeLower.includes("ritual")
 
-                    let descBorderBg = "border-gray-400 bg-gray-100"
-                    let descText = "text-gray-700"
-                    let borderColor = "border-gray-300"
+                    const descStyles = {
+                      box: "border-gray-400 bg-gray-100 dark:bg-gray-900/60 dark:border-gray-700",
+                      text: "text-gray-700 dark:text-gray-200",
+                      border: "border-gray-300 dark:border-gray-700"
+                    }
 
                     if (isTrap) {
-                      descBorderBg = "border-trap-400 bg-trap-100"
-                      descText = "text-trap-800"
-                      borderColor = "border-trap-300"
+                      descStyles.box = "border-trap-400 bg-trap-100 dark:bg-trap-900/50 dark:border-trap-500"
+                      descStyles.text = "text-trap-800 dark:text-trap-50"
+                      descStyles.border = "border-trap-300 dark:border-trap-500"
                     } else if (isSpell) {
-                      descBorderBg = "border-teal-600 bg-teal-100"
-                      descText = "text-teal-900"
-                      borderColor = "border-teal-300"
+                      descStyles.box = "border-teal-600 bg-teal-100 dark:bg-teal-900/50 dark:border-teal-500"
+                      descStyles.text = "text-teal-900 dark:text-teal-100"
+                      descStyles.border = "border-teal-300 dark:border-teal-600"
                     } else if (isMonster) {
                       if (isLink) {
-                      descBorderBg = "border-link-400 bg-link-100"
-                      descText = "text-link-900"
-                      borderColor = "border-link-300"
+                      descStyles.box = "border-link-400 bg-link-100 dark:bg-link-900/40 dark:border-link-500"
+                      descStyles.text = "text-link-900 dark:text-link-50"
+                      descStyles.border = "border-link-300 dark:border-link-600"
                       } else if (isSynchro) {
-                      descBorderBg = "border-synchro-400 bg-synchro-100"
-                      descText = "text-synchro-700"
-                      borderColor = "border-synchro-300"
+                      descStyles.box = "border-synchro-400 bg-synchro-100 dark:bg-synchro-900/40 dark:border-synchro-500"
+                      descStyles.text = "text-synchro-700 dark:text-synchro-50"
+                      descStyles.border = "border-synchro-300 dark:border-synchro-500"
                       } else if (isXyz) {
-                      descBorderBg = "border-xyz-400 bg-xyz-200"
-                      descText = "text-xyz-800"
-                      borderColor = "border-xyz-300"
+                      descStyles.box = "border-xyz-400 bg-xyz-200 dark:bg-xyz-900/40 dark:border-xyz-500"
+                      descStyles.text = "text-xyz-800 dark:text-xyz-50"
+                      descStyles.border = "border-xyz-300 dark:border-xyz-500"
                       } else if (isFusion) {
-                      descBorderBg = "border-fusion-600 bg-fusion-300"
-                      descText = "text-fusion-900"
-                      borderColor = "border-fusion-300"
+                      descStyles.box = "border-fusion-600 bg-fusion-300 dark:bg-fusion-900/40 dark:border-fusion-500"
+                      descStyles.text = "text-fusion-900 dark:text-fusion-50"
+                      descStyles.border = "border-fusion-300 dark:border-fusion-500"
                       } else if (isRitual) {
-                      descBorderBg = "border-[color:var(--color-ritual-500)] bg-[color:var(--color-ritual-200)]"
-                      descText = "text-[color:var(--color-ritual-700)]"
-                      borderColor = "border-[color:var(--color-ritual-300)]"
+                      descStyles.box = "border-[color:var(--color-ritual-500)] bg-[color:var(--color-ritual-200)] dark:bg-[color:var(--color-ritual-950)]/40 dark:border-[color:var(--color-ritual-500)]/70"
+                      descStyles.text = "text-[color:var(--color-ritual-700)] dark:text-[color:var(--color-ritual-100)]"
+                      descStyles.border = "border-[color:var(--color-ritual-300)] dark:border-[color:var(--color-ritual-600)]"
                       } else if (isNormalMonster) {
-                      descBorderBg = "border-vanilla-400 bg-vanilla-100"
-                      descText = "text-vanilla-700"
-                      borderColor = "border-vanilla-300"
+                      descStyles.box = "border-vanilla-400 bg-vanilla-100 dark:bg-vanilla-900/40 dark:border-vanilla-600"
+                      descStyles.text = "text-vanilla-700 dark:text-vanilla-100"
+                      descStyles.border = "border-vanilla-300 dark:border-vanilla-600"
                       } else {
-                      descBorderBg = "border-effect-400 bg-effect-100"
-                      descText = "text-effect-700"
-                      borderColor = "border-effect-300"
+                      descStyles.box = "border-effect-400 bg-effect-100 dark:bg-effect-900/40 dark:border-effect-500"
+                      descStyles.text = "text-effect-700 dark:text-effect-50"
+                      descStyles.border = "border-effect-300 dark:border-effect-500"
                       }
                     }
+
+                  const { box: descBorderBg, text: descText, border: borderColor } = descStyles
 
                   return (
                     <>
@@ -481,7 +636,7 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                                 {card.monster_effect.map((effectType, index) => (
                                   <span
                                     key={index}
-                                    className={`px-2 py-1 bg-white ${descText} text-base font-medium rounded-md`}
+                                    className={`px-2 py-1 bg-white dark:bg-gray-900/70 ${descText} text-base font-medium rounded-md`}
                                   >
                                     {effectType}
                                   </span>
@@ -497,7 +652,7 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                                 {card.effect.map((effectType, index) => (
                                   <span
                                     key={index}
-                                    className={`px-2 py-1 bg-white ${descText} text-base font-medium rounded-md`}
+                                    className={`px-2 py-1 bg-white dark:bg-gray-900/70 ${descText} text-base font-medium rounded-md`}
                                   >
                                     {effectType}
                                   </span>
@@ -508,18 +663,18 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                         </div>
                       )}
                       {pendulumEffect && (
-                        <div className="rounded-2xl border border-teal-500 bg-teal-100 p-4">
-                          <h3 className="font-semibold text-teal-800 mb-2">Pendulum Description</h3>
-                          <p className="text-gray-800 leading-relaxed whitespace-pre-line">{pendulumEffect}</p>
+                        <div className="rounded-2xl border border-teal-500 bg-teal-100 dark:bg-teal-950/30 p-4">
+                          <h3 className="font-semibold text-teal-800 dark:text-teal-200 mb-2">Pendulum Description</h3>
+                          <p className="text-gray-800 dark:text-gray-200 leading-relaxed whitespace-pre-line">{pendulumEffect}</p>
                           {/* Add effect types for pendulum effect */}
                           {card.pendulum_effect && card.pendulum_effect.length > 0 && (
-                            <div className="mt-3 pt-3 border-t border-teal-300">
-                              <p className="font-semibold text-teal-700 mb-1">Effect Types:</p>
+                            <div className="mt-3 pt-3 border-t border-teal-300 dark:border-teal-800">
+                              <p className="font-semibold text-teal-700 dark:text-teal-200 mb-1">Effect Types:</p>
                               <div className="flex flex-wrap gap-1">
                                 {card.pendulum_effect.map((effectType, index) => (
                                   <span
                                     key={index}
-                                    className="px-2 py-1 bg-white text-teal-800 text-base font-medium rounded-md"
+                                    className="px-2 py-1 bg-white dark:bg-gray-900/70 text-teal-800 dark:text-teal-200 text-base font-medium rounded-md"
                                   >
                                     {effectType}
                                   </span>
@@ -538,12 +693,12 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
               {/* Release & Master Duel Info */}
               <section className="grid gap-6 lg:grid-cols-2">
                 {releaseInfo.length > 0 && (
-                  <div className="rounded-2xl border border-gray-400 bg-gray-50 p-4">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-3">Release Timeline</h2>
-                    <ul className="space-y-2 text-sm text-gray-700">
+                  <div className="rounded-2xl border border-gray-400 bg-gray-50 dark:bg-gray-900/60 dark:border-gray-700 p-4">
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Release Timeline</h2>
+                    <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                       {releaseInfo.map((info, index) => (
                         <li key={index} className="flex justify-between">
-                          <span className="font-bold text-gray-900">{info.label}:</span>
+                          <span className="font-bold text-gray-900 dark:text-gray-100">{info.label}:</span>
                           <span>{info.value}</span>
                         </li>
                       ))}
@@ -551,13 +706,13 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                   </div>
                 )}
 
-                <div className="rounded-2xl border border-gray-400 bg-gray-50 p-4">
-                  <h2 className="text-xl font-semibold text-gray-900 mb-3">Master Duel Information</h2>
+                <div className="rounded-2xl border border-gray-400 bg-gray-50 dark:bg-gray-900/60 dark:border-gray-700 p-4">
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Master Duel Information</h2>
                   {mdInfo.length > 0 ? (
-                    <ul className="space-y-2 text-sm text-gray-700">
+                    <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                       {mdInfo.map((info, index) => (
                         <li key={index} className="flex justify-between items-center">
-                          <span className="font-bold text-gray-900">{info.label}:</span>
+                          <span className="font-bold text-gray-900 dark:text-gray-100">{info.label}:</span>
                           <div className="flex items-center gap-2">
                             {info.image ? (
                               <img
@@ -573,8 +728,8 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                       ))}
                     </ul>
                   ) : (
-                    <div className="p-4 text-center">
-                      <p className="text-gray-600 font-medium">
+                    <div className="text-center">
+                      <p className="text-gray-600 dark:text-gray-300 font-medium">
                         This card is not currently available in Master Duel
                       </p>
                     </div>
@@ -585,19 +740,19 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
               {/* Card Sets Section */}
               {(card.sets_id && card.sets_id.length > 0) && (
                 <section>
-                  <div className="rounded-2xl border border-gray-400 bg-gray-50 p-4">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-3">Card Sets including {card.name}</h2>
+                  <div className="rounded-2xl border border-gray-400 bg-gray-50 dark:bg-gray-900/60 dark:border-gray-700 p-4">
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Card Sets including {card.name}</h2>
                     <div className="overflow-y-auto max-h-80">
-                      <table className="min-w-full divide-y divide-gray-200">
-                        <thead className="bg-gray-100 sticky top-0">
+                      <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                        <thead className="bg-gray-100 dark:bg-gray-900/60 sticky top-0">
                           <tr>
-                            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Set Name</th>
-                            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Code</th>
-                            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Cards in Set</th>
-                            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Release Date</th>
+                            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Set Name</th>
+                            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Code</th>
+                            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Cards in Set</th>
+                            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Release Date</th>
                           </tr>
                         </thead>
-                        <tbody className="bg-white divide-y divide-gray-200">
+                        <tbody className="bg-white dark:bg-gray-900/40 divide-y divide-gray-200 dark:divide-gray-700">
                           {(() => {
                             // Build array of set objects from parallel arrays, then sort by TCG date (newest first).
                             const sets = (card.sets_id || []).map((setId, index) => ({
@@ -621,7 +776,7 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                             return sets.map((set, index) => (
                               <tr
                                 key={`${set.id}-${index}`}
-                                className="hover:bg-gray-200 cursor-pointer"
+                                className="hover:bg-gray-200 dark:hover:bg-gray-800 cursor-pointer"
                                 onClick={() => navigateToSet(set.id, set.name)}
                                 role="button"
                                 tabIndex={0}
@@ -632,16 +787,16 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                                   }
                                 }}
                               >
-                                <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">
+                                <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
                                   {set.name}
                                 </td>
-                                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
+                                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
                                   {set.code}
                                 </td>
-                                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
+                                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
                                   {set.num}
                                 </td>
-                                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
+                                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
                                   {set.tcg_date ? formatDate(set.tcg_date) : "N/A"}
                                 </td>
                               </tr>
@@ -650,13 +805,14 @@ export function YugiohCardDetail({ card }: YugiohCardDetailProps) {
                         </tbody>
                       </table>
                     </div>
-                    <div className="mt-2 text-xs text-gray-500 text-center">
+                    <div className="mt-2 text-xs text-gray-500 dark:text-gray-400 text-center">
                       {card.sets_id.length} set(s) available
                     </div>
                   </div>
                 </section>
               )}
             </div>
+          </div>
           </div>
         </div>
       </div>

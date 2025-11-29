@@ -41,11 +41,44 @@ interface CardPageProps {
   params: Promise<{
     id: string
   }>
+  searchParams?: Promise<Record<string, string | string[] | undefined>>
 }
 
-export default async function CardPage({ params }: CardPageProps) {
+const toStringValue = (value: string | string[] | undefined): string | undefined => {
+  if (Array.isArray(value)) {
+    return value[0]
+  }
+  return value
+}
+
+const toNumberValue = (value: string | undefined): number | undefined => {
+  if (!value) return undefined
+  const parsed = Number(value)
+  return Number.isNaN(parsed) ? undefined : parsed
+}
+
+export default async function CardPage({ params, searchParams }: CardPageProps) {
   const { id } = await params
+  const resolvedSearchParams = searchParams ? await searchParams : {}
+  const queryParam = toStringValue(resolvedSearchParams?.q)
+  const displayParam = toStringValue(resolvedSearchParams?.display)
+  const positionParam = toNumberValue(toStringValue(resolvedSearchParams?.pos))
+  const rowsParam = toNumberValue(toStringValue(resolvedSearchParams?.rows))
+  const totalParam = toNumberValue(toStringValue(resolvedSearchParams?.total))
+  const setIdParam = toStringValue(resolvedSearchParams?.setId)
+  const setNameParam = toStringValue(resolvedSearchParams?.setName)
   const card = await getCardData(id)
+  const navigationContext = queryParam
+    ? {
+        query: queryParam,
+        displayQuery: displayParam,
+        position: positionParam,
+        rows: rowsParam,
+        total: totalParam,
+        setId: setIdParam,
+        setName: setNameParam,
+      }
+    : undefined
 
   if (!card) {
     return (
@@ -55,17 +88,17 @@ export default async function CardPage({ params }: CardPageProps) {
           backgroundImage: 'url("https://img.yugioh-card.com/eu/wp-content/uploads/2022/09/WCS-hero-banner.webp")'
         }}
       >
-        <div className="container mx-auto p-4 text-center bg-white/90 backdrop-blur-sm min-h-screen flex items-center justify-center">
+        <div className="container mx-auto p-4 text-center bg-white/90 dark:bg-gray-900/80 backdrop-blur-sm min-h-screen flex items-center justify-center text-gray-900 dark:text-gray-100">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Card not found</h1>
-            <p className="text-gray-600 mt-2">The card with ID {id} does not exist.</p>
-            <div className="mt-4 text-sm text-gray-500 space-y-2">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-50">Card not found</h1>
+            <p className="text-gray-600 dark:text-gray-300 mt-2">The card with ID {id} does not exist.</p>
+            <div className="mt-4 text-sm text-gray-500 dark:text-gray-400 space-y-2">
               <p>Debug info:</p>
               <p>Params ID: {id}</p>
-              <p><a href={`/api/search?q=id:${id}`} className="text-blue-500" target="_blank">
+              <p><a href={`/api/search?q=id:${id}`} className="text-blue-500 dark:text-blue-300" target="_blank">
                 Test Search API
               </a></p>
-              <p><a href={`http://localhost:8983/solr/cards/select?q=id:${id}&wt=json`} className="text-blue-500" target="_blank">
+              <p><a href={`http://localhost:8983/solr/cards/select?q=id:${id}&wt=json`} className="text-blue-500 dark:text-blue-300" target="_blank">
                 Test Solr Directly
               </a></p>
             </div>
@@ -86,8 +119,8 @@ export default async function CardPage({ params }: CardPageProps) {
       />
       
       {/* Content that scrolls over the fixed background */}
-      <div className="relative py-8">
-        <YugiohCardDetail card={card} />
+      <div className="relative py-8 text-gray-900 dark:text-gray-100">
+        <YugiohCardDetail card={card} navigationContext={navigationContext} />
       </div>
     </>
   )

@@ -113,7 +113,7 @@ export function CardSearch({
         </Button>
       </div>
       {error && (
-        <div className="text-destructive text-sm mt-2 p-2 bg-destructive/10 rounded">
+        <div className="text-destructive text-sm mt-2 p-2 bg-destructive/10 dark:bg-destructive/20 rounded">
           {error}
         </div>
       )}

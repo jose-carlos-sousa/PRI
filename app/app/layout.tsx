@@ -1,7 +1,9 @@
 import type React from "react"
 import type { Metadata } from "next"
+import Script from "next/script"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { ThemeToggle } from "@/components/theme-toggle"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -30,14 +32,33 @@ export const metadata: Metadata = {
   },
 }
 
+const themeInitializer = `(() => {
+  try {
+    const storageKey = 'pri-theme'
+    const storedTheme = localStorage.getItem(storageKey)
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
+  } catch (error) {
+    console.warn('Unable to initialize theme', error)
+  }
+})()`
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`font-sans antialiased bg-background text-foreground transition-colors`}>
+        <Script id="theme-initializer" strategy="beforeInteractive">
+          {themeInitializer}
+        </Script>
+        <ThemeToggle className="fixed right-4 top-4 z-50" />
         {children}
         <Analytics />
       </body>
