@@ -209,11 +209,12 @@ export function CardSearch({
 
   const applySuggestion = (name: string) => {
     // Accept suggestion: place value into search and execute a normal search
-    setSearchQuery(name)
+    const quoted = `name:"${name}"`
+    setSearchQuery(quoted)
     setSuggestions([])
     setShowSuggestions(false)
     setActiveSuggestion(null)
-    void performSearch(name, 1)
+    void performSearch(quoted, 1)
   }
 
   const onInputChange = (value: string) => {
