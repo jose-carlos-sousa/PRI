@@ -7,6 +7,55 @@ import { YugiohCardResult } from "@/components/yugioh-card-result"
 import type { YugiohCardData } from "@/types/card"
 
 const ROWS_PER_PAGE = 10
+type TypeFilterValue = "monster" | "spell" | "trap"
+type TypeFilterOption = TypeFilterValue | "all"
+type TypeFilterState = TypeFilterValue[]
+const TYPE_FILTER_VALUES: Readonly<TypeFilterValue[]> = ["monster", "spell", "trap"] as const
+type PerformSearchOptions = {
+  updateUrl?: boolean
+  displayQueryOverride?: string
+  setIdOverride?: string | null
+  setNameOverride?: string | null
+}
+type PerformSearchFn = (query: string, page?: number, options?: PerformSearchOptions) => Promise<void>
+
+function normalizeTypeFilters(value: string | null): TypeFilterState {
+  if (!value) {
+    return []
+  }
+
+  const parts = value
+    .split(',')
+    .map((part) => part.trim())
+    .filter((part): part is TypeFilterValue => TYPE_FILTER_VALUES.includes(part as TypeFilterValue))
+
+  return Array.from(new Set(parts)).sort() as TypeFilterState
+}
+
+function normalizeFilterArray(filters: TypeFilterValue[]): TypeFilterState {
+  return Array.from(new Set(filters)).sort() as TypeFilterState
+}
+
+function areTypeFiltersEqual(a: TypeFilterState, b: TypeFilterState) {
+  if (a.length !== b.length) {
+    return false
+  }
+  return a.every((value, index) => value === b[index])
+}
+
+function serializeTypeFilters(filters: TypeFilterState) {
+  return filters.join(',')
+}
+
+function clauseForFilterValue(filter: TypeFilterValue) {
+  if (filter === "monster") {
+    return "(is_monster:true)"
+  }
+  if (filter === "spell") {
+    return "(is_monster:false AND type:\"Spell Card\")"
+  }
+  return "(is_monster:false AND type:\"Trap Card\")"
+}
 
 export default function Home() {
   const [searchResults, setSearchResults] = useState<YugiohCardData[]>([])
@@ -22,9 +71,12 @@ export default function Home() {
   const initialSetId = searchParams.get('setId') || ''
   const initialSetName = searchParams.get('setName') || ''
   const initialPage = parseInt(searchParams.get('page') || '1')
+  const derivedTypeFilters = normalizeTypeFilters(searchParams.get('type'))
+  const derivedTypeSignature = serializeTypeFilters(derivedTypeFilters)
+  const [typeFilters, setTypeFilters] = useState<TypeFilterState>(derivedTypeFilters)
 
-  function buildProcessedKey(query: string, setId?: string | null, page: number = 1) {
-    return `${setId || ''}::${query || ''}::${page}`
+  function buildProcessedKey(query: string, setId?: string | null, page: number = 1, filters: TypeFilterState = []) {
+    return `${setId || ''}::${serializeTypeFilters(filters)}::${query || ''}::${page}`
   }
 
   function sanitizeSetId(value: string) {
@@ -35,23 +87,69 @@ export default function Home() {
     return setId ? `sets_id:"${sanitizeSetId(setId)}"` : ''
   }
 
-  function combineQuery(rawQuery: string, setId?: string | null) {
-    const clause = buildSetClause(setId)
-    const trimmed = rawQuery.trim()
-    if (clause && trimmed) {
-      return `(${trimmed}) AND ${clause}`
+  function buildTypeClause(filters: TypeFilterState) {
+    if (!filters.length) {
+      return ''
     }
-    return trimmed || clause
+
+    const clauses = filters.map(clauseForFilterValue)
+    if (clauses.length === 1) {
+      return clauses[0]
+    }
+
+    return clauses.map((clause) => `(${clause})`).join(' OR ')
+  }
+
+  function combineQuery(rawQuery: string, setId?: string | null, typeClause?: string) {
+    const trimmed = rawQuery.trim()
+    const setClause = buildSetClause(setId)
+    const extraClauses = [setClause, typeClause].filter(Boolean) as string[]
+
+    if (trimmed && extraClauses.length) {
+      const joinedClauses = extraClauses.map(clause => `(${clause})`).join(' AND ')
+      return `(${trimmed}) AND ${joinedClauses}`
+    }
+
+    if (trimmed) {
+      return trimmed
+    }
+
+    if (!extraClauses.length) {
+      return ''
+    }
+
+    if (extraClauses.length === 1) {
+      return extraClauses[0]
+    }
+
+    return extraClauses.map(clause => `(${clause})`).join(' AND ')
   }
 
   const [currentPage, setCurrentPage] = useState(initialPage)
-  const initialLastQuery = combineQuery(initialQuery, initialSetId || null)
+  const typeClause = buildTypeClause(typeFilters)
+  const initialLastQuery = combineQuery(initialQuery, initialSetId || null, typeClause)
   const [lastSearchQuery, setLastSearchQuery] = useState(initialLastQuery)
   const [activeSetFilter, setActiveSetFilter] = useState<{ id: string; name: string | null } | null>(
     initialSetId ? { id: initialSetId, name: initialSetName || null } : null
   )
   const [displayQuery, setDisplayQuery] = useState(initialQuery)
   const processedParamsRef = useRef<string | null>(null)
+  const typeFilterRef = useRef<TypeFilterState>(typeFilters)
+  const displayQueryRef = useRef(displayQuery)
+  const activeSetFilterRef = useRef<typeof activeSetFilter | null>(activeSetFilter)
+  const performSearchRef = useRef<PerformSearchFn | null>(null)
+
+  useEffect(() => {
+    typeFilterRef.current = typeFilters
+  }, [typeFilters])
+
+  useEffect(() => {
+    displayQueryRef.current = displayQuery
+  }, [displayQuery])
+
+  useEffect(() => {
+    activeSetFilterRef.current = activeSetFilter
+  }, [activeSetFilter])
 
   useEffect(() => {
     const hasQuery = Boolean(initialQuery)
@@ -62,7 +160,7 @@ export default function Home() {
       return
     }
 
-    const key = buildProcessedKey(initialQuery, hasSet ? initialSetId : null, initialPage)
+    const key = buildProcessedKey(initialQuery, hasSet ? initialSetId : null, initialPage, typeFilters)
     if (processedParamsRef.current === key) {
       return
     }
@@ -73,7 +171,7 @@ export default function Home() {
       setActiveSetFilter(null)
     }
 
-    const finalQuery = combineQuery(initialQuery, hasSet ? initialSetId : null)
+    const finalQuery = combineQuery(initialQuery, hasSet ? initialSetId : null, typeClause)
     if (!finalQuery) {
       processedParamsRef.current = key
       return
@@ -91,7 +189,29 @@ export default function Home() {
     })
   }, [initialQuery, initialSetId, initialSetName, initialPage])
 
-  const updateURL = ({ query, page = 1, setId, setName }: { query?: string; page?: number; setId?: string | null; setName?: string | null }) => {
+  useEffect(() => {
+    if (areTypeFiltersEqual(derivedTypeFilters, typeFilterRef.current)) {
+      return
+    }
+
+    setTypeFilters(derivedTypeFilters)
+    const setFilter = activeSetFilterRef.current
+    const nextTypeClause = buildTypeClause(derivedTypeFilters)
+    const nextQuery = combineQuery(displayQueryRef.current, setFilter?.id ?? null, nextTypeClause)
+
+    if (nextQuery && performSearchRef.current) {
+      setCurrentPage(1)
+      setLastSearchQuery(nextQuery)
+      void performSearchRef.current(nextQuery, 1, {
+        updateUrl: false,
+        displayQueryOverride: displayQueryRef.current,
+        setIdOverride: setFilter?.id ?? null,
+        setNameOverride: setFilter?.name ?? null
+      })
+    }
+  }, [derivedTypeSignature])
+
+  const updateURL = ({ query, page = 1, setId, setName, typeFiltersOverride }: { query?: string; page?: number; setId?: string | null; setName?: string | null; typeFiltersOverride?: TypeFilterState }) => {
     const params = new URLSearchParams()
     if (query) params.set('q', query)
     if (setId) {
@@ -101,23 +221,22 @@ export default function Home() {
       }
     }
     if (page > 1) params.set('page', page.toString())
+    const targetFilters = typeFiltersOverride ?? typeFilters
+    if (targetFilters.length) {
+      params.set('type', serializeTypeFilters(targetFilters))
+    }
     
     // Update URL without refreshing the page
     const queryString = params.toString()
     const nextUrl = queryString ? `/?${queryString}` : '/'
     router.replace(nextUrl, { scroll: false })
-    processedParamsRef.current = buildProcessedKey(query || '', setId || null, page)
+    processedParamsRef.current = buildProcessedKey(query || '', setId || null, page, targetFilters)
   }
 
   const performSearch = async (
     query: string,
     page: number = 1,
-    options?: {
-      updateUrl?: boolean
-      displayQueryOverride?: string
-      setIdOverride?: string | null
-      setNameOverride?: string | null
-    }
+    options?: PerformSearchOptions
   ) => {
     const { updateUrl = true, displayQueryOverride, setIdOverride, setNameOverride } = options || {}
 
@@ -126,7 +245,7 @@ export default function Home() {
     const targetSetName = setNameOverride ?? activeSetFilter?.name ?? null
 
     if (updateUrl) {
-      updateURL({ query: displayValue, page, setId: targetSetId, setName: targetSetName })
+      updateURL({ query: displayValue, page, setId: targetSetId, setName: targetSetName, typeFiltersOverride: typeFilters })
     }
     
     setIsLoading(true)
@@ -148,6 +267,8 @@ export default function Home() {
     }
   }
 
+  performSearchRef.current = performSearch
+
   const handleResultsChange = (
     results: YugiohCardData[],
     total: number,
@@ -164,7 +285,8 @@ export default function Home() {
       query: displayValue,
       page: 1,
       setId: activeSetFilter?.id ?? null,
-      setName: activeSetFilter?.name ?? null
+      setName: activeSetFilter?.name ?? null,
+      typeFiltersOverride: typeFilters
     })
   }
 
@@ -185,9 +307,11 @@ export default function Home() {
     setActiveSetFilter(null)
     setCurrentPage(1)
 
-    if (trimmedQuery) {
-      setLastSearchQuery(trimmedQuery)
-      void performSearch(trimmedQuery, 1, {
+    const nextQuery = combineQuery(trimmedQuery, null, typeClause)
+
+    if (nextQuery) {
+      setLastSearchQuery(nextQuery)
+      void performSearch(nextQuery, 1, {
         displayQueryOverride: trimmedQuery,
         setIdOverride: null,
         setNameOverride: null
@@ -198,9 +322,68 @@ export default function Home() {
       setHasSearched(false)
       setLastSearchQuery('')
       setDisplayQuery('')
-      updateURL({})
+      updateURL({ typeFiltersOverride: typeFilters })
     }
   }
+
+  const handleTypeFilterChange = (value: TypeFilterOption) => {
+    let nextFilters: TypeFilterState
+
+    if (value === "all") {
+      if (typeFilters.length === 0) {
+        return
+      }
+      nextFilters = []
+    } else {
+      const isSelected = typeFilters.includes(value)
+      if (isSelected) {
+        nextFilters = typeFilters.filter(filterValue => filterValue !== value)
+      } else {
+        nextFilters = normalizeFilterArray([...typeFilters, value])
+      }
+    }
+
+    setTypeFilters(nextFilters)
+    const nextTypeClause = buildTypeClause(nextFilters)
+    const nextQuery = combineQuery(displayQuery, activeSetFilter?.id ?? null, nextTypeClause)
+
+    if (nextQuery) {
+      setCurrentPage(1)
+      setLastSearchQuery(nextQuery)
+      void performSearch(nextQuery, 1, {
+        updateUrl: false,
+        displayQueryOverride: displayQuery,
+        setIdOverride: activeSetFilter?.id ?? null,
+        setNameOverride: activeSetFilter?.name ?? null
+      })
+    } else {
+      setSearchResults([])
+      setTotalResults(0)
+      setHasSearched(false)
+      setLastSearchQuery('')
+      setDisplayQuery('')
+    }
+
+    updateURL({
+      query: displayQuery || undefined,
+      page: 1,
+      setId: activeSetFilter?.id ?? null,
+      setName: activeSetFilter?.name ?? null,
+      typeFiltersOverride: nextFilters
+    })
+  }
+
+  const activeSetClause = activeSetFilter ? buildSetClause(activeSetFilter.id) : ''
+  const combinedFilterClauseParts = [activeSetClause, typeClause].filter(Boolean) as string[]
+  const combinedFilterClause = combinedFilterClauseParts.length > 1
+    ? combinedFilterClauseParts.map(clause => `(${clause})`).join(' AND ')
+    : combinedFilterClauseParts[0]
+  const cardTypeOptions: { label: string; value: TypeFilterOption; description: string }[] = [
+    { label: "All", value: "all", description: "Include every card" },
+    { label: "Monsters", value: "monster", description: "Only Monster cards" },
+    { label: "Spell", value: "spell", description: "Only Spell cards" },
+    { label: "Trap", value: "trap", description: "Only Trap cards" }
+  ]
 
   return (
     <>
@@ -229,8 +412,35 @@ export default function Home() {
               currentPage={currentPage}
               onPageChange={handlePageChange}
               initialQuery={initialQuery}
-              setFilterClause={activeSetFilter ? buildSetClause(activeSetFilter.id) : undefined}
+              setFilterClause={combinedFilterClause || undefined}
             />
+
+            <div className="mt-4 flex flex-col gap-2 rounded-xl border border-gray-200 bg-white/70 p-3 text-sm text-gray-700 dark:border-gray-800 dark:bg-gray-900/70 dark:text-gray-200">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <span className="font-medium">Card type filter</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {cardTypeOptions.map(option => {
+                  const isActive = option.value === "all"
+                    ? typeFilters.length === 0
+                    : typeFilters.includes(option.value)
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => handleTypeFilterChange(option.value)}
+                      className={`flex-1 min-w-[90px] rounded-full border px-4 py-1.5 text-sm font-medium transition-colors sm:flex-none ${
+                        isActive
+                          ? 'bg-blue-600 text-white border-blue-600 shadow'
+                          : 'bg-white/80 text-gray-700 dark:bg-gray-800/70 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700'
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
             
             {isLoading && (
               <div className="mt-6 text-center">
