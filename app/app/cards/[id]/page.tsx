@@ -95,10 +95,10 @@ export default async function CardPage({ params, searchParams }: CardPageProps) 
             <div className="mt-4 text-sm text-gray-500 dark:text-gray-400 space-y-2">
               <p>Debug info:</p>
               <p>Params ID: {id}</p>
-              <p><a href={`/api/search?q=id:${id}`} className="text-blue-500 dark:text-blue-300" target="_blank">
+              <p><a href={`/api/search?q=id:${id}&engine=lexical`} className="text-blue-500 dark:text-blue-300" target="_blank">
                 Test Search API
               </a></p>
-              <p><a href={`http://localhost:8983/solr/cards/select?q=id:${id}&wt=json`} className="text-blue-500 dark:text-blue-300" target="_blank">
+              <p><a href={`http://localhost:8983/solr/cards-lexical/select?q=id:${id}&wt=json`} className="text-blue-500 dark:text-blue-300" target="_blank">
                 Test Solr Directly
               </a></p>
             </div>

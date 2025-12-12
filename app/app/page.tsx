@@ -11,6 +11,7 @@ type TypeFilterValue = "monster" | "spell" | "trap"
 type TypeFilterOption = TypeFilterValue | "all"
 type TypeFilterState = TypeFilterValue[]
 const TYPE_FILTER_VALUES: Readonly<TypeFilterValue[]> = ["monster", "spell", "trap"] as const
+type SearchEngine = 'lexical' | 'semantic' | 'hybrid'
 type PerformSearchOptions = {
   updateUrl?: boolean
   displayQueryOverride?: string
@@ -71,12 +72,16 @@ export default function Home() {
   const initialSetId = searchParams.get('setId') || ''
   const initialSetName = searchParams.get('setName') || ''
   const initialPage = parseInt(searchParams.get('page') || '1')
+  const initialEngineParam = searchParams.get('engine')
+  const initialEngine: SearchEngine = initialEngineParam === 'semantic' ? 'semantic' : initialEngineParam === 'hybrid' ? 'hybrid' : 'lexical'
   const derivedTypeFilters = normalizeTypeFilters(searchParams.get('type'))
   const derivedTypeSignature = serializeTypeFilters(derivedTypeFilters)
   const [typeFilters, setTypeFilters] = useState<TypeFilterState>(derivedTypeFilters)
+  const [searchEngine, setSearchEngine] = useState<SearchEngine>(initialEngine)
+  const filtersEnabled = searchEngine !== 'hybrid'
 
-  function buildProcessedKey(query: string, setId?: string | null, page: number = 1, filters: TypeFilterState = []) {
-    return `${setId || ''}::${serializeTypeFilters(filters)}::${query || ''}::${page}`
+  function buildProcessedKey(query: string, setId?: string | null, page: number = 1, filters: TypeFilterState = [], engine: SearchEngine = searchEngine) {
+    return `${setId || ''}::${serializeTypeFilters(filters)}::${query || ''}::${page}::${engine}`
   }
 
   function sanitizeSetId(value: string) {
@@ -102,6 +107,9 @@ export default function Home() {
 
   function combineQuery(rawQuery: string, setId?: string | null, typeClause?: string) {
     const trimmed = rawQuery.trim()
+    if (!filtersEnabled) {
+      return trimmed
+    }
     const setClause = buildSetClause(setId)
     const extraClauses = [setClause, typeClause].filter(Boolean) as string[]
 
@@ -126,8 +134,8 @@ export default function Home() {
   }
 
   const [currentPage, setCurrentPage] = useState(initialPage)
-  const typeClause = buildTypeClause(typeFilters)
-  const initialLastQuery = combineQuery(initialQuery, initialSetId || null, typeClause)
+  const typeClause = filtersEnabled ? buildTypeClause(typeFilters) : ''
+  const initialLastQuery = combineQuery(initialQuery, filtersEnabled ? initialSetId || null : null, filtersEnabled ? typeClause : '')
   const [lastSearchQuery, setLastSearchQuery] = useState(initialLastQuery)
   const [activeSetFilter, setActiveSetFilter] = useState<{ id: string; name: string | null } | null>(
     initialSetId ? { id: initialSetId, name: initialSetName || null } : null
@@ -160,18 +168,18 @@ export default function Home() {
       return
     }
 
-    const key = buildProcessedKey(initialQuery, hasSet ? initialSetId : null, initialPage, typeFilters)
+    const key = buildProcessedKey(initialQuery, hasSet ? initialSetId : null, initialPage, typeFilters, searchEngine)
     if (processedParamsRef.current === key) {
       return
     }
 
-    if (hasSet) {
+    if (hasSet && filtersEnabled) {
       setActiveSetFilter({ id: initialSetId, name: initialSetName || null })
     } else {
       setActiveSetFilter(null)
     }
 
-    const finalQuery = combineQuery(initialQuery, hasSet ? initialSetId : null, typeClause)
+    const finalQuery = combineQuery(initialQuery, hasSet && filtersEnabled ? initialSetId : null, typeClause)
     if (!finalQuery) {
       processedParamsRef.current = key
       return
@@ -196,8 +204,8 @@ export default function Home() {
 
     setTypeFilters(derivedTypeFilters)
     const setFilter = activeSetFilterRef.current
-    const nextTypeClause = buildTypeClause(derivedTypeFilters)
-    const nextQuery = combineQuery(displayQueryRef.current, setFilter?.id ?? null, nextTypeClause)
+    const nextTypeClause = filtersEnabled ? buildTypeClause(derivedTypeFilters) : ''
+    const nextQuery = combineQuery(displayQueryRef.current, filtersEnabled ? setFilter?.id ?? null : null, nextTypeClause)
 
     if (nextQuery && performSearchRef.current) {
       setCurrentPage(1)
@@ -211,10 +219,10 @@ export default function Home() {
     }
   }, [derivedTypeSignature])
 
-  const updateURL = ({ query, page = 1, setId, setName, typeFiltersOverride }: { query?: string; page?: number; setId?: string | null; setName?: string | null; typeFiltersOverride?: TypeFilterState }) => {
+  const updateURL = ({ query, page = 1, setId, setName, typeFiltersOverride, engine }: { query?: string; page?: number; setId?: string | null; setName?: string | null; typeFiltersOverride?: TypeFilterState; engine?: SearchEngine }) => {
     const params = new URLSearchParams()
     if (query) params.set('q', query)
-    if (setId) {
+    if (setId && filtersEnabled) {
       params.set('setId', setId)
       if (setName) {
         params.set('setName', setName)
@@ -222,15 +230,19 @@ export default function Home() {
     }
     if (page > 1) params.set('page', page.toString())
     const targetFilters = typeFiltersOverride ?? typeFilters
-    if (targetFilters.length) {
+    if (filtersEnabled && targetFilters.length) {
       params.set('type', serializeTypeFilters(targetFilters))
     }
+    const targetEngine = engine ?? searchEngine
+    params.set('engine', targetEngine)
     
     // Update URL without refreshing the page
     const queryString = params.toString()
     const nextUrl = queryString ? `/?${queryString}` : '/'
     router.replace(nextUrl, { scroll: false })
-    processedParamsRef.current = buildProcessedKey(query || '', setId || null, page, targetFilters)
+    const processedSetId = filtersEnabled ? (setId || null) : null
+    const processedFilters = filtersEnabled ? targetFilters : []
+    processedParamsRef.current = buildProcessedKey(query || '', processedSetId, page, processedFilters, targetEngine)
   }
 
   const performSearch = async (
@@ -243,14 +255,16 @@ export default function Home() {
     const displayValue = displayQueryOverride ?? displayQuery
     const targetSetId = setIdOverride ?? activeSetFilter?.id ?? null
     const targetSetName = setNameOverride ?? activeSetFilter?.name ?? null
+    const filteredSetId = filtersEnabled ? targetSetId : null
+    const filteredSetName = filtersEnabled ? targetSetName : null
 
     if (updateUrl) {
-      updateURL({ query: displayValue, page, setId: targetSetId, setName: targetSetName, typeFiltersOverride: typeFilters })
+      updateURL({ query: displayValue, page, setId: filteredSetId, setName: filteredSetName, typeFiltersOverride: typeFilters })
     }
     
     setIsLoading(true)
     try {
-      const response = await fetch(`/api/search?q=${encodeURIComponent(query)}&page=${page}&rows=10`)
+      const response = await fetch(`/api/search?q=${encodeURIComponent(query)}&page=${page}&rows=10&engine=${searchEngine}`)
       const data = await response.json()
       
       if (data.response?.docs) {
@@ -284,9 +298,10 @@ export default function Home() {
     updateURL({
       query: displayValue,
       page: 1,
-      setId: activeSetFilter?.id ?? null,
-      setName: activeSetFilter?.name ?? null,
-      typeFiltersOverride: typeFilters
+        setId: filtersEnabled ? activeSetFilter?.id ?? null : null,
+        setName: filtersEnabled ? activeSetFilter?.name ?? null : null,
+        typeFiltersOverride: filtersEnabled ? typeFilters : [],
+      engine: searchEngine
     })
   }
 
@@ -322,11 +337,15 @@ export default function Home() {
       setHasSearched(false)
       setLastSearchQuery('')
       setDisplayQuery('')
-      updateURL({ typeFiltersOverride: typeFilters })
+      updateURL({ typeFiltersOverride: typeFilters, engine: searchEngine })
     }
   }
 
   const handleTypeFilterChange = (value: TypeFilterOption) => {
+    if (!filtersEnabled) {
+      return
+    }
+
     let nextFilters: TypeFilterState
 
     if (value === "all") {
@@ -369,9 +388,40 @@ export default function Home() {
       page: 1,
       setId: activeSetFilter?.id ?? null,
       setName: activeSetFilter?.name ?? null,
-      typeFiltersOverride: nextFilters
+      typeFiltersOverride: nextFilters,
+      engine: searchEngine
     })
   }
+
+  useEffect(() => {
+    if (!lastSearchQuery) {
+      return
+    }
+
+    const setFilter = activeSetFilterRef.current
+    const nextQuery = combineQuery(displayQueryRef.current, filtersEnabled ? setFilter?.id ?? null : null, filtersEnabled ? buildTypeClause(typeFilterRef.current) : '')
+    if (!filtersEnabled) {
+      setActiveSetFilter(null)
+    }
+    setCurrentPage(1)
+    updateURL({
+      query: displayQueryRef.current || undefined,
+      page: 1,
+      setId: filtersEnabled ? setFilter?.id ?? null : null,
+      setName: filtersEnabled ? setFilter?.name ?? null : null,
+      typeFiltersOverride: filtersEnabled ? typeFilterRef.current : [],
+      engine: searchEngine
+    })
+
+    setLastSearchQuery(nextQuery)
+
+    void performSearch(nextQuery, 1, {
+      updateUrl: false,
+      displayQueryOverride: displayQueryRef.current,
+      setIdOverride: filtersEnabled ? setFilter?.id ?? null : null,
+      setNameOverride: filtersEnabled ? setFilter?.name ?? null : null
+    })
+  }, [searchEngine])
 
   const activeSetClause = activeSetFilter ? buildSetClause(activeSetFilter.id) : ''
   const combinedFilterClauseParts = [activeSetClause, typeClause].filter(Boolean) as string[]
@@ -412,7 +462,9 @@ export default function Home() {
               currentPage={currentPage}
               onPageChange={handlePageChange}
               initialQuery={initialQuery}
-              setFilterClause={combinedFilterClause || undefined}
+              setFilterClause={filtersEnabled ? combinedFilterClause || undefined : undefined}
+              searchEngine={searchEngine}
+              onEngineChange={setSearchEngine}
             />
 
             <div className="mt-4 flex flex-col gap-2 rounded-xl border border-gray-200 bg-white/70 p-3 text-sm text-gray-700 dark:border-gray-800 dark:bg-gray-900/70 dark:text-gray-200">

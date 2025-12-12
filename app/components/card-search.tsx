@@ -15,6 +15,8 @@ interface CardSearchProps {
   onPageChange: (page: number) => void
   initialQuery?: string
   setFilterClause?: string
+  searchEngine: 'lexical' | 'semantic' | 'hybrid'
+  onEngineChange: (engine: 'lexical' | 'semantic' | 'hybrid') => void
 }
 
 export function CardSearch({ 
@@ -23,7 +25,9 @@ export function CardSearch({
   currentPage,
   onPageChange,
   initialQuery = "",
-  setFilterClause
+  setFilterClause,
+  searchEngine,
+  onEngineChange
 }: CardSearchProps) {
   const [searchQuery, setSearchQuery] = useState(initialQuery)
   const [error, setError] = useState<string | null>(null)
@@ -86,7 +90,7 @@ export function CardSearch({
     }
 
     try {
-      const response = await fetch(`/api/search?q=${encodeURIComponent(effectiveQuery)}&page=${page}&rows=10`)
+      const response = await fetch(`/api/search?q=${encodeURIComponent(effectiveQuery)}&page=${page}&rows=10&engine=${searchEngine}`)
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))
@@ -127,11 +131,12 @@ export function CardSearch({
       return
     }
 
+    const suggestionsEngine = searchEngine === 'hybrid' ? 'lexical' : searchEngine
     const reqId = ++suggestionsReqId.current
     setSuggestionsLoading(true)
     try {
       // Query Solr via our API endpoint, using name_autocomplete field
-      const response = await fetch(`/api/search?q=name_autocomplete:${encodeURIComponent(trimmed)}&rows=10`)
+      const response = await fetch(`/api/search?q=name_autocomplete:${encodeURIComponent(trimmed)}&rows=10&engine=${suggestionsEngine}`)
       if (!response.ok) {
         setSuggestions([])
         setShowSuggestions(false)
@@ -235,6 +240,32 @@ export function CardSearch({
 
   return (
     <div className="relative z-20 max-w-2xl mx-auto">
+      <div className="flex items-center gap-2 mb-3">
+        <div className="inline-flex items-center gap-1 rounded-full border border-gray-300 bg-white/80 px-2 py-1 text-xs font-medium text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-200">
+          <button
+            type="button"
+            onClick={() => onEngineChange('lexical')}
+            className={`rounded-full px-3 py-1 transition-colors ${searchEngine === 'lexical' ? 'bg-blue-600 text-white shadow' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+          >
+            Lexical
+          </button>
+          <button
+            type="button"
+            onClick={() => onEngineChange('semantic')}
+            className={`rounded-full px-3 py-1 transition-colors ${searchEngine === 'semantic' ? 'bg-blue-600 text-white shadow' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+          >
+            Semantic
+          </button>
+          <button
+            type="button"
+            onClick={() => onEngineChange('hybrid')}
+            className={`rounded-full px-3 py-1 transition-colors ${searchEngine === 'hybrid' ? 'bg-blue-600 text-white shadow' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+          >
+            Hybrid
+          </button>
+        </div>
+      </div>
+
       <div className="flex gap-2">
         <div className="relative flex-1">
           <Input
