@@ -24,3 +24,9 @@ Setup Solr:
 ```bash
 bash setup.sh
 ```
+
+## Search
+
+```bash
+python hybrid_search.py
+```
