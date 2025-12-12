@@ -51,9 +51,9 @@ def semantic_search(query_text: str, solr_endpoint: str, collection: str) -> dic
         sys.exit(1)
     return response.json()
 
-def hybrid_search(query: str, solr_endpoint: str, collection: str) -> dict[str, Any]:
-    lexical_results: list[Any] = {}
-    semantic_results: list[Any] = {}
+def hybrid_search(query: str, solr_endpoint: str, collection: str) -> list[dict[str, Any]]:
+    lexical_results: list[dict[str, Any]] = {}
+    semantic_results: list[dict[str, Any]] = {}
     try:
         lexical_results = lexical_search(query, solr_endpoint, f"{collection}-lexical").get('response').get('docs')
         semantic_results = semantic_search(query, solr_endpoint, f"{collection}-semantic").get('response').get('docs')
@@ -73,7 +73,7 @@ def hybrid_search(query: str, solr_endpoint: str, collection: str) -> dict[str, 
 
     semantic_results: dict[str, Any] = {doc['id']: doc for doc in semantic_results}
 
-    results: list[Any] = []
+    results: list[dict[str, Any]] = []
     for doc in lexical_results:
         doc['score'] *= scale_factor
 

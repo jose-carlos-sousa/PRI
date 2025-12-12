@@ -30,3 +30,17 @@ bash setup.sh
 ```bash
 python hybrid_search.py
 ```
+
+## Frontend API
+
+After installing all the python dependencies, run the API:
+
+```bash
+uvicorn frontend_api:app --reload
+```
+
+This will start the API at `http://127.0.0.1:8000`. A search can be done with a HTTP GET request to `http://127.0.0.1:8000/hybrid` passing the query as parameter, like so:
+
+```text
+http://127.0.0.1:8000/hybrid?query=example_query
+```
