@@ -136,7 +136,7 @@ export function CardSearch({
     setSuggestionsLoading(true)
     try {
       // Query Solr via our API endpoint, using name_autocomplete field
-      const response = await fetch(`/api/search?q=name_autocomplete:${encodeURIComponent(trimmed)}&qf=name_autocomplete&rows=10&engine=${suggestionsEngine}`)
+      const response = await fetch(`/api/search?q=name_autocomplete:${encodeURIComponent(trimmed)}&defType=edismax&qf=name_autocomplete&rows=10&engine=${suggestionsEngine}`)
       if (!response.ok) {
         setSuggestions([])
         setShowSuggestions(false)
