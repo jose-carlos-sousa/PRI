@@ -94,8 +94,22 @@ def main():
 
     try:
         results = hybrid_search(query_text, solr_endpoint, collection)
-        for doc in results:
-            print(f"* {doc.get('id')} {doc.get('name')} [score: {doc.get('score'):.2f}]")
+        with open("hybrid_search.txt", "w", encoding="utf-8") as f:
+            f.write("# Hybrid Search Results\n\n")
+            for doc in results[:25]:
+                card_id = doc.get('id', '')
+                name = doc.get('name', '').replace('\n', ' ').strip()
+                desc = doc.get('desc', '').replace('\n', ' ').strip()
+                score = doc.get('score', 0)
+                result_str = (
+                    f"* ID: {card_id}\n"
+                    f"  Name: {name}\n"
+                    f"  Description: {desc}\n"
+                    f"  Score: {score:.2f}\n\n"
+                )
+                print(result_str)
+                f.write(result_str)
+        print("Results written to hybrid_search.txt (first 25 shown)")
     except requests.HTTPError as e:
         print(f"Error {e.response.status_code}: {e.response.text}")
 

@@ -1,0 +1,11 @@
+{
+  "query": "monster card send graveyard ignition~",
+  "params": {
+    "q.op": "AND",
+    "defType": "edismax",
+    "indent": "true",
+    "rows": "25",
+    "fq": "is_monster:true"
+  },
+  "fields": "id,score"
+}

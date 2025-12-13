@@ -1,0 +1,11 @@
+{
+  "query": "win",
+  "params": {
+    "q.op": "AND",
+    "defType": "edismax",
+    "indent": "true",
+    "rows": "25",
+    "fq": "is_monster:false"
+  },
+  "fields": "id,score"
+}

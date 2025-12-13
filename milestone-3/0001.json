@@ -1,0 +1,9 @@
+{
+    "query": "{!knn f=vector topK=25}",
+    "fields": "id,score",
+    "limit": 25,
+    "querytext": "monster card send graveyard ignition",
+    "params": {
+    }
+  }
+  

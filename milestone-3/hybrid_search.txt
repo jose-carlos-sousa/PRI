@@ -1,0 +1,127 @@
+# Hybrid Search Results
+
+* ID: 73787254
+  Name: Saber Vault
+  Description: Each face-up "X-Saber" monster on the field gains 100 ATK x its Level, and loses 100 DEF x its Level.
+  Score: 0.74
+
+* ID: 36584821
+  Name: Gren Maju Da Eiza
+  Description: This card's ATK/DEF are each equal to the number of your banished cards x 400.
+  Score: 0.70
+
+* ID: 25795273
+  Name: Al-Lumi'raj
+  Description: All monsters on the field lose ATK and DEF equal to their own Level/Rank x 300.
+  Score: 0.69
+
+* ID: 54493213
+  Name: Helios - The Primordial Sun
+  Description: This card's ATK and DEF are each equal to the number of removed from play monsters x 100.
+  Score: 0.68
+
+* ID: 87978805
+  Name: Parasitic Ticky
+  Description: The ATK and DEF of this card are each equal to the number of tokens on the field x 500.
+  Score: 0.67
+
+* ID: 74137509
+  Name: Graceful Dice
+  Description: Roll a six-sided die. All monsters you currently control gain ATK/DEF equal to the result x 100, until the end of this turn.
+  Score: 0.64
+
+* ID: 126218
+  Name: Skull Dice
+  Description: Roll a six-sided die. All monsters your opponent currently controls lose ATK/DEF equal to the result x 100, until the end of this turn.
+  Score: 0.63
+
+* ID: 50263751
+  Name: Greed Quasar
+  Description: This card's original ATK and DEF are each equal to its Level x 300. This monster's Level is increased by the Level of monsters it destroys by battle.
+  Score: 0.62
+
+* ID: 80887952
+  Name: Helios Duo Megistus
+  Description: You can Special Summon this card by Tributing 1 "Helios - The Primordial Sun". This card's ATK and DEF are equal to the number of removed from play monsters x 200. If this card is destroyed by battle and sent to the Graveyard, Special Summon it during the End Phase, and it gains 300 ATK and DEF.
+  Score: 0.62
+
+* ID: 59789370
+  Name: Gizmek Arakami, the Hailbringer Hog
+  Description: If you control a Machine monster whose ATK equals its own DEF: You can Special Summon this card from your hand. You can banish this card from your GY, then target 1 Machine monster you control whose ATK equals its own DEF; send 1 Machine monster from your Deck to the GY, whose ATK equals its own DEF, with a lower Level than that targeted monster, and if you do, the targeted monster gains ATK/DEF equal to the Level of the monster sent to the GY x 100. You can only use each effect of "Gizmek Arakami, the Hailbringer Hog" once per turn.
+  Score: 0.61
+
+* ID: 64379430
+  Name: Doomsday Horror
+  Description: This card's ATK and DEF are equal to the number of banished DARK monsters x 300. If this card is destroyed and sent to the Graveyard: Return all banished DARK monsters to the Graveyards.
+  Score: 0.59
+
+* ID: 17286057
+  Name: Helios Trice Megistus
+  Description: You can Special Summon this card by Tributing 1 "Helios Duo Megistus". This card's ATK and DEF are each equal to the number of removed from play monsters x 300. After this card attacks, it can attack once more if your opponent controls a monster. If this card is destroyed by battle and sent to the Graveyard, Special Summon it during the End Phase and it gains 500 ATK and DEF.
+  Score: 0.58
+
+* ID: 82971335
+  Name: Fortune Lady Earth
+  Description: This card's ATK and DEF are equal to its Level x 400. During each of your Standby Phases, increase the Level of this card by 1 (max 12). When the Level of this card increases, inflict 400 damage to your opponent.
+  Score: 0.57
+
+* ID: 29088922
+  Name: Fortune Lady Water
+  Description: This card's ATK/DEF become its Level x 300. Once per turn, during your Standby Phase: Increase this card's Level by 1 (max. 12). If this card is Special Summoned while you control a "Fortune Lady" monster except "Fortune Lady Water": Draw 2 cards.
+  Score: 0.55
+
+* ID: 34471458
+  Name: Fortune Lady Light
+  Description: This card's ATK/DEF become its Level x 200. Once per turn, during your Standby Phase: Increase this card's Level by 1 (max. 12). When this face-up card leaves the field by card effect: You can Special Summon 1 "Fortune Lady" monster from your Deck.
+  Score: 0.54
+
+* ID: 4545854
+  Name: Xyz Territory
+  Description: When an Xyz Monster battles another monster, that Xyz Monster gains 200 ATK & DEF x its Rank, during damage calculation only. If this face-up card on the field would be destroyed by a card effect, you can detach 1 Xyz Material from a monster you control instead.
+  Score: 0.53
+
+* ID: 65622692
+  Name: Y-Dragon Head
+  Description: Once per turn, you can either: Target 1 "X-Head Cannon" you control; equip this card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 400 ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.
+  Score: 0.51
+
+* ID: 71870152
+  Name: Fortune Lady Fire
+  Description: This card's ATK/DEF become its Level x 200. Once per turn, during your Standby Phase: Increase this card's Level by 1 (max. 12). When this card is Special Summoned in Attack Position by the effect of a "Fortune Lady" card: Target 1 face-up monster your opponent controls; destroy that target, and if you do, inflict damage to your opponent equal to the destroyed monster's ATK on the field.
+  Score: 0.51
+
+* ID: 82693917
+  Name: Fortune Lady Wind
+  Description: This card's ATK and DEF are equal to its Level x 300. During each of your Standby Phases, increase the Level of this card by 1 (max 12). When this card is Normal Summoned, you can destroy a number of Spell or Trap Cards your opponent controls equal to the number of face-up "Fortune Lady" monsters you control.
+  Score: 0.50
+
+* ID: 64500000
+  Name: Z-Metal Tank
+  Description: Once per turn, you can either: Target 1 "X-Head Cannon" or "Y-Dragon Head" you control; equip this card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 600 ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.
+  Score: 0.50
+
+* ID: 55586621
+  Name: Fortune Lady Dark
+  Description: This card's ATK and DEF are equal to its Level x 400. During each of your Standby Phases, increase the Level of this card by 1 (max 12). When a face-up "Fortune Lady" monster you control destroys an opponent's monster by battle and sends it to the Graveyard, you can select and Special Summon 1 "Fortune Lady" monster from your Graveyard.
+  Score: 0.49
+
+* ID: 33776734
+  Name: Winged Kuriboh LV9
+  Description: Activate only as Chain Link 3 or higher (Quick Effect): You can Special Summon this card from your hand. Spell Cards that have been activated are banished instead of being sent to the GY. The ATK/DEF of this card are each equal to the number of Spells in your opponent's GY x 500. You can only control 1 "Winged Kuriboh LV9".
+  Score: 0.49
+
+* ID: 11738489
+  Name: The Arrival Cyberse @Ignister
+  Description: 3+ monsters with different Attributes You can only control 1 "The Arrival Cyberse @Ignister". The original ATK of this card becomes 1000 x the number of Link Materials used for its Link Summon. Unaffected by other cards' effects. Once per turn: You can target 1 other monster on the field; destroy it, and if you do, Special Summon 1 "@Ignister Token" (Cyberse/DARK/Level 1/ATK 0/DEF 0) to your zone this card points to.
+  Score: 0.49
+
+* ID: 84673417
+  Name: Jain, Twilightsworn General
+  Description: Once per turn: You can banish 1 "Lightsworn" monster from your hand or GY, then target 1 face-up monster on the field; it loses ATK and DEF equal to the banished monster's Level x 300, until the end of this turn. Once per turn, if your other "Lightsworn" monster's effect is activated: Send the top 2 cards of your Deck to the GY.
+  Score: 0.48
+
+* ID: 95568112
+  Name: Rain Bozu
+  Description: [ Pendulum Effect ]  Once per turn: You can target 1 face-up monster you control; it gains ATK equal to the difference between the number of cards in the Extra Decks x 100, until the end of this turn (even if this card leaves the field). [ Monster Effect ]  Gains ATK during your turn only, and gains DEF during your opponent's turn only, each equal to the difference between the number of cards in the Extra Decks x 200. If this card attacks, it is changed to Defense Position at the end of the Battle Phase. If this card in the Monster Zone is destroyed: You can place this card in your Pendulum Zone.
+  Score: 0.47
+
