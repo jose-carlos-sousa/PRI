@@ -22,11 +22,22 @@ def flatten_card(card, is_monster=True):
     flat["is_monster"] = is_monster
     
     # --- Flatten card_effects ---
+    def normalize_effect(value):
+        if not value:
+            return None
+        if isinstance(value, list):
+            cleaned = [str(item).strip() for item in value if str(item).strip()]
+            return cleaned or None
+        if isinstance(value, str):
+            parts = [part.strip() for part in value.split("|") if part.strip()]
+            return parts or None
+        return None
+
     effects = flat.pop("card_effects", {})
     if effects:
-        flat["pendulum_effect"] = effects.get("pendulum_effect")
-        flat["monster_effect"] = "|".join(effects.get("monster_effect", [])) if effects.get("monster_effect") else None
-        flat["effect"] = "|".join(effects.get("effect", [])) if effects.get("effect") else None
+        flat["pendulum_effect"] = normalize_effect(effects.get("pendulum_effect"))
+        flat["monster_effect"] = normalize_effect(effects.get("monster_effect"))
+        flat["effect"] = normalize_effect(effects.get("effect"))
     else:
         flat["pendulum_effect"] = None
         flat["monster_effect"] = None
