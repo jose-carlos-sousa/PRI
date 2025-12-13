@@ -38,11 +38,11 @@ def display_results(results):
 
 def main():
     solr_endpoint = "http://localhost:8983/solr"
-    collection = "cards"
+    collection = "cards-semantic"
     
     query_text = input("Enter your query: ")
     embedding = text_to_embedding(query_text)
-    print(embedding)
+    # print(embedding)
 
     try:
         results = solr_knn_query(solr_endpoint, collection, embedding)

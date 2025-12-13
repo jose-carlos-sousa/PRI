@@ -1,10 +1,7 @@
 import sys
 from typing import Any
-import json
-from sentence_transformers import SentenceTransformer
 import requests
 from query_embedding import solr_knn_query, text_to_embedding
-import urllib.parse
 
 def lexical_search(query_text: str, solr_endpoint: str, collection: str) -> dict[str, Any]:
     uri = f"{solr_endpoint}/{collection}/select"
@@ -19,7 +16,7 @@ def lexical_search(query_text: str, solr_endpoint: str, collection: str) -> dict
         "qf": "type^10 desc^5 name^3",
         "pf": "desc^10 name^5",
         "ps": "5",
-        "fl": "id,score",
+        "fl": "*,score",
         "boost": "if(termfreq(desc,'cannot'),0.1,if(termfreq(desc,'neither'),0.1,if(termfreq(desc,'negate'),0.8,1)))"
     }
 
@@ -36,32 +33,47 @@ def lexical_search(query_text: str, solr_endpoint: str, collection: str) -> dict
 def semantic_search(query_text: str, solr_endpoint: str, collection: str) -> dict[str, Any]:
     embedding: str = text_to_embedding(query_text)
     # print(embedding)
-
+    url = f"{solr_endpoint}/{collection}/select"
+    data = {
+        "q": f"{{!knn f=vector topK=10}}{embedding}",
+        "fl": "*,score",
+        "wt": "json"
+    }
+    headers = {
+        "Content-Type": "application/x-www-form-urlencoded"
+    }
+    
     try:
-        results: dict[str, Any] = solr_knn_query(solr_endpoint, collection, embedding)
-        return results
+        response = requests.post(url, data=data, headers=headers)
+        response.raise_for_status()
     except requests.HTTPError as e:
         print(f"Error {e.response.status_code}: {e.response.text}")
         sys.exit(1)
+    return response.json()
 
-def hybrid_search(query: str, solr_endpoint: str, collection: str) -> dict[str, Any]:
-    lexical_results: list[Any] = {}
-    semantic_results: list[Any] = {}
+def hybrid_search(query: str, solr_endpoint: str, collection: str) -> list[dict[str, Any]]:
+    lexical_results: list[dict[str, Any]] = {}
+    semantic_results: list[dict[str, Any]] = {}
     try:
-        lexical_results = lexical_search(query, solr_endpoint, collection).get('response').get('docs')
-        semantic_results = semantic_search(query, solr_endpoint, collection).get('response').get('docs')
+        lexical_results = lexical_search(query, solr_endpoint, f"{collection}-lexical").get('response').get('docs')
+        semantic_results = semantic_search(query, solr_endpoint, f"{collection}-semantic").get('response').get('docs')
     except Exception as e:
         print(f"Error during search: {e}")
         sys.exit(1)
 
+    if (len(lexical_results) == 0):
+        return semantic_results
+    if (len(semantic_results) == 0):
+        return lexical_results
+
     max_lexical = max(doc['score'] for doc in lexical_results)
     max_semantic = max(doc['score'] for doc in semantic_results)
 
-    scale_factor = max_lexical / max_semantic if max_semantic != 0 else 0
+    scale_factor = max_semantic / max_lexical if max_lexical != 0 else 0
 
     semantic_results: dict[str, Any] = {doc['id']: doc for doc in semantic_results}
 
-    results: list[Any] = []
+    results: list[dict[str, Any]] = []
     for doc in lexical_results:
         doc['score'] *= scale_factor
 
@@ -80,7 +92,12 @@ def main():
     collection = "cards"
     query_text = input("Enter your query: ")
 
-    hybrid_search(query_text, solr_endpoint, collection)
+    try:
+        results = hybrid_search(query_text, solr_endpoint, collection)
+        for doc in results:
+            print(f"* {doc.get('id')} {doc.get('name')} [score: {doc.get('score'):.2f}]")
+    except requests.HTTPError as e:
+        print(f"Error {e.response.status_code}: {e.response.text}")
 
 if __name__ == "__main__":
     main()

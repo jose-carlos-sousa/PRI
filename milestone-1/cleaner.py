@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Dict
+import ast
 
 import pandas as pd
 
@@ -59,7 +60,61 @@ class Cleaner:
 
         for column in ('ban_tcg', 'ban_ocg', 'ban_goat'):
             if column in cards_df.columns:
-                cards_df[column] = cards_df[column].fillna('Unlimited')
+                cards_df[column] = (
+                    cards_df[column]
+                    .fillna('Unlimited')
+                    .replace('Banned', 'Forbidden')
+                )
+
+        if 'formats' in cards_df.columns:
+            def normalize_formats(value: object) -> list[str] | None:
+                if value is None or (isinstance(value, float) and pd.isna(value)):
+                    return None
+                if not isinstance(value, str):
+                    return None
+                formats = [part.strip() for part in value.split('|') if part.strip()]
+                return formats or None
+
+            cards_df['formats'] = cards_df['formats'].apply(normalize_formats)
+
+        if 'linkmarkers' in cards_df.columns:
+            def normalize_linkmarkers(value: object) -> list[str] | None:
+                if value is None or (isinstance(value, float) and pd.isna(value)):
+                    return None
+                if isinstance(value, list):
+                    cleaned = [str(item).strip() for item in value if str(item).strip()]
+                    return cleaned or None
+                if isinstance(value, str):
+                    stripped = value.strip()
+                    if not stripped:
+                        return None
+                    try:
+                        parsed = ast.literal_eval(stripped)
+                        if isinstance(parsed, list):
+                            cleaned = [str(item).strip() for item in parsed if str(item).strip()]
+                            return cleaned or None
+                    except (ValueError, SyntaxError):
+                        pass
+                    cleaned = [part.strip(" '\"") for part in stripped.split(',') if part.strip(" '\"")]
+                    return cleaned or None
+                return None
+
+            cards_df['linkmarkers'] = cards_df['linkmarkers'].apply(normalize_linkmarkers)
+
+        def normalize_effect_list(value: object) -> list[str] | None:
+            if value is None or (isinstance(value, float) and pd.isna(value)):
+                return None
+            if isinstance(value, list):
+                cleaned = [str(item).strip() for item in value if str(item).strip()]
+                return cleaned or None
+            if isinstance(value, str):
+                parts = [part.strip() for part in value.split('|') if part.strip()]
+                return parts or None
+            return None
+
+        for effect_column in ('monster_effect', 'pendulum_effect', 'effect'):
+            if effect_column in cards_df.columns:
+                cards_df[effect_column] = cards_df[effect_column].apply(normalize_effect_list)
 
         if 'staple' in cards_df.columns:
             cards_df['staple'] = cards_df['staple'].apply(lambda x: x == 'Yes')
@@ -79,7 +134,7 @@ class Cleaner:
 
         card_id_to_sets: Dict[int, list[str]] = (
             cards_cardsets_filtered.groupby('card_id')['set_id']
-            .apply(list)
+            .apply(lambda series: list(dict.fromkeys(series.tolist())))
             .to_dict()
         )
 
