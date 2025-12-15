@@ -30,21 +30,21 @@ export async function GET(request: Request) {
     const allowHybrid = resolvedEngine === 'hybrid' && !isAutocomplete
 
     if (allowHybrid) {
-      const hybridUrl = `http://127.0.0.1:8000/hybrid?query=${encodeURIComponent(query)}`
-      const response = await fetch(hybridUrl)
+      const hybridUrl = `http://127.0.0.1:8000/hybrid?query=${encodeURIComponent(query)}&start=${start}&rows=${rows}`
+      const response = await fetch(hybridUrl, { cache: 'no-store' })
 
       if (!response.ok) {
         throw new Error(`Hybrid API responded with status ${response.status}`)
       }
 
       const data = await response.json()
-      const docs = Array.isArray(data) ? data : []
-      const slicedDocs = docs.slice(start, start + rows)
+      const docs = Array.isArray(data?.docs) ? data.docs : []
+      const total = typeof data?.total === 'number' ? data.total : docs.length
       return NextResponse.json({
         response: {
-          numFound: docs.length,
+          numFound: total,
           start,
-          docs: slicedDocs
+          docs
         }
       })
     }
@@ -71,7 +71,7 @@ export async function GET(request: Request) {
 
     const solrUrl = `http://localhost:8983/solr/${collection}/select?${solrParams.toString()}`
 
-    const response = await fetch(solrUrl)
+    const response = await fetch(solrUrl, { cache: 'no-store' })
 
     if (!response.ok) {
       throw new Error(`Solr responded with status ${response.status}`)

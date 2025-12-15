@@ -3,7 +3,7 @@ from typing import Any
 import requests
 from query_embedding import solr_knn_query, text_to_embedding
 
-def lexical_search(query_text: str, solr_endpoint: str, collection: str) -> dict[str, Any]:
+def lexical_search(query_text: str, solr_endpoint: str, collection: str, start: int, rows: int) -> dict[str, Any]:
     uri = f"{solr_endpoint}/{collection}/select"
 
     params = {
@@ -11,8 +11,8 @@ def lexical_search(query_text: str, solr_endpoint: str, collection: str) -> dict
         "q.op": "AND",
         "defType": "edismax",
         "indent": "true",
-        "start": 0,
-        "rows": 2147483647, # max int to get all results
+        "start": start,
+        "rows": rows,
         "qf": "type^10 desc^5 name^3",
         "pf": "desc^10 name^5",
         "ps": "5",
@@ -24,19 +24,19 @@ def lexical_search(query_text: str, solr_endpoint: str, collection: str) -> dict
         response = requests.get(uri, params=params)
         response.raise_for_status()
     except requests.RequestException as e:
-        print(f"Error querying Solr: {e}")
-        sys.exit(1)
+        raise RuntimeError(f"Error querying Solr lexical: {e}") from e
 
     return response.json()
 
 
-def semantic_search(query_text: str, solr_endpoint: str, collection: str) -> dict[str, Any]:
+def semantic_search(query_text: str, solr_endpoint: str, collection: str, start: int, rows: int) -> dict[str, Any]:
     embedding: str = text_to_embedding(query_text)
-    # print(embedding)
     url = f"{solr_endpoint}/{collection}/select"
+    top_k = max(rows + start, rows, 10)
     data = {
-        "q": f"{{!knn f=vector topK=10}}{embedding}",
+        "q": f"{{!knn f=vector topK={top_k}}}{embedding}",
         "fl": "*,score",
+        "rows": top_k,
         "wt": "json"
     }
     headers = {
@@ -47,45 +47,61 @@ def semantic_search(query_text: str, solr_endpoint: str, collection: str) -> dic
         response = requests.post(url, data=data, headers=headers)
         response.raise_for_status()
     except requests.HTTPError as e:
-        print(f"Error {e.response.status_code}: {e.response.text}")
-        sys.exit(1)
+        raise RuntimeError(f"Error semantic search {e.response.status_code}: {e.response.text}") from e
     return response.json()
 
-def hybrid_search(query: str, solr_endpoint: str, collection: str) -> list[dict[str, Any]]:
-    lexical_results: list[dict[str, Any]] = {}
-    semantic_results: list[dict[str, Any]] = {}
+def hybrid_search(query: str, solr_endpoint: str, collection: str, start: int = 0, rows: int = 10) -> dict[str, Any]:
     try:
-        lexical_results = lexical_search(query, solr_endpoint, f"{collection}-lexical").get('response').get('docs')
-        semantic_results = semantic_search(query, solr_endpoint, f"{collection}-semantic").get('response').get('docs')
+        lexical_resp = lexical_search(query, solr_endpoint, f"{collection}-lexical", 0, rows + start)
+        semantic_resp = semantic_search(query, solr_endpoint, f"{collection}-semantic", 0, rows + start)
+        lexical_results = lexical_resp.get('response', {}).get('docs', []) or []
+        semantic_results = semantic_resp.get('response', {}).get('docs', []) or []
+        lexical_total = int(lexical_resp.get('response', {}).get('numFound', 0))
+        semantic_total = int(semantic_resp.get('response', {}).get('numFound', 0))
     except Exception as e:
-        print(f"Error during search: {e}")
-        sys.exit(1)
+        raise RuntimeError(f"Error during hybrid search: {e}") from e
 
-    if (len(lexical_results) == 0):
-        return semantic_results
-    if (len(semantic_results) == 0):
-        return lexical_results
+    if len(lexical_results) == 0:
+        return {"docs": semantic_results[start:start+rows], "total": semantic_total}
+    if len(semantic_results) == 0:
+        return {"docs": lexical_results[start:start+rows], "total": lexical_total}
 
     max_lexical = max(doc['score'] for doc in lexical_results)
     max_semantic = max(doc['score'] for doc in semantic_results)
 
     scale_factor = max_semantic / max_lexical if max_lexical != 0 else 0
 
-    semantic_results: dict[str, Any] = {doc['id']: doc for doc in semantic_results}
+    semantic_results_map: dict[str, Any] = {doc['id']: doc for doc in semantic_results}
+
+    # Union of ids for an accurate total
+    union_ids = set([doc.get('id') for doc in lexical_results]) | set(semantic_results_map.keys())
 
     results: list[dict[str, Any]] = []
     for doc in lexical_results:
         doc['score'] *= scale_factor
 
-        intersection = semantic_results.get(doc['id'])
+        intersection = semantic_results_map.get(doc['id'])
         if intersection is not None:
             doc['score'] += intersection['score'] # Just sum the two scores (note: could be weighted sum)
-            semantic_results.pop(doc['id'])
+            semantic_results_map.pop(doc['id'])
 
         results.append(doc)
-    results += list(semantic_results.values())
+    results += list(semantic_results_map.values())
 
-    return results
+    # Prefer authoritative totals; fall back to union_ids size
+    # Use a stable total: prefer lexical numFound, else semantic numFound, else fall back to current merged size
+    if lexical_total > 0:
+        total = lexical_total
+    elif semantic_total > 0:
+        total = semantic_total
+    else:
+        total = len(results)
+
+    slice_start = max(start, 0)
+    slice_end = min(start + rows, total)
+    docs_slice = results[slice_start:slice_end] if slice_start < len(results) else []
+
+    return {"docs": docs_slice, "total": total}
   
 def main():
     solr_endpoint = "http://localhost:8983/solr"
