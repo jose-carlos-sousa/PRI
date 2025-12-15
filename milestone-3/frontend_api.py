@@ -13,11 +13,13 @@ app.add_middleware(
 )
 
 @app.get("/hybrid")
-def hybrid(query: str):
+def hybrid(query: str, start: int = 0, rows: int = 10):
     solr_endpoint = "http://localhost:8983/solr"
     collection = "cards"
     return hybrid_search(
         query,
         solr_endpoint,
-        collection
+        collection,
+        start,
+        rows
     )

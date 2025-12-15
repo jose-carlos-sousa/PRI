@@ -2,6 +2,8 @@ import requests
 from sentence_transformers import SentenceTransformer
 import logging
 
+_model = None
+
 # Set up logging
 logging.basicConfig(
     filename='query_results.log',
@@ -9,8 +11,15 @@ logging.basicConfig(
     format='%(asctime)s %(levelname)s %(message)s'
 )
 
+def get_model():
+    global _model
+    if _model is None:
+        _model = SentenceTransformer('all-MiniLM-L6-v2', device='cpu')
+    return _model
+
+
 def text_to_embedding(text: str) -> str:
-    model = SentenceTransformer('all-MiniLM-L6-v2')
+    model = get_model()
     embedding = model.encode(text, convert_to_tensor=False).tolist()
     embedding_str = "[" + ",".join(map(str, embedding)) + "]"
     return embedding_str
